@@ -546,27 +546,6 @@ p { text-wrap: pretty; }
 
 
 /* ---- 26. Spotlight band — the one place the accent is used as a full field ---- */
-.hl { background: var(--accent); color: var(--on-accent); display: grid; }
-@media (min-width: 980px) { .hl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.hl-head { padding: clamp(2rem, 4vw, 3.25rem); display: flex; flex-direction: column; gap: 1.1rem; }
-.hl-eyebrow {
-  font-family: var(--font-mono); font-size: .74rem; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--on-accent-muted);
-  display: flex; align-items: center; gap: .7rem;
-}
-.hl-eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; flex: none; }
-.hl h2 { color: var(--on-accent); font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-.hl-body { color: var(--on-accent-muted); font-size: .99rem; line-height: 1.65; max-width: 52ch; }
-.hl-close { color: var(--on-accent); font-size: .95rem; line-height: 1.6; max-width: 50ch;
-  border-left: 2px solid var(--on-accent-rule); padding-left: 1rem; }
-.hl-btn { align-self: flex-start; margin-top: .6rem; background: var(--on-accent); color: var(--accent); }
-.hl-btn:hover { background: var(--on-accent-muted); }
-.hl-grid { display: grid; gap: 1px; background: var(--on-accent-rule); }
-@media (min-width: 560px) { .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 980px) { .hl-grid { border-left: 1px solid var(--on-accent-rule); } }
-.hl-pt { background: var(--accent); padding: 1.5rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; }
-.hl-pt h3 { color: var(--on-accent); font-size: .98rem; }
-.hl-pt p { color: var(--on-accent-muted); font-size: .88rem; line-height: 1.6; }
 
 /* ---- 27. Articles ---- */
 .a-head { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem); }

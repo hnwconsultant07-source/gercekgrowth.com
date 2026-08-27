@@ -371,27 +371,6 @@ def schematic(lang):
       </div>"""
 
 
-def spotlight(lang):
-    sp = D["spotlight"][lang]
-    pts = "".join(
-        f'<div class="hl-pt"><h3>{e(pt["t"])}</h3><p>{e(pt["b"])}</p></div>' for pt in sp["points"])
-    return f"""
-  <section class="section" id="startups" aria-labelledby="hl-h">
-    <div class="wrap">
-      <div class="hl">
-        <div class="hl-head">
-          <p class="hl-eyebrow">{e(sp['eyebrow'])}</p>
-          <h2 id="hl-h">{e(sp['h'])}</h2>
-          <p class="hl-body">{e(sp['body'])}</p>
-          <p class="hl-close">{e(sp['close'])}</p>
-          <a class="btn hl-btn" href="{SITE['calendly']}" rel="noopener">{e(sp['cta'])} {ARW}</a>
-        </div>
-        <div class="hl-grid">{pts}</div>
-      </div>
-    </div>
-  </section>
-"""
-
 
 def page_home(lang):
     u, h, s = D["ui"][lang], D["hero"][lang], D["sections"][lang]
@@ -447,12 +426,7 @@ def page_home(lang):
              "areaServed": ["US", "EU", "TR"],
              "dateModified": SITE.get("updated", ""),
              "knowsAbout": ([t for g in D["toolstack"] for t in g["items"]]
-                            + [s[lang + "_title"] for g in D["service_groups"] for s in g["services"]]
-                            + [p["t"] for p in D["spotlight"][lang]["points"]]),
-             "audience": {"@type": "Audience",
-                          "audienceType": "Turkish B2B startups entering the US and EU markets",
-                          "geographicArea": [{"@type": "Country", "name": "Turkey"},
-                                             {"@type": "Country", "name": "United States"}]},
+                            + [s[lang + "_title"] for g in D["service_groups"] for s in g["services"]]),
              "hasOfferCatalog": {
                  "@type": "OfferCatalog", "name": "Services",
                  "itemListElement": [
@@ -493,7 +467,6 @@ def page_home(lang):
       {services}
     </div>
   </section>
-{spotlight(lang)}
   <section class="section" id="values">
     <div class="wrap">
       <div class="sect-head">
@@ -1298,10 +1271,6 @@ def llms_txt():
         L.append(g["en_lede"] + "\n\n")
         for s in g["services"]:
             L.append(f"- **{s['en_title']}**: {s['en']}\n")
-    L.append("## Turkish startups entering the US and EU\n")
-    L.append(D["spotlight"]["en"]["body"] + "\n")
-    for _pt in D["spotlight"]["en"]["points"]:
-        L.append(f"- **{_pt['t']}**: {_pt['b']}\n")
     L.append("## The Outbound Audit\n")
     L.append(D["audit"]["en"]["intro"] + "\n")
     L.append("Covers: " + "; ".join(D["audit"]["en"]["includes"]) + ".\n")

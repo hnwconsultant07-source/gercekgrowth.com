@@ -48,7 +48,7 @@
       },
       "tr": {
         "title": "GTM Engineer Ozzy Gercek: outbound, website ve growth",
-        "desc": "B2B pipeline'ın arkasındaki sistemleri kuruyorum: outbound, website, SEO ve GEO. ABD ve Avrupa pazarına açılan Türk startup'larıyla yakın çalışıyorum."
+        "desc": "B2B pipeline'ın arkasındaki sistemleri kuruyorum: outbound ve RevOps, kampanyaların düştüğü website, ikisini de besleyen SEO, GEO ve içerik."
       }
     },
     "audit": {
@@ -1102,58 +1102,6 @@
           }
         ]
       }
-    }
-  },
-  "spotlight": {
-    "en": {
-      "eyebrow": "Turkey to the US and EU",
-      "h": "Extra attention for Turkish startups going to market abroad.",
-      "body": "I work especially closely with startups taking a Turkish-built product into the US and European markets. When the product is ready, what stalls is rarely the product: it is who defines the ICP in a market you don't know, whether the message reads native, and whether a brand-new sending domain with no history reaches the inbox at all.",
-      "points": [
-        {
-          "t": "ICP and targeting in an unfamiliar market",
-          "b": "Built from what converts on the ground there, not from the instinct that works in Turkey."
-        },
-        {
-          "t": "Copy that reads native",
-          "b": "Cold email and site copy written in the buyer's own idiom, not translated into it."
-        },
-        {
-          "t": "Domain reputation from zero",
-          "b": "Warming a sending setup with no history without burning it: SPF, DKIM, DMARC and a graduated ramp."
-        },
-        {
-          "t": "Knowing what normal looks like",
-          "b": "Whether a 1% reply rate in the US is a crisis or the expected number is a judgement call, and it comes from having worked across 100+ US and EU B2B accounts."
-        }
-      ],
-      "cta": "Talk about your startup",
-      "close": "I don't treat these like a normal client engagement. I give more than the scope asks for, and you can call just to think something through. It doesn't have to turn into paid work."
-    },
-    "tr": {
-      "eyebrow": "Türkiye'den ABD ve Avrupa'ya",
-      "h": "Yurt dışına açılan Türk startup'ları için ayrı bir dikkat.",
-      "body": "Türkiye'de kurulmuş bir ürünü ABD ve Avrupa pazarına taşıyan startup'larla özellikle yakın çalışıyorum. Ürün hazır olduğunda tıkanan yer genelde ürün olmuyor: tanımadığın bir pazarda ICP'yi kimin kurduğu, mesajın oralı gibi okunup okunmadığı ve hiç gönderim geçmişi olmayan yepyeni bir domain'in inbox'a girip giremediği oluyor.",
-      "points": [
-        {
-          "t": "Tanımadığın pazarda ICP ve hedefleme",
-          "b": "Türkiye'de işe yarayan sezgiyle değil, orada gerçekten satın alan segmentin verisiyle kurulur."
-        },
-        {
-          "t": "Yerli okunan mesaj",
-          "b": "O pazarın alıcısının kendi diliyle yazılmış cold email ve site metni. Çevrilmiş değil."
-        },
-        {
-          "t": "Sıfırdan domain reputation",
-          "b": "Geçmişi olmayan bir gönderim altyapısını yakmadan ısıtmak: SPF, DKIM, DMARC ve kademeli hacim artışı."
-        },
-        {
-          "t": "Neyin normal olduğunu bilmek",
-          "b": "ABD'de %1 cevap oranı panik sebebi mi yoksa beklenen rakam mı? Bu karar, 100'den fazla ABD ve AB merkezli B2B account'ta çalışmış olmayı gerektiriyor."
-        }
-      ],
-      "cta": "Startup'ın için konuşalım",
-      "close": "Bu projelere normal bir müşteri gibi davranmıyorum. Kapsamın istediğinden fazlasını yapıyorum ve sadece fikir almak için de arayabilirsin. Bir işe dönüşmek zorunda değil."
     }
   },
   "blog": {

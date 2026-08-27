@@ -35,12 +35,6 @@ Demand that arrives on its own. Search, AI answer engines and LinkedIn, run as o
 - **SEO & GEO**: Getting found in search, and getting quoted by AI answer engines. Schema, llms.txt, content structure, and the technical work underneath both.
 - **LinkedIn Content Engine**: A repeatable publishing system for the company page and the founder profiles: calendar, posts, comment strategy, and CTAs that start conversations.
 - **Content Strategy & Production**: Blog, resources, case studies and whitepapers built around what your buyers actually search for, and written so a model can quote them.
-## Turkish startups entering the US and EU
-I work especially closely with startups taking a Turkish-built product into the US and European markets. When the product is ready, what stalls is rarely the product: it is who defines the ICP in a market you don't know, whether the message reads native, and whether a brand-new sending domain with no history reaches the inbox at all.
-- **ICP and targeting in an unfamiliar market**: Built from what converts on the ground there, not from the instinct that works in Turkey.
-- **Copy that reads native**: Cold email and site copy written in the buyer's own idiom, not translated into it.
-- **Domain reputation from zero**: Warming a sending setup with no history without burning it: SPF, DKIM, DMARC and a graduated ramp.
-- **Knowing what normal looks like**: Whether a 1% reply rate in the US is a crisis or the expected number is a judgement call, and it comes from having worked across 100+ US and EU B2B accounts.
 ## The Outbound Audit
 Outbound rarely fails for one big reason, it fails from a dozen small leaks: bad data, broken deliverability, messy CRM, sequences firing at the wrong people. In 5 days I tear down your entire outbound system and hand you a prioritized plan to fix it. A clear, low-risk way to see how I work before any bigger engagement.
 Covers: ICP & targeting review; Lead source & data-quality audit; Email deliverability check (SPF, DKIM, DMARC, domain health); Sequence & messaging review; CRM & routing audit; Reporting & visibility gaps; Tool-stack review; Prioritized action plan.
