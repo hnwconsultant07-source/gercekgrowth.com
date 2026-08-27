@@ -1368,6 +1368,13 @@ def redirects():
 def vercel_json():
     """Vercel reads this; it ignores _redirects.
 
+    This file is written to the REPO ROOT, not into site/, because Vercel only
+    reads vercel.json from the project root. outputDirectory then points it at
+    site/. Doing it this way means the deployment needs no dashboard settings at
+    all: clone the repo, import it, and it serves correctly. Configuring the Root
+    Directory in the dashboard instead would work too, but it is an invisible
+    setting that goes missing on a re-import and returns a bare 404.
+
     cleanUrls sends /page.html to /page with a 308, and trailingSlash:false sends
     /page/ to /page, so the old site's /tools/ and any .html address resolve without
     an explicit rule. Only the headers need declaring.
@@ -1378,6 +1385,7 @@ def vercel_json():
     """
     return json.dumps({
         "$schema": "https://openapi.vercel.sh/vercel.json",
+        "outputDirectory": "site",
         "cleanUrls": True,
         "trailingSlash": False,
         "headers": [
@@ -1449,7 +1457,8 @@ def main():
     (OUT / "robots.txt").write_text(robots(), encoding="utf-8")
     (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     (OUT / "_redirects").write_text(redirects(), encoding="utf-8")
-    (OUT / "vercel.json").write_text(vercel_json(), encoding="utf-8")
+    # Repo root, not site/: Vercel only reads vercel.json from the project root.
+    (ROOT / "vercel.json").write_text(vercel_json(), encoding="utf-8")
     # Belt and braces alongside the copytree ignore: any .DS_Store macOS writes
     # into site/ after a build still stays out of the deployment.
     (OUT / ".vercelignore").write_text(".DS_Store\n**/.DS_Store\n", encoding="utf-8")
@@ -1457,7 +1466,7 @@ def main():
     expected = set(FILES.values()) | {
         "assets/img/blog/" + a["slug"] + ".jpg" for a in D.get("articles", [])
     } | {
-        "404.html", "sitemap.xml", "robots.txt", "llms.txt", "_redirects", "vercel.json",
+        "404.html", "sitemap.xml", "robots.txt", "llms.txt", "_redirects",
         ".vercelignore",
         "assets/css/site.css", "assets/js/site.js", "assets/img/favicon.svg",
         "assets/img/og.png",
