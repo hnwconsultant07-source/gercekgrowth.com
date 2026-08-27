@@ -1,0 +1,35 @@
+# Netlify / Cloudflare Pages only. Vercel ignores this file and reads
+# vercel.json instead, where cleanUrls and trailingSlash already cover
+# the .html and trailing-slash cases. Kept for portability.
+# Canonical URLs have no .html suffix; the .html form redirects to it.
+
+/index.html  /  301!
+/tr/index.html  /tr/  301!
+/outbound-audit.html  /outbound-audit  301!
+/tr/outbound-audit.html  /tr/outbound-audit  301!
+/tools.html  /tools  301!
+/tr/tools.html  /tr/tools  301!
+/contact.html  /contact  301!
+/tr/contact.html  /tr/contact  301!
+/tools/lead-calculator.html  /tools/lead-calculator  301!
+/tr/tools/lead-calculator.html  /tr/tools/lead-calculator  301!
+/tools/email-auth-checker.html  /tools/email-auth-checker  301!
+/tr/tools/email-auth-checker.html  /tr/tools/email-auth-checker  301!
+/tools/automation-builder.html  /tools/automation-builder  301!
+/tr/tools/automation-builder.html  /tr/tools/automation-builder  301!
+/blog.html  /blog  301!
+/tr/blog.html  /tr/blog  301!
+
+# Trailing-slash form used by the previous site.
+/tools/         /tools         301!
+/tr/tools/      /tr/tools      301!
+
+# NOT YET MIGRATED — these URLs exist on the current live site but are not
+# part of this build. Port the pages before switching the domain over, or
+# they will 404 and lose their rankings. See README.md.
+#   /resources/email-deliverability-checklist
+#   /blog/hubspot-setup-for-b2b-sales-teams
+#   /blog/hubspot-for-outbound-sales
+#   /blog/how-to-build-an-sdr-team
+#   /blog/sdr-team-best-practices
+#   /blog/healthy-cold-email-campaign

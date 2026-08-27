@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPF, DKIM ve DMARC kurulumu: doğru yapılandırma sırası</title>
+  <meta name="description" content="Kampanya performansı düşükse sebep metin olmayabilir. Üç kaydın ne işe yaradığı, doğru kurulum sırası ve en sık yapılan dokuz hata.">
+  <link rel="canonical" href="https://gercekgrowth.com/tr/blog/dmarc-spf-dkim-setup-for-email-campaigns">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/blog/dmarc-spf-dkim-setup-for-email-campaigns">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/blog/dmarc-spf-dkim-setup-for-email-campaigns">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/blog/dmarc-spf-dkim-setup-for-email-campaigns">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="SPF, DKIM ve DMARC kurulumu: doğru yapılandırma sırası">
+  <meta property="og:description" content="Kampanya performansı düşükse sebep metin olmayabilir. Üç kaydın ne işe yaradığı, doğru kurulum sırası ve en sık yapılan dokuz hata.">
+  <meta property="og:url" content="https://gercekgrowth.com/tr/blog/dmarc-spf-dkim-setup-for-email-campaigns">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ana içeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Ana">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html">Ücretsiz araçlar</a>
+      <a href="../blog.html" aria-current="page">Yazılar</a>
+      <a href="../contact.html">İletişim</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../blog/dmarc-spf-dkim-setup-for-email-campaigns.html" lang="en" aria-label="Switch to English">EN</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="a-wrap">
+    <header class="a-head">
+      <div class="wrap">
+        <p class="eyebrow">Rehber / 27 Ağustos 2026 / 3 dk okuma</p>
+        <h1>SPF, DKIM ve DMARC kurulumu: doğru yapılandırma sırası</h1>
+        <p class="a-by">Yazan <a href="../index.html">Ozzy Gercek</a></p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <img class="a-cover" src="../../assets/img/blog/dmarc-spf-dkim-setup-for-email-campaigns.jpg" width="2520" height="1080"
+           alt="SPF&#x27;te 10 DNS sorgusu tavanı vardır; onuncudan sonrası değerlendirilmez.">
+    </div>
+
+    <div class="wrap a-body">
+      <p class="a-answer"><strong>Kısa cevap:</strong> Kampanya sonucu düşükse sorun mesajda değil kimlik doğrulamada olabilir. Üçü farklı işe yarıyor: <strong>SPF</strong> domain adına hangi sunucuların gönderebileceğini listeler, <strong>DKIM</strong> giden postayı imzalayarak değiştirilmediğini kanıtlar, <strong>DMARC</strong> ikisi başarısız olduğunda alıcıya ne yapacağını söyler ve sana rapor gönderir. Doğru kurulum sırası da bu: önce envanter, sonra SPF, sonra DKIM, en son izleme modunda DMARC. En sık kaçırılan detay ise SPF&#x27;in <strong>10 DNS sorgusu tavanı</strong>; onuncudan sonrası hiç değerlendirilmiyor ve bu sessizce bozuluyor.</p>
+      <h2>Neden kimlik doğrulama belirleyici</h2>
+      <p>Inbox sağlayıcıları her gelen postada tek bir soruyu soruyor: bu e-posta gerçekten bu domain adına gönderilebilir mi? Cevap belirsizse posta ya geciktiriliyor ya spam&#x27;e düşüyor ya da doğrudan reddediliyor. B2B tarafında bunun etkilediği yerler deliverability, gönderici itibarı, domain güvenliği, kampanya sonucu ve büyük sağlayıcıların uyum gereksinimleri.</p>
+      <p>Bu artık iyi bir uygulama değil, kapıda kontrol. Google&#x27;ın resmî dokümanına göre 1 Şubat 2024&#x27;ten beri bütün göndericiler için SPF veya DKIM zorunlu; günde 5.000 ve üzeri gönderenler için üçü birden isteniyor.</p>
+      <h2>SPF nedir</h2>
+      <p>Domain adına hangi sunucuların e-posta gönderebileceğini listeleyen bir DNS TXT kaydı. Tek başına yeterli değil, çünkü yönlendirilen postada bozuluyor. Dört kural:</p>
+      <ul class="a-list"><li>Domain başına <strong>tek</strong> kayıt. İki kayıt geçersizdir.</li><li>Meşru gönderim yapan bütün servisleri dahil et.</li><li>Kullanılmayan servisleri çıkar.</li><li><strong>10 DNS sorgusu tavanını</strong> aşma. RFC 7208 bu sınırı koyuyor; `include:`, `a`, `mx`, `ptr`, `exists:` ve `redirect=` mekanizmalarının her biri sorgu harcıyor.</li></ul>
+      <h2>DKIM nedir</h2>
+      <p>Giden e-postaya dijital imza ekler. Alıcı, imzayı domain&#x27;in DNS&#x27;inde duran açık anahtarla doğrulayarak hem gönderimin yetkili olduğunu hem de mesajın yolda değiştirilmediğini görür. SPF&#x27;in yönlendirmede ayakta kalamadığı yerde ayakta kalan mekanizma budur. Mümkün olan yerde 2048-bit anahtar kullan.</p>
+      <h2>DMARC nedir</h2>
+      <p>SPF ve DKIM&#x27;in üstünde çalışır. İki iş yapar: doğrulama başarısız olduğunda alıcıya ne yapacağını söyler ve domain sahibine ne olup bittiğini raporlar. Üç politika seviyesi var: `p=none` sadece izleme, `p=quarantine` başarısız postayı spam&#x27;e yönlendirme, `p=reject` doğrudan red. Çoğu kurum izlemeyle başlıyor, ama aylarca `p=none`&#x27;da bırakılan bir domain korunuyor sayılmaz.</p>
+      <h2>Domain hizalaması</h2>
+      <p>En sık atlanan kavram. Hizalama, alıcının gördüğü From domain&#x27;i ile SPF veya DKIM&#x27;in doğruladığı domain&#x27;in eşleşmesi demek. Üçü de kurulu olduğu hâlde hizalama yoksa DMARC yine başarısız oluyor. Google, toplu göndericiler için SPF veya DKIM&#x27;den en az birinin From ile hizalı olmasını açıkça şart koşuyor.</p>
+      <h2>Kurulum sırası</h2>
+      <ul class="a-list"><li><strong>1. Envanter çıkar.</strong> Senin adına e-posta gönderen bütün platformları listele. Atlanan tek bir araç, sonradan bulunması en zor hatadır.</li><li><strong>2. SPF kaydını birleştir.</strong> Bütün servisleri tek kayıtta topla ve sorgu sayısını say.</li><li><strong>3. Her serviste DKIM&#x27;i aç.</strong> Platform başına ayrı selector kullanılır; hangi selector&#x27;ın hangi araca ait olduğunu not et.</li><li><strong>4. DMARC&#x27;ı `p=none` ile yayımla ve `rua` adresi ekle.</strong> Rapor gelmeye başlamadan sıkılaştırma.</li><li><strong>5. Test et.</strong> E-posta başlıklarında SPF, DKIM ve DMARC sonuçlarını ve hizalamayı doğrula.</li></ul>
+      <h2>En sık yapılan dokuz hata</h2>
+      <ul class="a-list"><li>Domain&#x27;de birden fazla SPF kaydı bırakmak.</li><li>Artık kullanılmayan eski araçları kayıtta unutmak.</li><li>Bir platformda DKIM&#x27;i hiç açmamış olmak.</li><li>10 DNS sorgusu tavanını aşmak ve bunu fark etmemek.</li><li>DMARC&#x27;ı rapor gelmeden `reject`&#x27;e almak ve meşru postayı kesmek.</li><li>`rua` adresi koymamak, dolayısıyla hiç rapor görmemek.</li><li>Hizalamayı kontrol etmemek; üç kayıt da doğru ama DMARC yine başarısız.</li><li>Ayrı gönderim domain&#x27;i kullanmadan ana domain&#x27;den cold email atmak.</li><li>Kayıtları kurup engagement metriklerini hiç izlememek.</li></ul>
+      <h2>Kurulum tek başına yetmiyor</h2>
+      <p>Kimlik doğrulama, inbox&#x27;a girmenin ön koşulu; garantisi değil. Üçü de doğru kurulmuş bir domain, kötü liste ve alakasız mesajla yine spam&#x27;e düşer. Kayıtlar tamamsa sıradaki iş liste kalitesi, hacim yönetimi ve içerik; bunların tam listesi <a href="b2b-email-deliverability-checklist.html">deliverability checklist</a> yazısında.</p>
+      <p>Kendi domain&#x27;inin şu an nerede durduğunu görmek için <a href="../tools/email-auth-checker.html">SPF, DKIM ve DMARC kontrolü</a> canlı DNS sorgusu yapıyor ve sonucu sade bir dille okuyor.</p>
+
+      <h2 class="a-src-h">Kaynaklar</h2>
+      <ol class="a-src"><li><a href="https://support.google.com/a/answer/81126" rel="noopener">Email sender guidelines</a><span class="src-pub">Google Workspace Yönetici Yardımı, resmî doküman</span></li><li><a href="https://redsift.com/guides/bulk-email-sender-requirements" rel="noopener">2026 bulk email sender requirements: Microsoft, Google, and Yahoo compliance guide</a><span class="src-pub">Red Sift, 2026</span></li><li><a href="https://datatracker.ietf.org/doc/html/rfc7208" rel="noopener">RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email</a><span class="src-pub">IETF, 2014</span></li><li><a href="https://datatracker.ietf.org/doc/html/rfc8058" rel="noopener">RFC 8058: Signaling One-Click Functionality for List Email Headers</a><span class="src-pub">IETF, 2017</span></li></ol>
+      <p class="a-disclaim">Yukarıdaki her rakam birincil kaynağına bağlı ve tarihli. Bir rakam ölçülmüş değil de kaynak tarafından ileri sürülmüşse metinde bu belirtiliyor. Güncelliğini yitirmiş bir şey görürsen yaz, düzeltirim.</p>
+    </div>
+  </article>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Outbound&#x27;un için dobra bir cevap ister misin?</h2>
+        <p>30 dakika ayır. Ne yürüttüğüne bakıyoruz, önce neyi kontrol edeceğimi söylüyorum, audit&#x27;in değip değmediğine sen karar veriyorsun.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">Outbound Audit&#x27;i incele</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Alt bilgi">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Bağımsız GTM engineering ve outbound sistem kurulumu. İstanbul merkezli; ABD ve Avrupa&#x27;daki B2B ekiplerle çalışıyorum.</p>
+      </div>
+      <div>
+        <h2>Ana</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Ana sayfa</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Ücretsiz araçlar</a></li>
+        <li><a href="../blog.html">Yazılar</a></li>
+        <li><a href="../contact.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"SPF, DKIM ve DMARC kurulumu: doğru yapılandırma sırası","description":"Kampanya performansı düşükse sebep metin olmayabilir. Üç kaydın ne işe yaradığı, doğru kurulum sırası ve en sık yapılan dokuz hata.","url":"https://gercekgrowth.com/tr/blog/dmarc-spf-dkim-setup-for-email-campaigns","inLanguage":"tr","datePublished":"2026-08-27","dateModified":"2026-08-27","image":"https://gercekgrowth.com/assets/img/blog/dmarc-spf-dkim-setup-for-email-campaigns.jpg","wordCount":585,"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/","jobTitle":"GTM Engineer","sameAs":["https://www.linkedin.com/in/ozzy-gercek-68b6621ab/"]},"publisher":{"@type":"Organization","name":"GercekGrowth","url":"https://gercekgrowth.com/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"Email sender guidelines","url":"https://support.google.com/a/answer/81126"},{"@type":"CreativeWork","name":"2026 bulk email sender requirements: Microsoft, Google, and Yahoo compliance guide","url":"https://redsift.com/guides/bulk-email-sender-requirements"},{"@type":"CreativeWork","name":"RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email","url":"https://datatracker.ietf.org/doc/html/rfc7208"},{"@type":"CreativeWork","name":"RFC 8058: Signaling One-Click Functionality for List Email Headers","url":"https://datatracker.ietf.org/doc/html/rfc8058"}],"about":[{"@type":"Thing","name":"deliverability"},{"@type":"Thing","name":"outbound"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://gercekgrowth.com/tr/"},{"@type":"ListItem","position":2,"name":"Yazılar","item":"https://gercekgrowth.com/tr/blog"},{"@type":"ListItem","position":3,"name":"SPF, DKIM ve DMARC kurulumu: doğru yapılandırma sırası","item":"https://gercekgrowth.com/tr/blog/dmarc-spf-dkim-setup-for-email-campaigns"}]}]}</script>
+</body>
+</html>

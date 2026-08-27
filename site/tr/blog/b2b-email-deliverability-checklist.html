@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B email deliverability checklist: göndermeden önce</title>
+  <meta name="description" content="Kampanya başlatmadan önce tek tek geçilecek on başlık. Google&#x27;ın resmî eşikleri ve gönderim altyapısında sessizce bozulan yerler.">
+  <link rel="canonical" href="https://gercekgrowth.com/tr/blog/b2b-email-deliverability-checklist">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/blog/b2b-email-deliverability-checklist">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/blog/b2b-email-deliverability-checklist">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/blog/b2b-email-deliverability-checklist">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="B2B email deliverability checklist: göndermeden önce">
+  <meta property="og:description" content="Kampanya başlatmadan önce tek tek geçilecek on başlık. Google&#x27;ın resmî eşikleri ve gönderim altyapısında sessizce bozulan yerler.">
+  <meta property="og:url" content="https://gercekgrowth.com/tr/blog/b2b-email-deliverability-checklist">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ana içeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Ana">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html">Ücretsiz araçlar</a>
+      <a href="../blog.html" aria-current="page">Yazılar</a>
+      <a href="../contact.html">İletişim</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../blog/b2b-email-deliverability-checklist.html" lang="en" aria-label="Switch to English">EN</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="a-wrap">
+    <header class="a-head">
+      <div class="wrap">
+        <p class="eyebrow">Rehber / 27 Ağustos 2026 / 3 dk okuma</p>
+        <h1>B2B email deliverability checklist: göndermeden önce</h1>
+        <p class="a-by">Yazan <a href="../index.html">Ozzy Gercek</a></p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <img class="a-cover" src="../../assets/img/blog/b2b-email-deliverability-checklist.jpg" width="2520" height="1080"
+           alt="Google&#x27;ın spam şikâyet eşiği yüzde 0,30; bu eşiği aşınca metin ne olursa olsun daha fazla posta spam sayılıyor.">
+    </div>
+
+    <div class="wrap a-body">
+      <p class="a-answer"><strong>Kısa cevap:</strong> Deliverability, e-posta göndermekle inbox&#x27;a ulaşmak arasındaki fark. Kampanya başlatmadan önce geçilmesi gereken eşik net: Google, Postmaster Tools&#x27;ta raporlanan spam oranının <strong>%0,30&#x27;un altında</strong> kalmasını şart koşuyor ve günde 5.000 ve üzeri gönderen herkes için SPF, DKIM <strong>ve</strong> DMARC&#x27;ı zorunlu tutuyor. Aşağıdaki on başlık, bu eşiğe takılmadan önce kontrol edilecek yerler. Sıralama önemli: altyapı bozukken metin iyileştirmek hiçbir şeyi değiştirmiyor.</p>
+      <h2>1. Gönderim domain&#x27;lerini tek tek çıkar</h2>
+      <p>E-posta gönderen bütün domain ve subdomain&#x27;leri listele: ana şirket domain&#x27;i, satış outreach domain&#x27;leri, pazarlama subdomain&#x27;leri, transactional e-posta domain&#x27;i, destek ve tracking domain&#x27;leri. Aktif olarak izleyemediğin bir domain&#x27;den gönderme; itibarı bozulduğunda bunu ancak sonuçlarından fark edersin.</p>
+      <h2>2. SPF</h2>
+      <ul class="a-list"><li>Domain başına <strong>tek</strong> SPF kaydı olsun. Birden fazla kayıt geçersizdir ve alıcılar kalıcı hata sayar.</li><li>Meşru gönderim yapan bütün araçları kayda dahil et.</li><li>Artık kullanmadığın araçları kayıttan çıkar.</li><li><strong>10 DNS sorgusu sınırını</strong> aşma. RFC 7208 bu tavanı koyuyor ve onuncudan sonrası hiç değerlendirilmiyor; yetkili sandığın gönderici aslında değil.</li><li>Test e-postasında SPF&#x27;in geçtiğini doğrula.</li></ul>
+      <h2>3. DKIM</h2>
+      <ul class="a-list"><li>Google Workspace veya Microsoft 365 için DKIM&#x27;i aç.</li><li>HubSpot ya da kullandığın pazarlama platformu için aç.</li><li>Satış engagement aracın için aç.</li><li>Transactional e-posta aracın için aç.</li><li>Mümkün olan yerde 2048-bit anahtar kullan.</li><li>Test e-postasında DKIM&#x27;in geçtiğini doğrula.</li></ul>
+      <h2>4. DMARC</h2>
+      <ul class="a-list"><li>DMARC kaydını yayımla.</li><li>İzleme aşamasında `p=none` ile başla.</li><li>Toplu rapor adresini (`rua`) ekle; yoksa politika kör çalışır.</li><li>SPF veya DKIM&#x27;den en az birinin From alanındaki domain ile hizalandığını doğrula. Google toplu göndericiler için bunu açıkça şart koşuyor.</li><li>Raporları düzenli incele ve zamanla `quarantine`, sonra `reject` seviyesine ilerle.</li></ul>
+      <h2>5. Sağlayıcı gereksinimleri</h2>
+      <p>Google&#x27;ın resmî dokümanına göre 1 Şubat 2024&#x27;ten beri bütün göndericiler için SPF veya DKIM, geçerli ileri ve geri DNS kaydı, iletimde TLS ve %0,30&#x27;un altında spam oranı zorunlu. Günde 5.000 ve üzeri gönderen toplu göndericiler için SPF, DKIM ve DMARC&#x27;ın üçü birden ve From hizalaması gerekiyor. Pazarlama ve abonelikli mesajlarda RFC 8058 uyumlu tek tıkla abonelikten çıkma şart, gövdede görünür bir çıkış linki de bulunmalı.</p>
+      <p class="a-note">Google, spam oranını %0,10&#x27;un altında tutmayı, %0,30 ve üzerine hiç çıkmamayı öneriyor. Aradaki fark önemli: %0,30 uyum eşiği, %0,10 ise güvenli çalışma bandı.</p>
+      <h2>6. Liste doğrulama</h2>
+      <ul class="a-list"><li>Göndermeden önce adresleri doğrula.</li><li>Mükerrer kayıtları temizle.</li><li>Role-based adresleri (info@, sales@) gözden geçir.</li><li>Çıkmış kayıtları ve bounce almış kontakları suppress et.</li><li>Gerektiğinde olumsuz cevap verenleri de suppress listesine al.</li><li>Eskiyen kayıtları yeniden doğrula; bir yıl önce doğrulanmış liste bugün temiz değildir.</li></ul>
+      <h2>7. İçerik</h2>
+      <ul class="a-list"><li>Gönderici kimliği net olsun.</li><li>Yanıltıcı &quot;Re:&quot; veya &quot;Fwd:&quot; kullanma.</li><li>Cold e-postada gövdeyi kısa tut.</li><li>Cold e-postada link sayısını en aza indir.</li><li>Ağır görsel kullanma.</li><li>Tek ve net bir çağrı bırak.</li></ul>
+      <h2>8. Gönderim hacmi</h2>
+      <ul class="a-list"><li>Yeni bir inbox&#x27;tan ölçülü hacimle başla.</li><li>Kademeli artır; ani sıçrama yapma.</li><li>Bounce oranını izle.</li><li>Şikâyet oranını izle.</li><li>İtibar düşmeye başladığında durdur, hızlanma.</li></ul>
+      <h2>9. İzleme</h2>
+      <ul class="a-list"><li>Google Postmaster Tools&#x27;u kur. Spam oranını gördüğün tek yer burası.</li><li>DMARC raporlarını izle.</li><li>Bounce, şikâyet ve çıkış oranlarını takip et.</li><li>Domain itibarını haftalık kontrol et.</li><li>Sorunlu kampanyayı hızla durdur.</li></ul>
+      <h2>10. İş sonucu takibi</h2>
+      <p>Inbox&#x27;a ulaşmak amaç değil, ön koşul. Ölçülecek şeyler: olumlu cevap, ayarlanan toplantı, gerçekleşen toplantı, nitelikli fırsat, oluşan pipeline değeri, kapanan gelir ve kayıp sebebi. Inbox&#x27;a ulaşan ama nitelikli konuşma üretmeyen bir kampanyanın deliverability sorunu yoktur; hedefleme veya teklif sorunu vardır.</p>
+      <p>Kendi domain&#x27;inin SPF, DKIM ve DMARC tarafında nerede durduğunu görmek için <a href="../tools/email-auth-checker.html">canlı kontrol aracını</a> kullanabilirsin. Kurulumun mantığını baştan okumak istersen <a href="dmarc-spf-dkim-setup-for-email-campaigns.html">SPF, DKIM ve DMARC kurulumu</a> yazısı var. Hedef pazarda kaç e-posta gerektiğini görmek içinse <a href="../tools/lead-calculator.html">pipeline hesaplayıcısı</a>.</p>
+
+      <h2 class="a-src-h">Kaynaklar</h2>
+      <ol class="a-src"><li><a href="https://support.google.com/a/answer/81126" rel="noopener">Email sender guidelines</a><span class="src-pub">Google Workspace Yönetici Yardımı, resmî doküman</span></li><li><a href="https://redsift.com/guides/bulk-email-sender-requirements" rel="noopener">2026 bulk email sender requirements: Microsoft, Google, and Yahoo compliance guide</a><span class="src-pub">Red Sift, 2026</span></li><li><a href="https://datatracker.ietf.org/doc/html/rfc8058" rel="noopener">RFC 8058: Signaling One-Click Functionality for List Email Headers</a><span class="src-pub">IETF, 2017</span></li><li><a href="https://datatracker.ietf.org/doc/html/rfc7208" rel="noopener">RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email</a><span class="src-pub">IETF, 2014</span></li><li><a href="https://postmaster.google.com/" rel="noopener">Postmaster Tools</a><span class="src-pub">Google</span></li></ol>
+      <p class="a-disclaim">Yukarıdaki her rakam birincil kaynağına bağlı ve tarihli. Bir rakam ölçülmüş değil de kaynak tarafından ileri sürülmüşse metinde bu belirtiliyor. Güncelliğini yitirmiş bir şey görürsen yaz, düzeltirim.</p>
+    </div>
+  </article>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Outbound&#x27;un için dobra bir cevap ister misin?</h2>
+        <p>30 dakika ayır. Ne yürüttüğüne bakıyoruz, önce neyi kontrol edeceğimi söylüyorum, audit&#x27;in değip değmediğine sen karar veriyorsun.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">Outbound Audit&#x27;i incele</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Alt bilgi">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Bağımsız GTM engineering ve outbound sistem kurulumu. İstanbul merkezli; ABD ve Avrupa&#x27;daki B2B ekiplerle çalışıyorum.</p>
+      </div>
+      <div>
+        <h2>Ana</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Ana sayfa</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Ücretsiz araçlar</a></li>
+        <li><a href="../blog.html">Yazılar</a></li>
+        <li><a href="../contact.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"B2B email deliverability checklist: göndermeden önce","description":"Kampanya başlatmadan önce tek tek geçilecek on başlık. Google'ın resmî eşikleri ve gönderim altyapısında sessizce bozulan yerler.","url":"https://gercekgrowth.com/tr/blog/b2b-email-deliverability-checklist","inLanguage":"tr","datePublished":"2026-08-27","dateModified":"2026-08-27","image":"https://gercekgrowth.com/assets/img/blog/b2b-email-deliverability-checklist.jpg","wordCount":538,"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/","jobTitle":"GTM Engineer","sameAs":["https://www.linkedin.com/in/ozzy-gercek-68b6621ab/"]},"publisher":{"@type":"Organization","name":"GercekGrowth","url":"https://gercekgrowth.com/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"Email sender guidelines","url":"https://support.google.com/a/answer/81126"},{"@type":"CreativeWork","name":"2026 bulk email sender requirements: Microsoft, Google, and Yahoo compliance guide","url":"https://redsift.com/guides/bulk-email-sender-requirements"},{"@type":"CreativeWork","name":"RFC 8058: Signaling One-Click Functionality for List Email Headers","url":"https://datatracker.ietf.org/doc/html/rfc8058"},{"@type":"CreativeWork","name":"RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email","url":"https://datatracker.ietf.org/doc/html/rfc7208"},{"@type":"CreativeWork","name":"Postmaster Tools","url":"https://postmaster.google.com/"}],"about":[{"@type":"Thing","name":"deliverability"},{"@type":"Thing","name":"outbound"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://gercekgrowth.com/tr/"},{"@type":"ListItem","position":2,"name":"Yazılar","item":"https://gercekgrowth.com/tr/blog"},{"@type":"ListItem","position":3,"name":"B2B email deliverability checklist: göndermeden önce","item":"https://gercekgrowth.com/tr/blog/b2b-email-deliverability-checklist"}]}]}</script>
+</body>
+</html>

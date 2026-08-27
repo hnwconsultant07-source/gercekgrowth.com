@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outbound Makinesini Kur: otomasyon hattını sırala</title>
+  <meta name="description" content="Bir outbound otomasyon hattının on aşamasını doğru sıraya diz ve hangi bağımlılığı kırdığını gör. Göründüğünden zor.">
+  <link rel="canonical" href="https://gercekgrowth.com/tr/tools/automation-builder">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/tools/automation-builder">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/tools/automation-builder">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/tools/automation-builder">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="Outbound Makinesini Kur: otomasyon hattını sırala">
+  <meta property="og:description" content="Bir outbound otomasyon hattının on aşamasını doğru sıraya diz ve hangi bağımlılığı kırdığını gör. Göründüğünden zor.">
+  <meta property="og:url" content="https://gercekgrowth.com/tr/tools/automation-builder">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ana içeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Ana">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html" aria-current="page">Ücretsiz araçlar</a>
+      <a href="../blog.html">Yazılar</a>
+      <a href="../contact.html">İletişim</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../tools/automation-builder.html" lang="en" aria-label="Switch to English">EN</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Ücretsiz araç / Üyelik yok</p>
+      <h1>Outbound Makinesini Kur</h1>
+      <p class="lede" style="margin-top:1.5rem">Bir outbound otomasyon hattının on aşaması, karışık. Çalışması gereken sıraya diz, sonra kurduğunu kontrol et. Çoğu kişi ortayı doğru yapar ve gerçekten pipeline&#x27;a mal olan iki bağımlılığı kırar.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h2 class="tool-h">Aşamalar</h2>
+          <ul class="pool" id="pool"></ul>
+        </div>
+        <div class="tool-panel">
+          <h2 class="tool-h">Senin hattın</h2>
+          <ol class="seq" id="seq"></ol>
+          <p class="seq-empty" id="empty">Eklemek için bir aşamaya tıkla.</p>
+          <div class="btn-row" style="margin-top:1.25rem">
+            <button class="btn btn-primary" type="button" id="check">Kurduğumu kontrol et</button>
+            <button class="btn btn-ghost" type="button" id="again">Karıştır ve tekrar dene</button>
+          </div>
+          <div id="verdict" class="verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><p class="tool-note">Çalışan birden fazla outbound kurgusu vardır ama bağımlılıklar pazarlığa açık değildir: bulmadığın bir listeyi suppress edemezsin, yaktığın bir domain&#x27;i sonradan ısıtamazsın, sınıflandırmadığın cevapları raporlayamazsın.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Outbound&#x27;un için dobra bir cevap ister misin?</h2>
+        <p>30 dakika ayır. Ne yürüttüğüne bakıyoruz, önce neyi kontrol edeceğimi söylüyorum, audit&#x27;in değip değmediğine sen karar veriyorsun.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">Outbound Audit&#x27;i incele</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Alt bilgi">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Bağımsız GTM engineering ve outbound sistem kurulumu. İstanbul merkezli; ABD ve Avrupa&#x27;daki B2B ekiplerle çalışıyorum.</p>
+      </div>
+      <div>
+        <h2>Ana</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Ana sayfa</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Ücretsiz araçlar</a></li>
+        <li><a href="../blog.html">Yazılar</a></li>
+        <li><a href="../contact.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Outbound Makinesini Kur","url":"https://gercekgrowth.com/tr/tools/automation-builder","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Bir outbound otomasyon hattının on aşamasını doğru sıraya diz ve hangi bağımlılığı kırdığını gör. Göründüğünden zor.","inLanguage":"tr","dateModified":"2026-08-27","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://gercekgrowth.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz araçlar","item":"https://gercekgrowth.com/tr/tools"},{"@type":"ListItem","position":3,"name":"Outbound Makinesini Kur","item":"https://gercekgrowth.com/tr/tools/automation-builder"}]}]}</script>
+<script>
+
+(function(){
+  var S = [{"t": "ICP ve tetikleyiciyi tanımla", "w": "Sonraki her adım bunu miras alır. Kimi ve neden hedeflediğini bilmeden sourcing yapmak, listeyi büyütüp pipeline'ı boş bırakmanın yoludur."}, {"t": "Account ve kontakları bul", "w": "Listeyi tanıma göre çek, aracın ilk döndürdüğüne göre değil."}, {"t": "Enrich et ve doğrula", "w": "Boşlukları doldur, adresleri doğrula. Domain'i koruyan şey, göndermeden önce yapılan doğrulamadır."}, {"t": "Suppression uygula", "w": "Mevcut müşterileri, açık opportunity'leri, çıkanları ve DNC'yi çıkar. Bunu atlamak, şirket içi güveni kaybetmenin en hızlı yoludur."}, {"t": "Domain'leri ısıt ve limit koy", "w": "Ayrı gönderim domain'leri, kademeli artış, inbox başına limit. Gönderim başladıktan sonra yapılırsa önlem değil, hasar kontrolü olur."}, {"t": "Segmente göre sequence'e yönlendir", "w": "Segment başına tek mesaj. Gönderimden sonra yapılan yönlendirme, yönlendirme değildir."}, {"t": "Sequence'i gönder", "w": "Multichannel, yalnızca hak ettiği yerde. Hepsi birden değil."}, {"t": "Cevapları yakala ve sınıflandır", "w": "Olumlu, yönlendirme, şimdi değil, asla. Etiketlenmemiş cevap ne raporlanabilir ne de sonradan suppress edilebilir."}, {"t": "CRM'e yaz ve task aç", "w": "Doğrunun kaynağı kayıttır. Sadece sequencer'da kalıyorsa şirket için var olmamıştır."}, {"t": "Toplantı ve pipeline raporla", "w": "Aktivite sonuç değildir. Son adım eksikse kimse sana hangi parçayı düzelteceğini söyleyemez."}], T = {"up": "Yukarı taşı", "down": "Aşağı taşı", "remove": "Çıkar", "perfect": "Kusursuz sıra. Bütün bağımlılıklar yerinde.", "good": "Yaklaştın. Hat çalışır ama aşağıdaki aşamalar yanlış yerde.", "bad": "Bu hat sızdırıyor. Aşağıdaki aşamalar, bağlı oldukları şeyden önce çalışıyor.", "incomplete": "Önce on aşamanın hepsini yerleştir.", "correct": "Doğru sıra"};
+  var pool = document.getElementById("pool"), seq = document.getElementById("seq"),
+      empty = document.getElementById("empty"), verdict = document.getElementById("verdict");
+  var left = [], placed = [];
+
+  function esc(s){ var p = document.createElement("span"); p.textContent = s; return p.innerHTML; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  function render(){
+    pool.innerHTML = left.map(function(i){
+      return '<li><button type="button" class="stage" data-add="'+i+'">'+esc(S[i].t)+'</button></li>';
+    }).join("");
+    seq.innerHTML = placed.map(function(i, pos){
+      return '<li><span class="stage-t">'+esc(S[i].t)+'</span>'
+        + '<span class="stage-ops">'
+        + '<button type="button" data-up="'+pos+'" aria-label="'+esc(T.up)+'">&uarr;</button>'
+        + '<button type="button" data-down="'+pos+'" aria-label="'+esc(T.down)+'">&darr;</button>'
+        + '<button type="button" data-rm="'+pos+'" aria-label="'+esc(T.remove)+'">&times;</button>'
+        + '</span></li>';
+    }).join("");
+    empty.style.display = placed.length ? "none" : "block";
+  }
+
+  function reset(){ left = shuffle(S.map(function(_, i){ return i; })); placed = []; verdict.innerHTML = ""; render(); }
+
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("button"); if(!b) return;
+    var a = b.getAttribute("data-add"), u = b.getAttribute("data-up"),
+        dn = b.getAttribute("data-down"), rm = b.getAttribute("data-rm");
+    if(a !== null && a !== undefined){ var i = +a; placed.push(i); left = left.filter(function(x){ return x !== i; }); verdict.innerHTML=""; render(); }
+    else if(u){ var p = +u; if(p > 0){ var t2 = placed[p-1]; placed[p-1] = placed[p]; placed[p] = t2; verdict.innerHTML=""; render(); } }
+    else if(u === "0"){ /* already first */ }
+    else if(dn !== null && dn !== undefined){ var q = +dn; if(q < placed.length-1){ var t3 = placed[q+1]; placed[q+1] = placed[q]; placed[q] = t3; verdict.innerHTML=""; render(); } }
+    else if(rm !== null && rm !== undefined){ var r = +rm; left.push(placed[r]); placed.splice(r,1); verdict.innerHTML=""; render(); }
+  });
+
+  document.getElementById("again").addEventListener("click", reset);
+  document.getElementById("check").addEventListener("click", function(){
+    if(placed.length < S.length){ verdict.innerHTML = '<p class="v-head v-bad">'+esc(T.incomplete)+'</p>'; return; }
+    var wrong = placed.map(function(i, pos){ return {i:i, pos:pos}; }).filter(function(x){ return x.i !== x.pos; });
+    var head = wrong.length === 0 ? '<p class="v-head v-ok">'+esc(T.perfect)+'</p>'
+             : (wrong.length <= 3 ? '<p class="v-head v-warn">'+esc(T.good)+'</p>'
+                                  : '<p class="v-head v-bad">'+esc(T.bad)+'</p>');
+    var list = wrong.map(function(x){
+      return '<li><strong>'+esc(S[x.i].t)+'</strong>'
+           + '<span class="v-pos">'+esc(T.correct)+' '+(x.i+1)+'</span>'
+           + '<span class="v-why">'+esc(S[x.i].w)+'</span></li>';
+    }).join("");
+    verdict.innerHTML = head + (list ? '<ul class="v-list">'+list+'</ul>' : "");
+  });
+
+  reset();
+})();
+
+</script>
+</body>
+</html>

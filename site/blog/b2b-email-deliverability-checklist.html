@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B email deliverability checklist: check before you send</title>
+  <meta name="description" content="Ten headings to work through before launching a campaign, with Google&#x27;s published thresholds and the places sending setups quietly break.">
+  <link rel="canonical" href="https://gercekgrowth.com/blog/b2b-email-deliverability-checklist">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/blog/b2b-email-deliverability-checklist">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/blog/b2b-email-deliverability-checklist">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/blog/b2b-email-deliverability-checklist">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="B2B email deliverability checklist: check before you send">
+  <meta property="og:description" content="Ten headings to work through before launching a campaign, with Google&#x27;s published thresholds and the places sending setups quietly break.">
+  <meta property="og:url" content="https://gercekgrowth.com/blog/b2b-email-deliverability-checklist">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html">Free tools</a>
+      <a href="../blog.html" aria-current="page">Writing</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../tr/blog/b2b-email-deliverability-checklist.html" lang="tr" aria-label="Türkçe&#x27;ye geç">TR</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="a-wrap">
+    <header class="a-head">
+      <div class="wrap">
+        <p class="eyebrow">Guide / August 27, 2026 / 3 min read</p>
+        <h1>B2B email deliverability checklist: check before you send</h1>
+        <p class="a-by">By <a href="../index.html">Ozzy Gercek</a></p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <img class="a-cover" src="../assets/img/blog/b2b-email-deliverability-checklist.jpg" width="2520" height="1080"
+           alt="Google&#x27;s spam complaint threshold is 0.30 per cent; above it more of your mail is classified as spam whatever the copy says.">
+    </div>
+
+    <div class="wrap a-body">
+      <p class="a-answer"><strong>Short answer:</strong> Deliverability is the difference between sending email and reaching the inbox. The thresholds to clear before launching are published: Google requires the spam rate reported in Postmaster Tools to stay <strong>below 0.30%</strong>, and mandates SPF, DKIM <strong>and</strong> DMARC for anyone sending 5,000 or more messages a day. The ten headings below are what to check before you hit that limit. The order matters: improving the copy while the infrastructure is broken changes nothing.</p>
+      <h2>1. List every sending domain</h2>
+      <p>Write down every domain and subdomain that sends email: the main company domain, sales outreach domains, marketing subdomains, the transactional domain, support and tracking domains. Do not send from a domain you cannot actively monitor; when its reputation goes, you will only notice through the results.</p>
+      <h2>2. SPF</h2>
+      <ul class="a-list"><li>Exactly <strong>one</strong> SPF record per domain. More than one is invalid and receivers treat it as a permanent error.</li><li>Include every tool that legitimately sends on your behalf.</li><li>Remove tools you no longer use.</li><li>Stay under the <strong>10 DNS lookup limit</strong>. RFC 7208 sets that ceiling and anything past the tenth is never evaluated, so a sender you believe is authorised is not.</li><li>Confirm SPF passes on a test message.</li></ul>
+      <h2>3. DKIM</h2>
+      <ul class="a-list"><li>Enable DKIM for Google Workspace or Microsoft 365.</li><li>Enable it for HubSpot or whichever marketing platform you use.</li><li>Enable it for your sales engagement tool.</li><li>Enable it for your transactional email tool.</li><li>Use 2048-bit keys where available.</li><li>Confirm DKIM passes on a test message.</li></ul>
+      <h2>4. DMARC</h2>
+      <ul class="a-list"><li>Publish a DMARC record.</li><li>Start at `p=none` while monitoring.</li><li>Add the aggregate report address (`rua`); without it the policy runs blind.</li><li>Verify that SPF or DKIM aligns with the domain in the From header. Google requires this explicitly for bulk senders.</li><li>Review the reports regularly and move to `quarantine`, then `reject`, over time.</li></ul>
+      <h2>5. Provider requirements</h2>
+      <p>Per Google&#x27;s official documentation, since 1 February 2024 all senders need SPF or DKIM, valid forward and reverse DNS records, TLS in transit, and spam rates below 0.30%. Bulk senders, meaning 5,000 or more messages a day, need all three of SPF, DKIM and DMARC plus From alignment. Marketing and subscribed messages must support RFC 8058 one-click unsubscribe and carry a visible unsubscribe link in the body.</p>
+      <p class="a-note">Google advises keeping the spam rate below 0.10% and never reaching 0.30% or higher. The distinction matters: 0.30% is the compliance ceiling, 0.10% is the safe operating band.</p>
+      <h2>6. List verification</h2>
+      <ul class="a-list"><li>Verify addresses before sending.</li><li>Remove duplicates.</li><li>Review role-based addresses (info@, sales@).</li><li>Suppress unsubscribes and bounced contacts.</li><li>Suppress negative repliers where appropriate.</li><li>Re-verify ageing records; a list verified a year ago is not clean today.</li></ul>
+      <h2>7. Content</h2>
+      <ul class="a-list"><li>Make the sender identity unambiguous.</li><li>No misleading &quot;Re:&quot; or &quot;Fwd:&quot;.</li><li>Keep the body short in cold email.</li><li>Minimise links in cold email.</li><li>Avoid heavy images.</li><li>Leave one clear call to action.</li></ul>
+      <h2>8. Sending volume</h2>
+      <ul class="a-list"><li>Start at modest volume from a new inbox.</li><li>Increase gradually; no sudden spikes.</li><li>Watch the bounce rate.</li><li>Watch the complaint rate.</li><li>When reputation starts falling, stop rather than push.</li></ul>
+      <h2>9. Monitoring</h2>
+      <ul class="a-list"><li>Set up Google Postmaster Tools. It is the only place you see your spam rate.</li><li>Watch the DMARC reports.</li><li>Track bounce, complaint and unsubscribe rates.</li><li>Check domain reputation weekly.</li><li>Pause a problem campaign quickly.</li></ul>
+      <h2>10. Business outcome tracking</h2>
+      <p>Reaching the inbox is not the goal, it is the precondition. What gets measured: positive replies, meetings booked, meetings held, qualified opportunities, pipeline created, closed-won revenue and loss reasons. A campaign that reaches the inbox but produces no qualified conversations does not have a deliverability problem; it has a targeting or offer problem.</p>
+      <p>To see where your own domain stands on SPF, DKIM and DMARC, use <a href="../tools/email-auth-checker.html">the live checker</a>. For the reasoning behind the setup, there is <a href="dmarc-spf-dkim-setup-for-email-campaigns.html">the SPF, DKIM and DMARC guide</a>. To work out how many emails a target market actually requires, the <a href="../tools/lead-calculator.html">pipeline calculator</a> does the arithmetic.</p>
+
+      <h2 class="a-src-h">Sources</h2>
+      <ol class="a-src"><li><a href="https://support.google.com/a/answer/81126" rel="noopener">Email sender guidelines</a><span class="src-pub">Google Workspace Yönetici Yardımı, resmî doküman</span></li><li><a href="https://redsift.com/guides/bulk-email-sender-requirements" rel="noopener">2026 bulk email sender requirements: Microsoft, Google, and Yahoo compliance guide</a><span class="src-pub">Red Sift, 2026</span></li><li><a href="https://datatracker.ietf.org/doc/html/rfc8058" rel="noopener">RFC 8058: Signaling One-Click Functionality for List Email Headers</a><span class="src-pub">IETF, 2017</span></li><li><a href="https://datatracker.ietf.org/doc/html/rfc7208" rel="noopener">RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email</a><span class="src-pub">IETF, 2014</span></li><li><a href="https://postmaster.google.com/" rel="noopener">Postmaster Tools</a><span class="src-pub">Google</span></li></ol>
+      <p class="a-disclaim">Every figure above is linked to its primary source and dated. Where a number is asserted by a source rather than measured, the text says so. If you find something out of date, tell me and I will correct it.</p>
+    </div>
+  </article>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Want a straight answer on your outbound?</h2>
+        <p>Book 30 minutes. We look at what you&#x27;re running, I tell you what I&#x27;d check first, and you decide whether the audit is worth it.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Book a free call <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">See the Outbound Audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Independent GTM engineering and outbound systems work. Based in Istanbul, working with B2B teams across the US and EU.</p>
+      </div>
+      <div>
+        <h2>Primary</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Free tools</a></li>
+        <li><a href="../blog.html">Writing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Book a free call</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"B2B email deliverability checklist: check before you send","description":"Ten headings to work through before launching a campaign, with Google's published thresholds and the places sending setups quietly break.","url":"https://gercekgrowth.com/blog/b2b-email-deliverability-checklist","inLanguage":"en","datePublished":"2026-08-27","dateModified":"2026-08-27","image":"https://gercekgrowth.com/assets/img/blog/b2b-email-deliverability-checklist.jpg","wordCount":619,"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/","jobTitle":"GTM Engineer","sameAs":["https://www.linkedin.com/in/ozzy-gercek-68b6621ab/"]},"publisher":{"@type":"Organization","name":"GercekGrowth","url":"https://gercekgrowth.com/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"Email sender guidelines","url":"https://support.google.com/a/answer/81126"},{"@type":"CreativeWork","name":"2026 bulk email sender requirements: Microsoft, Google, and Yahoo compliance guide","url":"https://redsift.com/guides/bulk-email-sender-requirements"},{"@type":"CreativeWork","name":"RFC 8058: Signaling One-Click Functionality for List Email Headers","url":"https://datatracker.ietf.org/doc/html/rfc8058"},{"@type":"CreativeWork","name":"RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email","url":"https://datatracker.ietf.org/doc/html/rfc7208"},{"@type":"CreativeWork","name":"Postmaster Tools","url":"https://postmaster.google.com/"}],"about":[{"@type":"Thing","name":"deliverability"},{"@type":"Thing","name":"outbound"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gercekgrowth.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://gercekgrowth.com/blog"},{"@type":"ListItem","position":3,"name":"B2B email deliverability checklist: check before you send","item":"https://gercekgrowth.com/blog/b2b-email-deliverability-checklist"}]}]}</script>
+</body>
+</html>

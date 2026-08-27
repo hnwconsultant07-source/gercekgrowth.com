@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outbound Pipeline Hesaplayıcı: lead, e-posta ve maliyet</title>
+  <meta name="description" content="Gelir hedefinden geriye çalışarak outbound&#x27;un ihtiyaç duyduğu lead, e-posta ve toplantı sayısını çıkar; opportunity ve kapanan deal başına maliyeti gör.">
+  <link rel="canonical" href="https://gercekgrowth.com/tr/tools/lead-calculator">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/tools/lead-calculator">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/tools/lead-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/tools/lead-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="Outbound Pipeline Hesaplayıcı: lead, e-posta ve maliyet">
+  <meta property="og:description" content="Gelir hedefinden geriye çalışarak outbound&#x27;un ihtiyaç duyduğu lead, e-posta ve toplantı sayısını çıkar; opportunity ve kapanan deal başına maliyeti gör.">
+  <meta property="og:url" content="https://gercekgrowth.com/tr/tools/lead-calculator">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ana içeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Ana">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html" aria-current="page">Ücretsiz araçlar</a>
+      <a href="../blog.html">Yazılar</a>
+      <a href="../contact.html">İletişim</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../tools/lead-calculator.html" lang="en" aria-label="Switch to English">EN</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Ücretsiz araç / Üyelik yok</p>
+      <h1>Outbound Pipeline Hesaplayıcı</h1>
+      <p class="lede" style="margin-top:1.5rem">Bu çeyrek ihtiyacın olan gelirden başla ve geriye doğru çalış. Kaç kapanan deal, opportunity, toplantı, cevap, lead ve e-posta demek bu; yalnızca data tarafı da opportunity ve deal başına sana kaça mal oluyor.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tool-grid">
+        <form class="tool-panel" id="calc" autocomplete="off" onsubmit="return false">
+          <h2 class="tool-h">Senin rakamların</h2>
+          <div class="fields"><div class="field"><label for="f_revenue">Gelir hedefi (bu çeyrek) <span class="unit">$</span></label><input id="f_revenue" type="number" inputmode="decimal" value="250000" step="10000" min="0"></div><div class="field"><label for="f_acv">Ortalama deal büyüklüğü (ACV) <span class="unit">$</span></label><input id="f_acv" type="number" inputmode="decimal" value="25000" step="1000" min="0"></div><div class="field"><label for="f_win">Opportunity → kapanan <span class="unit">%</span></label><input id="f_win" type="number" inputmode="decimal" value="25" step="1" min="0"></div><div class="field"><label for="f_opp">Toplantı → opportunity <span class="unit">%</span></label><input id="f_opp" type="number" inputmode="decimal" value="40" step="1" min="0"></div><div class="field"><label for="f_mtg">Olumlu cevap → toplantı <span class="unit">%</span></label><input id="f_mtg" type="number" inputmode="decimal" value="60" step="1" min="0"></div><div class="field"><label for="f_reply">Olumlu cevap oranı <span class="unit">%</span></label><input id="f_reply" type="number" inputmode="decimal" value="3" step="0.1" min="0"></div><div class="field"><label for="f_steps">Lead başına e-posta (sequence adımı)</label><input id="f_steps" type="number" inputmode="decimal" value="4" step="1" min="0"></div><div class="field"><label for="f_cpl">Lead başına toplam maliyet <span class="unit">$</span></label><input id="f_cpl" type="number" inputmode="decimal" value="0.6" step="0.05" min="0"></div></div>
+          <button class="btn btn-ghost" type="button" id="reset">Varsayılanlara dön</button>
+        </form>
+        <div class="tool-panel">
+          <h2 class="tool-h">Bunun anlamı</h2>
+          <div class="outgrid" aria-live="polite"><div class="outcell"><span class="outv" id="o_deals">&middot;</span><span class="outl">Gereken kapanan deal</span></div><div class="outcell"><span class="outv" id="o_opps">&middot;</span><span class="outl">Nitelikli opportunity</span></div><div class="outcell"><span class="outv" id="o_meetings">&middot;</span><span class="outl">Ayarlanacak toplantı</span></div><div class="outcell"><span class="outv" id="o_replies">&middot;</span><span class="outl">Olumlu cevap</span></div><div class="outcell"><span class="outv" id="o_leads">&middot;</span><span class="outl">Bulunacak lead</span></div><div class="outcell"><span class="outv" id="o_emails">&middot;</span><span class="outl">Gönderilecek e-posta</span></div><div class="outcell"><span class="outv" id="o_cost">&middot;</span><span class="outl">Lead &amp; data maliyeti</span></div><div class="outcell"><span class="outv" id="o_cpo">&middot;</span><span class="outl">Opportunity başına maliyet</span></div><div class="outcell"><span class="outv" id="o_cpd">&middot;</span><span class="outl">Kapanan deal başına maliyet</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><p class="tool-note">Yön gösterir, tahmin değildir. Sadece lead ve data maliyetini kapsar; headcount, tool ve reklam bütçesi dahil değil. Gerçek dönüşüm oranları hedef pazara, teklifin kalitesine ve deliverability&#x27;ye göre değişir; kendi rakamlarını gir, zincirin tamamı yeniden hesaplanır.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Outbound&#x27;un için dobra bir cevap ister misin?</h2>
+        <p>30 dakika ayır. Ne yürüttüğüne bakıyoruz, önce neyi kontrol edeceğimi söylüyorum, audit&#x27;in değip değmediğine sen karar veriyorsun.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">Outbound Audit&#x27;i incele</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Alt bilgi">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Bağımsız GTM engineering ve outbound sistem kurulumu. İstanbul merkezli; ABD ve Avrupa&#x27;daki B2B ekiplerle çalışıyorum.</p>
+      </div>
+      <div>
+        <h2>Ana</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Ana sayfa</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Ücretsiz araçlar</a></li>
+        <li><a href="../blog.html">Yazılar</a></li>
+        <li><a href="../contact.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Ücretsiz görüşme ayarla</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Outbound Pipeline Hesaplayıcı","url":"https://gercekgrowth.com/tr/tools/lead-calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Gelir hedefinden geriye çalışarak outbound'un ihtiyaç duyduğu lead, e-posta ve toplantı sayısını çıkar; opportunity ve kapanan deal başına maliyeti gör.","inLanguage":"tr","dateModified":"2026-08-27","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://gercekgrowth.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz araçlar","item":"https://gercekgrowth.com/tr/tools"},{"@type":"ListItem","position":3,"name":"Outbound Pipeline Hesaplayıcı","item":"https://gercekgrowth.com/tr/tools/lead-calculator"}]}]}</script>
+<script>
+
+(function(){
+  var D = {"revenue": 250000, "acv": 25000, "win": 25, "opp": 40, "mtg": 60, "reply": 3, "steps": 4, "cpl": 0.6}, MONEY = ["cost", "cpo", "cpd"], LOC = "tr-TR";
+  function g(k){ var el = document.getElementById("f_"+k); var v = parseFloat(el && el.value);
+    return isFinite(v) && v >= 0 ? v : 0; }
+  function fmt(n){ return Math.round(n).toLocaleString(LOC); }
+  function cash(n){ return Math.round(n).toLocaleString(LOC, {style:"currency", currency:"USD", maximumFractionDigits:0}); }
+  function up(k, v){ var el = document.getElementById("o_"+k); if(!el) return;
+    el.textContent = (MONEY.indexOf(k) > -1) ? cash(v) : fmt(v); }
+  function calc(){
+    var rev=g("revenue"), acv=g("acv"), win=g("win")/100, opp=g("opp")/100,
+        mtg=g("mtg")/100, rep=g("reply")/100, steps=g("steps"), cpl=g("cpl");
+    var deals = acv > 0 ? Math.ceil(rev/acv) : 0;
+    var opps  = win > 0 ? Math.ceil(deals/win) : 0;
+    var meet  = opp > 0 ? Math.ceil(opps/opp) : 0;
+    var repl  = mtg > 0 ? Math.ceil(meet/mtg) : 0;
+    var leads = rep > 0 ? Math.ceil(repl/rep) : 0;
+    var mails = Math.round(leads*steps);
+    var cost  = leads*cpl;
+    up("deals",deals); up("opps",opps); up("meetings",meet); up("replies",repl);
+    up("leads",leads); up("emails",mails); up("cost",cost);
+    up("cpo", opps ? cost/opps : 0); up("cpd", deals ? cost/deals : 0);
+  }
+  var form = document.getElementById("calc");
+  if(form){ form.addEventListener("input", calc); }
+  var r = document.getElementById("reset");
+  if(r){ r.addEventListener("click", function(){
+    Object.keys(D).forEach(function(k){ var el=document.getElementById("f_"+k); if(el) el.value = D[k]; });
+    calc(); }); }
+  calc();
+})();
+
+</script>
+</body>
+</html>

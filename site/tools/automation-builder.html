@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build the Outbound Machine: order the automation pipeline</title>
+  <meta name="description" content="Put the ten stages of an outbound automation pipeline in the right order and see which dependencies you broke. Harder than it looks.">
+  <link rel="canonical" href="https://gercekgrowth.com/tools/automation-builder">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/tools/automation-builder">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/tools/automation-builder">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/tools/automation-builder">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="Build the Outbound Machine: order the automation pipeline">
+  <meta property="og:description" content="Put the ten stages of an outbound automation pipeline in the right order and see which dependencies you broke. Harder than it looks.">
+  <meta property="og:url" content="https://gercekgrowth.com/tools/automation-builder">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html" aria-current="page">Free tools</a>
+      <a href="../blog.html">Writing</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../tr/tools/automation-builder.html" lang="tr" aria-label="Türkçe&#x27;ye geç">TR</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free tool / No signup</p>
+      <h1>Build the Outbound Machine</h1>
+      <p class="lede" style="margin-top:1.5rem">Ten stages of an outbound automation pipeline, shuffled. Put them in the order they have to run, then check your build. Most people get the middle right and break the two dependencies that actually cost pipeline.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h2 class="tool-h">Stages</h2>
+          <ul class="pool" id="pool"></ul>
+        </div>
+        <div class="tool-panel">
+          <h2 class="tool-h">Your pipeline</h2>
+          <ol class="seq" id="seq"></ol>
+          <p class="seq-empty" id="empty">Click a stage to add it here.</p>
+          <div class="btn-row" style="margin-top:1.25rem">
+            <button class="btn btn-primary" type="button" id="check">Check my build</button>
+            <button class="btn btn-ghost" type="button" id="again">Shuffle and try again</button>
+          </div>
+          <div id="verdict" class="verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><p class="tool-note">There is more than one workable outbound stack, but the dependencies are not negotiable: you cannot suppress a list you have not sourced, warm a domain after you have burned it, or report on replies you never classified.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Want a straight answer on your outbound?</h2>
+        <p>Book 30 minutes. We look at what you&#x27;re running, I tell you what I&#x27;d check first, and you decide whether the audit is worth it.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Book a free call <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">See the Outbound Audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Independent GTM engineering and outbound systems work. Based in Istanbul, working with B2B teams across the US and EU.</p>
+      </div>
+      <div>
+        <h2>Primary</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Free tools</a></li>
+        <li><a href="../blog.html">Writing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Book a free call</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Build the Outbound Machine","url":"https://gercekgrowth.com/tools/automation-builder","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Put the ten stages of an outbound automation pipeline in the right order and see which dependencies you broke. Harder than it looks.","inLanguage":"en","dateModified":"2026-08-27","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gercekgrowth.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gercekgrowth.com/tools"},{"@type":"ListItem","position":3,"name":"Build the Outbound Machine","item":"https://gercekgrowth.com/tools/automation-builder"}]}]}</script>
+<script>
+
+(function(){
+  var S = [{"t": "Define ICP and trigger", "w": "Everything downstream inherits this. Sourcing before you know who and why is how lists get big and pipelines stay empty."}, {"t": "Source accounts and contacts", "w": "Pull the list against the definition, not against whatever the tool returns first."}, {"t": "Enrich and verify", "w": "Fill the gaps and validate the addresses. Verification before sending is what protects the domain."}, {"t": "Suppress", "w": "Remove existing customers, open opportunities, unsubscribes and DNC. Skipping this is the fastest way to lose trust internally."}, {"t": "Warm domains and set limits", "w": "Separate sending domains, gradual ramp, per-inbox caps. Done after sending starts, it is damage control rather than prevention."}, {"t": "Route into sequences by segment", "w": "One message per segment. Routing after the send is not routing."}, {"t": "Send the sequence", "w": "Multichannel where it earns its place, not everywhere at once."}, {"t": "Capture and classify replies", "w": "Positive, referral, not-now, never. Untagged replies cannot be reported on or suppressed later."}, {"t": "Sync to CRM and create tasks", "w": "The record is the system of truth. If it lands only in the sequencer, it does not exist to the business."}, {"t": "Report on meetings and pipeline", "w": "Activity is not the outcome. If the last step is missing, nobody can tell you which part to fix."}], T = {"up": "Move up", "down": "Move down", "remove": "Remove", "perfect": "Perfect order. Every dependency intact.", "good": "Close. The order runs, but the stages below are out of place.", "bad": "This pipeline leaks. The stages below run before something they depend on.", "incomplete": "Place all ten stages first.", "correct": "Correct position"};
+  var pool = document.getElementById("pool"), seq = document.getElementById("seq"),
+      empty = document.getElementById("empty"), verdict = document.getElementById("verdict");
+  var left = [], placed = [];
+
+  function esc(s){ var p = document.createElement("span"); p.textContent = s; return p.innerHTML; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  function render(){
+    pool.innerHTML = left.map(function(i){
+      return '<li><button type="button" class="stage" data-add="'+i+'">'+esc(S[i].t)+'</button></li>';
+    }).join("");
+    seq.innerHTML = placed.map(function(i, pos){
+      return '<li><span class="stage-t">'+esc(S[i].t)+'</span>'
+        + '<span class="stage-ops">'
+        + '<button type="button" data-up="'+pos+'" aria-label="'+esc(T.up)+'">&uarr;</button>'
+        + '<button type="button" data-down="'+pos+'" aria-label="'+esc(T.down)+'">&darr;</button>'
+        + '<button type="button" data-rm="'+pos+'" aria-label="'+esc(T.remove)+'">&times;</button>'
+        + '</span></li>';
+    }).join("");
+    empty.style.display = placed.length ? "none" : "block";
+  }
+
+  function reset(){ left = shuffle(S.map(function(_, i){ return i; })); placed = []; verdict.innerHTML = ""; render(); }
+
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("button"); if(!b) return;
+    var a = b.getAttribute("data-add"), u = b.getAttribute("data-up"),
+        dn = b.getAttribute("data-down"), rm = b.getAttribute("data-rm");
+    if(a !== null && a !== undefined){ var i = +a; placed.push(i); left = left.filter(function(x){ return x !== i; }); verdict.innerHTML=""; render(); }
+    else if(u){ var p = +u; if(p > 0){ var t2 = placed[p-1]; placed[p-1] = placed[p]; placed[p] = t2; verdict.innerHTML=""; render(); } }
+    else if(u === "0"){ /* already first */ }
+    else if(dn !== null && dn !== undefined){ var q = +dn; if(q < placed.length-1){ var t3 = placed[q+1]; placed[q+1] = placed[q]; placed[q] = t3; verdict.innerHTML=""; render(); } }
+    else if(rm !== null && rm !== undefined){ var r = +rm; left.push(placed[r]); placed.splice(r,1); verdict.innerHTML=""; render(); }
+  });
+
+  document.getElementById("again").addEventListener("click", reset);
+  document.getElementById("check").addEventListener("click", function(){
+    if(placed.length < S.length){ verdict.innerHTML = '<p class="v-head v-bad">'+esc(T.incomplete)+'</p>'; return; }
+    var wrong = placed.map(function(i, pos){ return {i:i, pos:pos}; }).filter(function(x){ return x.i !== x.pos; });
+    var head = wrong.length === 0 ? '<p class="v-head v-ok">'+esc(T.perfect)+'</p>'
+             : (wrong.length <= 3 ? '<p class="v-head v-warn">'+esc(T.good)+'</p>'
+                                  : '<p class="v-head v-bad">'+esc(T.bad)+'</p>');
+    var list = wrong.map(function(x){
+      return '<li><strong>'+esc(S[x.i].t)+'</strong>'
+           + '<span class="v-pos">'+esc(T.correct)+' '+(x.i+1)+'</span>'
+           + '<span class="v-why">'+esc(S[x.i].w)+'</span></li>';
+    }).join("");
+    verdict.innerHTML = head + (list ? '<ul class="v-list">'+list+'</ul>' : "");
+  });
+
+  reset();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1479 @@
+#!/usr/bin/env python3
+"""
+GercekGrowth site generator.
+
+Reads _source/content.json (the single source of truth for every fact on the
+site) and writes the deployable static site into ../site/.
+
+Nothing on the site is hand-written twice: the nav, the footer, the contact
+details, the tool stack and the stat numbers all come from content.json, and
+sitemap.xml / llms.txt are generated from the same data so they cannot drift
+away from the pages.
+
+Run:  python3 build.py
+"""
+
+import html
+import json
+import os
+import re
+import shutil
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parent
+OUT = ROOT / "site"
+
+D = json.loads((SRC / "content.json").read_text(encoding="utf-8"))
+SITE = D["site"]
+BASE = SITE["base_url"].rstrip("/")
+
+# Derived, never hand-typed: the "tools I operate" stat is the length of the list.
+TOOL_COUNT = sum(len(g["items"]) for g in D["toolstack"])
+
+LANGS = ("en", "tr")
+KEYS = ("home", "audit", "tools", "contact", "calculator", "authcheck", "builder", "blog")
+
+# Canonical production paths, one owner per page.
+CANON = {
+    ("en", "home"):    "/",
+    ("en", "audit"):   "/outbound-audit",
+    ("en", "tools"):   "/tools",
+    ("en", "contact"): "/contact",
+    ("tr", "home"):    "/tr/",
+    ("tr", "audit"):   "/tr/outbound-audit",
+    ("tr", "tools"):   "/tr/tools",
+    ("tr", "contact"): "/tr/contact",
+    ("en", "calculator"): "/tools/lead-calculator",
+    ("tr", "calculator"): "/tr/tools/lead-calculator",
+    ("en", "authcheck"):  "/tools/email-auth-checker",
+    ("tr", "authcheck"):  "/tr/tools/email-auth-checker",
+    ("en", "builder"):    "/tools/automation-builder",
+    ("tr", "builder"):    "/tr/tools/automation-builder",
+    ("en", "blog"):       "/blog",
+    ("tr", "blog"):       "/tr/blog",
+}
+
+# On-disk file for each page (relative to site/).
+FILES = {
+    ("en", "home"):    "index.html",
+    ("en", "audit"):   "outbound-audit.html",
+    ("en", "tools"):   "tools.html",
+    ("en", "contact"): "contact.html",
+    ("tr", "home"):    "tr/index.html",
+    ("tr", "audit"):   "tr/outbound-audit.html",
+    ("tr", "tools"):   "tr/tools.html",
+    ("tr", "contact"): "tr/contact.html",
+    ("en", "calculator"): "tools/lead-calculator.html",
+    ("tr", "calculator"): "tr/tools/lead-calculator.html",
+    ("en", "authcheck"):  "tools/email-auth-checker.html",
+    ("tr", "authcheck"):  "tr/tools/email-auth-checker.html",
+    ("en", "builder"):    "tools/automation-builder.html",
+    ("tr", "builder"):    "tr/tools/automation-builder.html",
+    ("en", "blog"):       "blog.html",
+    ("tr", "blog"):       "tr/blog.html",
+}
+
+# Articles register themselves. The slug is the pairing key: the same slug in
+# both languages is what makes two files one article, and what hreflang links.
+ARTICLE_KEYS = []
+for _a in D.get("articles", []):
+    _k = "article:" + _a["slug"]
+    ARTICLE_KEYS.append(_k)
+    CANON[("en", _k)] = "/blog/" + _a["slug"]
+    CANON[("tr", _k)] = "/tr/blog/" + _a["slug"]
+    FILES[("en", _k)] = "blog/" + _a["slug"] + ".html"
+    FILES[("tr", _k)] = "tr/blog/" + _a["slug"] + ".html"
+    D["meta"][_k] = {_l: {"title": _a[_l]["title"], "desc": _a[_l]["description"]} for _l in LANGS}
+
+ARTICLES = {a["slug"]: a for a in D.get("articles", [])}
+
+# Every URL the current live site serves that this build must eventually answer.
+# redirects() diffs this against what was actually built, so porting a page is
+# all it takes for its warning to disappear.
+OLD_URLS = (
+    "/resources/email-deliverability-checklist",
+    "/blog/hubspot-setup-for-b2b-sales-teams",
+    "/blog/hubspot-for-outbound-sales",
+    "/blog/how-to-build-an-sdr-team",
+    "/blog/sdr-team-best-practices",
+    "/blog/healthy-cold-email-campaign",
+    "/blog/dmarc-spf-dkim-setup-for-email-campaigns",
+    "/blog/b2b-email-deliverability-checklist",
+)
+D["meta"]["blog"] = {_l: {"title": D["blog"][_l]["title"], "desc": D["blog"][_l]["desc"]} for _l in LANGS}
+
+# Tool-page titles and descriptions live with the tool content; fold them into
+# the same meta table the rest of the site reads, so head() has one source.
+for _k, _t in D["tool_pages"].items():
+    D["meta"][_k] = {_l: {"title": _t[_l]["title"], "desc": _t[_l]["desc"]} for _l in LANGS}
+
+OG_LOCALE = {"en": "en_US", "tr": "tr_TR"}   # og:locale wants language_TERRITORY
+HREFLANG = {"en": "en", "tr": "tr"}          # hreflang accepts the bare code
+
+MAX_DESC = 160  # Google truncates desktop snippets around here.
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+CUR = "index.html"   # file being rendered, relative to site/ — set by main()
+
+
+def rel(target):
+    """Relative path from the page being rendered to a file in site/."""
+    here = os.path.dirname(CUR) or "."
+    return os.path.relpath(target, here).replace(os.sep, "/")
+
+
+def link(lang, key):
+    return rel(FILES[(lang, key)])
+
+
+def other_lang_link(lang, key):
+    return rel(FILES[("en" if lang == "tr" else "tr", key)])
+
+
+def asset(lang, path):
+    return rel(path)
+
+
+INLINE_LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+BOLD = re.compile(r"\*\*([^*]+)\*\*")
+
+
+def inline(lang, text):
+    """Escape, then allow **bold** and [label](page:key | https://...) only."""
+    out = e(text)
+    out = BOLD.sub(r"<strong>\1</strong>", out)
+
+    def _link(m):
+        label, target = m.group(1), m.group(2)
+        if target.startswith("page:"):
+            return f'<a href="{link(lang, target[5:])}">{label}</a>'
+        return f'<a href="{target}" rel="noopener">{label}</a>'
+
+    return INLINE_LINK.sub(_link, out)
+
+
+WORD = re.compile(r"[\w\u00c0-\u024f']+")
+
+
+def article_words(art, lang):
+    """The word count reading time is derived from. Imported by check.py so the
+    two can never compute it differently."""
+    parts = [art[lang]["answer"]]
+    for blk in art[lang]["body"]:
+        if "h" in blk:
+            parts.append(blk["h"])
+        if "p" in blk:
+            parts.append(blk["p"])
+        for li in blk.get("ul", []):
+            parts.append(li)
+    text = " ".join(parts)
+    text = INLINE_LINK.sub(r"\1", text)
+    return len(WORD.findall(text))
+
+
+def read_time(art, lang):
+    """Minutes, at 200 words per minute, floor of 1."""
+    return max(1, round(article_words(art, lang) / 200))
+
+
+ARW = '<span class="arw" aria-hidden="true">&rarr;</span>'
+CUR_ATTR = ' aria-current="page"'
+LAZY = ' loading="lazy"'
+NOOPEN = ' rel="noopener"'
+CHECK = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+         '<path d="M4 10.5 8 14.5 16 5.5"/></svg>')
+
+
+def head(lang, key, extra_meta=""):
+    m = D["meta"][key][lang]
+    title, desc = m["title"], m["desc"]
+    if not desc.strip():
+        raise SystemExit(f"FAIL: empty meta description for {lang}/{key}")
+    if len(desc) > MAX_DESC:
+        raise SystemExit(
+            f"FAIL: meta description for {lang}/{key} is {len(desc)} chars; "
+            f"Google truncates around {MAX_DESC}.")
+
+    canon = BASE + CANON[(lang, key)]
+    alts = "\n  ".join(
+        f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE + CANON[(l, key)]}">'
+        for l in LANGS)
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}">
+  <link rel="canonical" href="{canon}">
+  {alts}
+  <link rel="alternate" hreflang="x-default" href="{BASE + CANON[('en', key)]}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{e(SITE['brand'])}">
+  <meta property="og:title" content="{e(title)}">
+  <meta property="og:description" content="{e(desc)}">
+  <meta property="og:url" content="{canon}">
+  <meta property="og:image" content="{BASE}/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{OG_LOCALE[lang]}">
+  <meta property="og:locale:alternate" content="{OG_LOCALE['tr' if lang == 'en' else 'en']}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="{rel("assets/img/favicon.svg")}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{rel("assets/css/site.css")}">
+{extra_meta}</head>
+"""
+
+
+NAV_PARENT = {"calculator": "tools", "authcheck": "tools", "builder": "tools"}
+
+
+def nav_current(key):
+    """Which nav item is marked current for this page."""
+    if key.startswith("article:"):
+        return "blog"
+    return NAV_PARENT.get(key, key)
+
+
+def header(lang, key):
+    u = D["ui"][lang]
+    items = [("home", u["nav_home"]), ("audit", u["nav_audit"]),
+             ("tools", u["nav_tools"]), ("blog", u["nav_blog"]), ("contact", u["nav_contact"])]
+    nav = "\n      ".join(
+        f'<a href="{link(lang, k)}"{CUR_ATTR if k == nav_current(key) else ""}>{e(label)}</a>'
+        for k, label in items)
+
+    return f"""<body>
+<a class="skip" href="#main">{e(u['skip'])}</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{link(lang, 'home')}">
+      <span class="dot" aria-hidden="true"></span>{e(SITE['brand'])}
+      <span class="sub">{e(SITE['role'])}</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="{e(u['nav_aria'])}">
+      {nav}
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="{other_lang_link(lang, key)}" lang="{'en' if lang == 'tr' else 'tr'}" aria-label="{e(u['lang_label'])}">{e(u['lang_short'])}</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="{e(u['menu'])}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+"""
+
+
+def footer(lang):
+    u = D["ui"][lang]
+    nav = "\n        ".join(
+        f'<li><a href="{link(lang, k)}">{e(lbl)}</a></li>'
+        for k, lbl in [("home", u["nav_home"]), ("audit", u["nav_audit"]),
+                       ("tools", u["nav_tools"]), ("blog", u["nav_blog"]), ("contact", u["nav_contact"])])
+    return f"""
+<footer class="site-footer" aria-label="{e(u['footer_aria'])}">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{link(lang, 'home')}"><span class="dot" aria-hidden="true"></span>{e(SITE['brand'])}</a>
+        <p class="foot-note">{e(u['footer_note'])}</p>
+      </div>
+      <div>
+        <h2>{e(u['nav_aria'])}</h2>
+        <ul class="foot-links">
+        {nav}
+        </ul>
+      </div>
+      <div>
+        <h2>{e(u['nav_contact'])}</h2>
+        <ul class="foot-links">
+          <li><a href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])}</a></li>
+          <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
+          <li><a href="{SITE['linkedin']}" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> {e(SITE['person'])} &middot; {e(SITE['role'])}</span>
+      <span>{e(u['footer_rights'])}</span>
+    </div>
+  </div>
+</footer>
+<script src="{asset(lang, 'assets/js/site.js')}" defer></script>
+"""
+
+
+def jsonld(obj):
+    return ('<script type="application/ld+json">'
+            + json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+            + "</script>\n")
+
+
+def cta_band(lang, key_exclude=None):
+    u = D["ui"][lang]
+    txt = {
+        "en": ("Want a straight answer on your outbound?",
+               "Book 30 minutes. We look at what you're running, I tell you what I'd check first, and you decide whether the audit is worth it."),
+        "tr": ("Outbound'un için dobra bir cevap ister misin?",
+               "30 dakika ayır. Ne yürüttüğüne bakıyoruz, önce neyi kontrol edeceğimi söylüyorum, audit'in değip değmediğine sen karar veriyorsun."),
+    }[lang]
+    second = (f'<a class="btn btn-ghost" href="{link(lang, "audit")}">{e(u["cta_audit_see"])}</a>'
+              if key_exclude != "audit" else
+              f'<a class="btn btn-ghost" href="mailto:{SITE["email"]}">{e(u["cta_email"])}</a>')
+    return f"""
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>{e(txt[0])}</h2>
+        <p>{e(txt[1])}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])} {ARW}</a>
+          {second}
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+
+
+def schematic(lang):
+    h = D["hero"][lang]
+    nodes = h["nodes"]
+    ys = [26, 84, 142, 200, 258]
+    circles, labels, idx = [], [], []
+    for i, (n, y) in enumerate(zip(nodes, ys)):
+        last = i == len(nodes) - 1
+        circles.append(f'<rect class="sch-node{" sch-node-on" if last else ""}" x="23" y="{y - 7}" width="14" height="14"/>')
+        circles.append(f'<line class="sch-lead" x1="140" x2="386" y1="{y}" y2="{y}"/>')
+        labels.append(f'<text class="sch-label{" sch-label-on" if last else ""}" x="56" y="{y + 4}">{e(n)}</text>')
+        idx.append(f'<text class="sch-label" x="404" y="{y + 4}" text-anchor="end" opacity=".45">{i + 1:02d}</text>')
+    aria = h["diagram_label"] + ": " + " → ".join(nodes)
+    return f"""      <div class="schematic">
+        <p class="schematic-cap"><span>{e(h['diagram_label'])}</span><span class="live">flow</span></p>
+        <svg viewBox="0 0 420 290" role="img" aria-label="{e(aria)}">
+          <path class="sch-track" d="M30 26 V258"/>
+          <path class="sch-flow" d="M30 26 V258"/>
+          {"".join(circles)}
+          {"".join(labels)}
+          {"".join(idx)}
+        </svg>
+      </div>"""
+
+
+def spotlight(lang):
+    sp = D["spotlight"][lang]
+    pts = "".join(
+        f'<div class="hl-pt"><h3>{e(pt["t"])}</h3><p>{e(pt["b"])}</p></div>' for pt in sp["points"])
+    return f"""
+  <section class="section" id="startups" aria-labelledby="hl-h">
+    <div class="wrap">
+      <div class="hl">
+        <div class="hl-head">
+          <p class="hl-eyebrow">{e(sp['eyebrow'])}</p>
+          <h2 id="hl-h">{e(sp['h'])}</h2>
+          <p class="hl-body">{e(sp['body'])}</p>
+          <p class="hl-close">{e(sp['close'])}</p>
+          <a class="btn hl-btn" href="{SITE['calendly']}" rel="noopener">{e(sp['cta'])} {ARW}</a>
+        </div>
+        <div class="hl-grid">{pts}</div>
+      </div>
+    </div>
+  </section>
+"""
+
+
+def page_home(lang):
+    u, h, s = D["ui"][lang], D["hero"][lang], D["sections"][lang]
+
+    stats = "".join(
+        f'<div class="stat"><b>{e(str(TOOL_COUNT) if st["value"] == "AUTO_TOOLCOUNT" else st["value"])}</b>'
+        f'<span>{e(st[lang])}</span></div>' for st in D["stats"])
+
+    groups_html = []
+    for gi, g in enumerate(D["service_groups"], 1):
+        cards = []
+        for i, sv in enumerate(g["services"], 1):
+            title = e(sv[lang + "_title"])
+            if sv.get("link"):
+                title = f'<a href="{link(lang, sv["link"])}">{title}</a>'
+            cards.append(f'<article class="card"><p class="num">{i:02d}</p>'
+                         f'<h4>{title}</h4><p>{e(sv[lang])}</p></article>')
+        groups_html.append(
+            f'<section class="svc-group" aria-labelledby="svc-{g["id"]}">'
+            f'<div class="svc-group-head"><span class="idx">{gi:02d}</span>'
+            f'<h3 id="svc-{g["id"]}">{e(g[lang + "_title"])}</h3></div>'
+            f'<p class="svc-group-lede">{e(g[lang + "_lede"])}</p>'
+            f'<div class="grid-cards" data-n="{len(cards)}">{"".join(cards)}</div></section>')
+    services = "".join(groups_html)
+
+    values = "".join(
+        f'<div class="spec"><dt>{e(v[lang + "_title"])}</dt><dd>{e(v[lang])}</dd></div>'
+        for v in D["values"])
+
+    stack = "".join(
+        f'<div class="stack-group"><h3>{e(g["group"])}</h3><ul class="chips">'
+        + "".join(f"<li>{e(t)}</li>" for t in g["items"]) + "</ul></div>"
+        for g in D["toolstack"])
+
+    about = D["about"]
+    now_line = about.get(lang + "_now", "").strip()
+    about_now = f"<p>{e(now_line)}</p>" if now_line else ""
+    open_line = about.get(lang + "_open", "").strip()
+    about_note = f'<aside class="about-note"><p>{e(open_line)}</p></aside>' if open_line else ""
+
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
+             "name": SITE["brand"], "inLanguage": lang},
+            {"@type": "Person", "@id": BASE + "/#person", "name": SITE["person"],
+             "jobTitle": SITE["role"], "url": BASE + "/", "email": SITE["email"],
+             "sameAs": [SITE["linkedin"]],
+             "address": {"@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR"}},
+            {"@type": "ProfessionalService", "@id": BASE + "/#service",
+             "name": SITE["brand"], "url": BASE + "/", "founder": {"@id": BASE + "/#person"},
+             "description": D["meta"]["home"][lang]["desc"],
+             "areaServed": ["US", "EU", "TR"],
+             "dateModified": SITE.get("updated", ""),
+             "knowsAbout": ([t for g in D["toolstack"] for t in g["items"]]
+                            + [s[lang + "_title"] for g in D["service_groups"] for s in g["services"]]
+                            + [p["t"] for p in D["spotlight"][lang]["points"]]),
+             "audience": {"@type": "Audience",
+                          "audienceType": "Turkish B2B startups entering the US and EU markets",
+                          "geographicArea": [{"@type": "Country", "name": "Turkey"},
+                                             {"@type": "Country", "name": "United States"}]},
+             "hasOfferCatalog": {
+                 "@type": "OfferCatalog", "name": "Services",
+                 "itemListElement": [
+                     {"@type": "OfferCatalog", "name": g[lang + "_title"],
+                      "itemListElement": [
+                          {"@type": "Offer",
+                           "itemOffered": {"@type": "Service", "name": s[lang + "_title"],
+                                           "description": s[lang]}}
+                          for s in g["services"]]}
+                     for g in D["service_groups"]]}},
+        ]})
+
+    return head(lang, "home") + header(lang, "home") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{e(h['eyebrow'])}</p>
+        <h1>{e(h['h1'])}</h1>
+        <p class="lede">{e(h['sub'])}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])} {ARW}</a>
+          <a class="btn btn-ghost" href="{link(lang, 'audit')}">{e(u['cta_audit'])}</a>
+        </div>
+      </div>
+{schematic(lang)}
+    </div>
+  </section>
+
+  <div class="stats-wrap"><div class="stats">{stats}</div></div>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="eyebrow">01 / {e(u["sect_labels"]["services"])}</p>
+        <h2>{e(s['services'])}</h2>
+      </div>
+      {services}
+    </div>
+  </section>
+{spotlight(lang)}
+  <section class="section" id="values">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="eyebrow">02 / {e(u["sect_labels"]["values"])}</p>
+        <h2>{e(s['values'])}</h2>
+      </div>
+      <dl class="specs">{values}</dl>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="eyebrow">03 / {e(u["sect_labels"]["stack"])}</p>
+        <h2>{e(s['stack'])}</h2>
+      </div>
+      {stack}
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="eyebrow">04 / {e(u["sect_labels"]["about"])}</p>
+        <h2>{e(s['about'])}</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-body"><p>{e(about[lang])}</p>{about_now}</div>
+        {about_note}
+      </div>
+    </div>
+  </section>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_audit(lang):
+    u, a = D["ui"][lang], D["audit"][lang]
+
+    includes = "".join(f"<li>{CHECK}<span>{e(x)}</span></li>" for x in a["includes"])
+    steps = "".join(
+        f'<li><span class="n">{i + 1:02d}</span><div><h3>{e(st["title"])}</h3><p>{e(st["body"])}</p></div></li>'
+        for i, st in enumerate(a["steps"]))
+    fit = "".join(f"<li>{e(x)}</li>" for x in a["fit"])
+    nofit = "".join(f"<li>{e(x)}</li>" for x in a["nofit"])
+    faq = "".join(
+        f'<details><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in a["faq"])
+
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Service", "name": "Outbound Audit",
+             "serviceType": "Outbound systems audit",
+             "provider": {"@type": "Person", "name": SITE["person"], "url": BASE + "/"},
+             "description": D["meta"]["audit"][lang]["desc"],
+             "url": BASE + CANON[(lang, "audit")],
+             "dateModified": SITE.get("updated", ""),
+             "areaServed": ["US", "EU", "TR"]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": f["q"],
+                 "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in a["faq"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_audit"], "item": BASE + CANON[(lang, "audit")]}]},
+        ]})
+
+    return head(lang, "audit") + header(lang, "audit") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{e(a['eyebrow'])}</p>
+      <h1>{e(a['h1'])} <span class="muted">{e(a['h1_sub'])}</span></h1>
+      <p class="lede" style="margin-top:1.5rem">{e(a['intro'])}</p>
+      <div class="btn-row" style="margin-top:2.25rem">
+        <a class="btn btn-primary" href="{SITE['calendly']}" rel="noopener">{e(a['cta_primary'])} {ARW}</a>
+        <a class="btn btn-ghost" href="{link(lang, 'contact')}">{e(a['cta_secondary'])}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><p class="eyebrow">01</p><h2>{e(a['includes_title'])}</h2></div>
+      <ul class="checklist">{includes}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><p class="eyebrow">02</p><h2>{e(a['steps_title'])}</h2></div>
+      <ol class="rail">{steps}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><p class="eyebrow">03</p><h2>{e(a['deliver_title'])}</h2></div>
+      <p class="lede">{e(a['deliver'])}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="fit-grid">
+        <div class="fit-box fit-yes"><h3>{e(a['fit_title'])}</h3><ul>{fit}</ul></div>
+        <div class="fit-box fit-no"><h3>{e(a['nofit_title'])}</h3><ul>{nofit}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><p class="eyebrow">04</p><h2>{e(a['faq_title'])}</h2></div>
+      <div class="faq">{faq}</div>
+    </div>
+  </section>
+{cta_band(lang, key_exclude="audit")}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_tools(lang):
+    u, tp = D["ui"][lang], D["tools_page"][lang]
+    kind_label = {"tool": {"en": "Free tool", "tr": "Ücretsiz araç"},
+                  "resource": {"en": "Free PDF", "tr": "Ücretsiz PDF"}}
+    cards = "".join(
+        f'<a class="tool" href="{link(lang, t["key"]) if t.get("key") else t["url"]}"><span class="kind">{e(kind_label[t["kind"]][lang])}</span>'
+        f'<h2>{e(t[lang + "_title"])}</h2><p>{e(t[lang])}</p>'
+        f'<span class="go">{e(tp["download"] if t["kind"] == "resource" else tp["open"])} {ARW}</span></a>'
+        for t in D["tools"])
+
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "name": D["meta"]["tools"][lang]["title"],
+             "description": D["meta"]["tools"][lang]["desc"],
+             "url": BASE + CANON[(lang, "tools")],
+             "hasPart": [{"@type": "WebApplication" if t["kind"] == "tool" else "CreativeWork",
+                          "name": t[lang + "_title"],
+                          "url": (BASE + CANON[(lang, t["key"])]) if t.get("key") else t["url"],
+                          "applicationCategory": "BusinessApplication",
+                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+                         for t in D["tools"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_tools"], "item": BASE + CANON[(lang, "tools")]}]},
+        ]})
+
+    return head(lang, "tools") + header(lang, "tools") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{e(u['nav_tools'])}</p>
+      <h1>{e(tp['h1'])}</h1>
+      <p class="lede" style="margin-top:1.5rem">{e(tp['intro'])}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><div class="tool-list">{cards}</div></div>
+  </section>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_contact(lang):
+    u, c = D["ui"][lang], D["contact"][lang]
+    hrefs = {"calendly": SITE["calendly"], "email": "mailto:" + SITE["email"], "linkedin": SITE["linkedin"]}
+    cards = "".join(
+        f'<a class="contact-card" href="{hrefs[cd["type"]]}"{NOOPEN if cd["type"] != "email" else ""}>'
+        f'<span class="label">{e(cd["label"])}</span><span class="value">{e(cd["value"])}</span>'
+        f'<span class="go">{e(cd["action"])} {ARW}</span></a>' for cd in c["cards"])
+    expect = "".join(f"<li>{e(x)}</li>" for x in c["expect"])
+
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "ContactPage", "url": BASE + CANON[(lang, "contact")],
+             "name": D["meta"]["contact"][lang]["title"],
+             "mainEntity": {"@type": "Person", "name": SITE["person"], "jobTitle": SITE["role"],
+                            "email": SITE["email"], "sameAs": [SITE["linkedin"]]}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_contact"], "item": BASE + CANON[(lang, "contact")]}]},
+        ]})
+
+    return head(lang, "contact") + header(lang, "contact") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{e(u['nav_contact'])}</p>
+      <h1>{e(c['h1'])}</h1>
+      <p class="lede" style="margin-top:1.5rem">{e(c['intro'])}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><div class="contact-grid">{cards}</div></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><p class="eyebrow">01</p><h2>{e(c['expect_title'])}</h2></div>
+      <ul class="plain-list">{expect}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><p class="eyebrow">02</p><h2>{e(c['where_title'])}</h2></div>
+      <p class="lede">{e(c['where'])}</p>
+    </div>
+  </section>
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_404():
+    lang = "en"
+    u = D["ui"][lang]
+    body = head(lang, "home").replace("<title>", "<title>404: ").replace(
+        f'<link rel="canonical" href="{BASE}/">', '<meta name="robots" content="noindex">')
+    return body + header(lang, "home") + f"""
+<main id="main">
+  <div class="wrap center-page">
+    <div>
+      <p class="code">404</p>
+      <h1 style="margin:1rem 0">This page isn't here.</h1>
+      <p class="lede" style="margin-inline:auto">The link may be old or mistyped. Bu sayfa bulunamadı.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:2rem">
+        <a class="btn btn-primary" href="/">{e(u['nav_home'])} {ARW}</a>
+        <a class="btn btn-ghost" href="/tr/">Türkçe</a>
+      </div>
+    </div>
+  </div>
+</main>
+{footer(lang)}</body>
+</html>
+"""
+
+
+
+# ---------------------------------------------------------------------------
+# Tool pages. Each is fully client-side: the calculator is arithmetic, the
+# checker reads public DNS over HTTPS from the visitor's own browser, and the
+# builder is a local ordering exercise. No backend, nothing stored.
+# ---------------------------------------------------------------------------
+
+def tool_shell(lang, key, body, extra_js=""):
+    t = D["tool_pages"][key][lang]
+    u = D["ui"][lang]
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebApplication", "name": t["h1"], "url": BASE + CANON[(lang, key)],
+             "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+             "description": t["desc"], "inLanguage": lang,
+             "dateModified": SITE.get("updated", ""),
+             "isAccessibleForFree": True,
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+             "author": {"@type": "Person", "name": SITE["person"], "url": BASE + "/"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_tools"], "item": BASE + CANON[(lang, "tools")]},
+                {"@type": "ListItem", "position": 3, "name": t["h1"], "item": BASE + CANON[(lang, key)]}]},
+        ]})
+    return head(lang, key) + header(lang, key) + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{e(t['eyebrow'])}</p>
+      <h1>{e(t['h1'])}</h1>
+      <p class="lede" style="margin-top:1.5rem">{e(t['intro'])}</p>
+    </div>
+  </section>
+{body}
+  <section class="section">
+    <div class="wrap"><p class="tool-note">{e(t['note'])}</p></div>
+  </section>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}<script>
+{extra_js}
+</script>
+</body>
+</html>
+"""
+
+
+def page_calculator(lang):
+    t = D["tool_pages"]["calculator"][lang]
+    fields = "".join(
+        f'<div class="field"><label for="f_{f["k"]}">{e(f["label"])}'
+        + (f' <span class="unit">{e(f["unit"])}</span>' if f["unit"] else "")
+        + f'</label><input id="f_{f["k"]}" type="number" inputmode="decimal" '
+          f'value="{f["v"]}" step="{f["step"]}" min="0"></div>'
+        for f in t["fields"])
+    outs = "".join(
+        f'<div class="outcell"><span class="outv" id="o_{o["k"]}">&middot;</span>'
+        f'<span class="outl">{e(o["label"])}</span></div>' for o in t["outputs"])
+
+    body = f"""
+  <section class="section">
+    <div class="wrap">
+      <div class="tool-grid">
+        <form class="tool-panel" id="calc" autocomplete="off" onsubmit="return false">
+          <h2 class="tool-h">{e(t['inputs_title'])}</h2>
+          <div class="fields">{fields}</div>
+          <button class="btn btn-ghost" type="button" id="reset">{e(t['reset'])}</button>
+        </form>
+        <div class="tool-panel">
+          <h2 class="tool-h">{e(t['outputs_title'])}</h2>
+          <div class="outgrid" aria-live="polite">{outs}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+    import json as _j
+    defaults = _j.dumps({f["k"]: f["v"] for f in t["fields"]})
+    money_keys = _j.dumps([o["k"] for o in t["outputs"] if o.get("money")])
+    loc = "tr-TR" if lang == "tr" else "en-US"
+    js = """
+(function(){
+  var D = __DEFAULTS__, MONEY = __MONEY__, LOC = "__LOC__";
+  function g(k){ var el = document.getElementById("f_"+k); var v = parseFloat(el && el.value);
+    return isFinite(v) && v >= 0 ? v : 0; }
+  function fmt(n){ return Math.round(n).toLocaleString(LOC); }
+  function cash(n){ return Math.round(n).toLocaleString(LOC, {style:"currency", currency:"USD", maximumFractionDigits:0}); }
+  function up(k, v){ var el = document.getElementById("o_"+k); if(!el) return;
+    el.textContent = (MONEY.indexOf(k) > -1) ? cash(v) : fmt(v); }
+  function calc(){
+    var rev=g("revenue"), acv=g("acv"), win=g("win")/100, opp=g("opp")/100,
+        mtg=g("mtg")/100, rep=g("reply")/100, steps=g("steps"), cpl=g("cpl");
+    var deals = acv > 0 ? Math.ceil(rev/acv) : 0;
+    var opps  = win > 0 ? Math.ceil(deals/win) : 0;
+    var meet  = opp > 0 ? Math.ceil(opps/opp) : 0;
+    var repl  = mtg > 0 ? Math.ceil(meet/mtg) : 0;
+    var leads = rep > 0 ? Math.ceil(repl/rep) : 0;
+    var mails = Math.round(leads*steps);
+    var cost  = leads*cpl;
+    up("deals",deals); up("opps",opps); up("meetings",meet); up("replies",repl);
+    up("leads",leads); up("emails",mails); up("cost",cost);
+    up("cpo", opps ? cost/opps : 0); up("cpd", deals ? cost/deals : 0);
+  }
+  var form = document.getElementById("calc");
+  if(form){ form.addEventListener("input", calc); }
+  var r = document.getElementById("reset");
+  if(r){ r.addEventListener("click", function(){
+    Object.keys(D).forEach(function(k){ var el=document.getElementById("f_"+k); if(el) el.value = D[k]; });
+    calc(); }); }
+  calc();
+})();
+""".replace("__DEFAULTS__", defaults).replace("__MONEY__", money_keys).replace("__LOC__", loc)
+    return tool_shell(lang, "calculator", body, js)
+
+
+def page_authcheck(lang):
+    import json as _j
+    t = D["tool_pages"]["authcheck"][lang]
+    body = f"""
+  <section class="section">
+    <div class="wrap">
+      <form class="tool-panel" id="ac" autocomplete="off" onsubmit="return false">
+        <div class="fields fields-row">
+          <div class="field"><label for="ac_domain">{e(t['domain_label'])}</label>
+            <input id="ac_domain" type="text" placeholder="{e(t['domain_ph'])}" spellcheck="false"></div>
+          <div class="field"><label for="ac_sel">{e(t['selector_label'])}</label>
+            <input id="ac_sel" type="text" value="google" placeholder="{e(t['selector_ph'])}" spellcheck="false"></div>
+        </div>
+        <p class="field-help">{e(t['selector_help'])}</p>
+        <button class="btn btn-primary" type="submit" id="ac_go">{e(t['run'])}</button>
+      </form>
+      <div id="ac_out" class="ac-out" aria-live="polite"></div>
+    </div>
+  </section>
+"""
+    js = """
+(function(){
+  var M = __MSG__, L = __LABELS__;
+  var RUN = "__RUN__", BUSY = "__BUSY__", ERRD = "__ERRD__", ERRN = "__ERRN__";
+  var out = document.getElementById("ac_out"), go = document.getElementById("ac_go");
+  var form = document.getElementById("ac");
+
+  function esc(s){ var p = document.createElement("span"); p.textContent = s; return p.innerHTML; }
+
+  function txt(name){
+    var urls = ["https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=TXT",
+                "https://dns.google/resolve?name=" + encodeURIComponent(name) + "&type=TXT"];
+    function tryOne(i){
+      if(i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i], {headers:{"Accept":"application/dns-json"}})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(j){
+          return (j.Answer || []).filter(function(a){ return a.type === 16; })
+            .map(function(a){ return String(a.data).replace(/^"|"$/g,"").replace(/"\s*"/g,""); });
+        })
+        .catch(function(){ return tryOne(i+1); });
+    }
+    return tryOne(0);
+  }
+
+  function card(title, state, record, notes){
+    var cls = state === "ok" ? "ac-ok" : (state === "warn" ? "ac-warn" : "ac-bad");
+    var h = '<article class="ac-card ' + cls + '"><h2>' + esc(title) + '</h2>';
+    h += '<p class="ac-lab">' + esc(record ? L.record : L.none) + '</p>';
+    if(record){ h += '<pre class="ac-rec">' + esc(record) + '</pre>'; }
+    h += '<p class="ac-lab">' + esc(L.notes) + '</p><ul class="ac-notes">';
+    notes.forEach(function(n){ h += '<li>' + esc(n) + '</li>'; });
+    return h + '</ul></article>';
+  }
+
+  function spfLookups(rec){
+    var n = 0, parts = rec.split(/\s+/);
+    parts.forEach(function(p){
+      if(/^include:/i.test(p) || /^exists:/i.test(p) || /^redirect=/i.test(p) ||
+         /^ptr$/i.test(p) || /^ptr:/i.test(p) || /^mx$/i.test(p) || /^mx:/i.test(p) ||
+         /^a$/i.test(p) || /^a:/i.test(p)) n++;
+    });
+    return n;
+  }
+
+  function run(){
+    var dom = (document.getElementById("ac_domain").value || "").trim().toLowerCase()
+                .replace(/^https?:\/\//,"").replace(/\/.*$/,"").replace(/^www\./,"");
+    var sel = (document.getElementById("ac_sel").value || "google").trim();
+    if(!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(dom)){ out.innerHTML = '<p class="ac-err">' + esc(ERRD) + '</p>'; return; }
+    go.disabled = true; go.textContent = BUSY; out.innerHTML = "";
+
+    Promise.all([txt(dom), txt(sel + "._domainkey." + dom), txt("_dmarc." + dom)])
+      .then(function(res){
+        if(res[0] === null && res[1] === null && res[2] === null){
+          out.innerHTML = '<p class="ac-err">' + esc(ERRN) + '</p>'; return;
+        }
+        var html = "";
+
+        // SPF
+        var spfAll = (res[0] || []).filter(function(r){ return /^v=spf1/i.test(r); });
+        var spf = spfAll[0] || "", n = [], st = "bad";
+        if(!spf){ n.push(M.spf_none); }
+        else {
+          if(spfAll.length > 1) n.push(M.spf_multi);
+          if(/-all\s*$/i.test(spf)){ st = "ok"; n.push(M.spf_ok); }
+          else if(/~all\s*$/i.test(spf)){ st = "warn"; n.push(M.spf_soft); }
+          else if(/[?+]all\s*$/i.test(spf)){ st = "bad"; n.push(M.spf_weak); }
+          else { st = "warn"; n.push(M.spf_noall); }
+          var lk = spfLookups(spf);
+          if(lk > 10){ st = "bad"; n.push(M.spf_lookups_warn.replace("{n}", lk)); }
+          else { n.push(M.spf_lookups_ok.replace("{n}", lk)); }
+          if(spfAll.length > 1) st = "bad";
+        }
+        html += card("SPF", st, spf, n);
+
+        // DKIM
+        var dk = (res[1] || []).filter(function(r){ return /v=DKIM1|(^|;)\s*p=/i.test(r); })[0] || "";
+        n = []; st = "bad";
+        if(!dk){ n.push(M.dkim_none); }
+        else if(/(^|;)\s*p=\s*(;|$)/i.test(dk)){ st = "bad"; n.push(M.dkim_revoked); }
+        else { st = "ok"; n.push(M.dkim_ok); }
+        html += card("DKIM (" + sel + ")", st, dk, n);
+
+        // DMARC
+        var dm = (res[2] || []).filter(function(r){ return /^v=DMARC1/i.test(r); })[0] || "";
+        n = []; st = "bad";
+        if(!dm){ n.push(M.dmarc_none); }
+        else {
+          var pol = (dm.match(/[;\s]p=\s*([a-z]+)/i) || [])[1];
+          if(pol === "reject"){ st = "ok"; n.push(M.dmarc_reject); }
+          else if(pol === "quarantine"){ st = "warn"; n.push(M.dmarc_quarantine); }
+          else { st = "warn"; n.push(M.dmarc_none_policy); }
+          var pct = (dm.match(/[;\s]pct=\s*(\d+)/i) || [])[1];
+          if(pct && pct !== "100"){ n.push(M.dmarc_pct.replace("{n}", pct)); if(st === "ok") st = "warn"; }
+          if(/rua=/i.test(dm)){ n.push(M.dmarc_rua); } else { n.push(M.dmarc_norua); if(st === "ok") st = "warn"; }
+        }
+        html += card("DMARC", st, dm, n);
+
+        out.innerHTML = html;
+      })
+      .catch(function(){ out.innerHTML = '<p class="ac-err">' + esc(ERRN) + '</p>'; })
+      .then(function(){ go.disabled = false; go.textContent = RUN; });
+  }
+
+  if(form){ form.addEventListener("submit", function(ev){ ev.preventDefault(); run(); }); }
+  if(go){ go.addEventListener("click", run); }
+})();
+""".replace("__MSG__", _j.dumps(t["msg"], ensure_ascii=False)) \
+   .replace("__LABELS__", _j.dumps(t["labels"], ensure_ascii=False)) \
+   .replace("__RUN__", t["run"]).replace("__BUSY__", t["running"]) \
+   .replace("__ERRD__", t["err_domain"]).replace("__ERRN__", t["err_net"])
+    return tool_shell(lang, "authcheck", body, js)
+
+
+def page_builder(lang):
+    import json as _j
+    t = D["tool_pages"]["builder"][lang]
+    body = f"""
+  <section class="section">
+    <div class="wrap">
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h2 class="tool-h">{e(t['pool_title'])}</h2>
+          <ul class="pool" id="pool"></ul>
+        </div>
+        <div class="tool-panel">
+          <h2 class="tool-h">{e(t['seq_title'])}</h2>
+          <ol class="seq" id="seq"></ol>
+          <p class="seq-empty" id="empty">{e(t['empty'])}</p>
+          <div class="btn-row" style="margin-top:1.25rem">
+            <button class="btn btn-primary" type="button" id="check">{e(t['check'])}</button>
+            <button class="btn btn-ghost" type="button" id="again">{e(t['again'])}</button>
+          </div>
+          <div id="verdict" class="verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+    js = """
+(function(){
+  var S = __STAGES__, T = __TXT__;
+  var pool = document.getElementById("pool"), seq = document.getElementById("seq"),
+      empty = document.getElementById("empty"), verdict = document.getElementById("verdict");
+  var left = [], placed = [];
+
+  function esc(s){ var p = document.createElement("span"); p.textContent = s; return p.innerHTML; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  function render(){
+    pool.innerHTML = left.map(function(i){
+      return '<li><button type="button" class="stage" data-add="'+i+'">'+esc(S[i].t)+'</button></li>';
+    }).join("");
+    seq.innerHTML = placed.map(function(i, pos){
+      return '<li><span class="stage-t">'+esc(S[i].t)+'</span>'
+        + '<span class="stage-ops">'
+        + '<button type="button" data-up="'+pos+'" aria-label="'+esc(T.up)+'">&uarr;</button>'
+        + '<button type="button" data-down="'+pos+'" aria-label="'+esc(T.down)+'">&darr;</button>'
+        + '<button type="button" data-rm="'+pos+'" aria-label="'+esc(T.remove)+'">&times;</button>'
+        + '</span></li>';
+    }).join("");
+    empty.style.display = placed.length ? "none" : "block";
+  }
+
+  function reset(){ left = shuffle(S.map(function(_, i){ return i; })); placed = []; verdict.innerHTML = ""; render(); }
+
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("button"); if(!b) return;
+    var a = b.getAttribute("data-add"), u = b.getAttribute("data-up"),
+        dn = b.getAttribute("data-down"), rm = b.getAttribute("data-rm");
+    if(a !== null && a !== undefined){ var i = +a; placed.push(i); left = left.filter(function(x){ return x !== i; }); verdict.innerHTML=""; render(); }
+    else if(u){ var p = +u; if(p > 0){ var t2 = placed[p-1]; placed[p-1] = placed[p]; placed[p] = t2; verdict.innerHTML=""; render(); } }
+    else if(u === "0"){ /* already first */ }
+    else if(dn !== null && dn !== undefined){ var q = +dn; if(q < placed.length-1){ var t3 = placed[q+1]; placed[q+1] = placed[q]; placed[q] = t3; verdict.innerHTML=""; render(); } }
+    else if(rm !== null && rm !== undefined){ var r = +rm; left.push(placed[r]); placed.splice(r,1); verdict.innerHTML=""; render(); }
+  });
+
+  document.getElementById("again").addEventListener("click", reset);
+  document.getElementById("check").addEventListener("click", function(){
+    if(placed.length < S.length){ verdict.innerHTML = '<p class="v-head v-bad">'+esc(T.incomplete)+'</p>'; return; }
+    var wrong = placed.map(function(i, pos){ return {i:i, pos:pos}; }).filter(function(x){ return x.i !== x.pos; });
+    var head = wrong.length === 0 ? '<p class="v-head v-ok">'+esc(T.perfect)+'</p>'
+             : (wrong.length <= 3 ? '<p class="v-head v-warn">'+esc(T.good)+'</p>'
+                                  : '<p class="v-head v-bad">'+esc(T.bad)+'</p>');
+    var list = wrong.map(function(x){
+      return '<li><strong>'+esc(S[x.i].t)+'</strong>'
+           + '<span class="v-pos">'+esc(T.correct)+' '+(x.i+1)+'</span>'
+           + '<span class="v-why">'+esc(S[x.i].w)+'</span></li>';
+    }).join("");
+    verdict.innerHTML = head + (list ? '<ul class="v-list">'+list+'</ul>' : "");
+  });
+
+  reset();
+})();
+""".replace("__STAGES__", _j.dumps(t["stages"], ensure_ascii=False)) \
+   .replace("__TXT__", _j.dumps({"up": t["up"], "down": t["down"], "remove": t["remove"],
+                                 "perfect": t["score_perfect"], "good": t["score_good"],
+                                 "bad": t["score_bad"], "incomplete": t["incomplete"],
+                                 "correct": t["correct_label"]}, ensure_ascii=False))
+    return tool_shell(lang, "builder", body, js)
+
+
+
+# ---------------------------------------------------------------------------
+# Articles. One entry in content.json produces both language versions, the
+# blog index cards, the sitemap rows, the llms.txt lines and the TechArticle
+# structured data. Nothing about an article is written down twice.
+# ---------------------------------------------------------------------------
+
+TYPE_LABEL = {
+    "en": {"Guide": "Guide", "Article": "Article", "Report": "Report", "Case Study": "Case Study"},
+    "tr": {"Guide": "Rehber", "Article": "Makale", "Report": "Rapor", "Case Study": "Vaka analizi"},
+}
+MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+MONTHS_EN = ["January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December"]
+
+
+def human_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS_TR[m-1]} {y}" if lang == "tr" else f"{MONTHS_EN[m-1]} {d}, {y}"
+
+
+def article_body_html(lang, art):
+    out = []
+    for blk in art[lang]["body"]:
+        if "h" in blk:
+            out.append(f"<h2>{inline(lang, blk['h'])}</h2>")
+        if "p" in blk:
+            out.append(f"<p>{inline(lang, blk['p'])}</p>")
+        if "ul" in blk:
+            items = "".join(f"<li>{inline(lang, li)}</li>" for li in blk["ul"])
+            out.append(f'<ul class="a-list">{items}</ul>')
+        if "note" in blk:
+            out.append(f'<p class="a-note">{inline(lang, blk["note"])}</p>')
+    return "\n      ".join(out)
+
+
+def page_article(lang, key):
+    slug = key.split(":", 1)[1]
+    art = ARTICLES[slug]
+    a, u = art[lang], D["ui"][lang]
+    mins = read_time(art, lang)
+    kind = TYPE_LABEL[lang].get(art["type"], art["type"])
+    meta_line = " / ".join([kind, human_date(art["publishedAt"], lang),
+                            f"{mins} {u['read_min']}"])
+
+    srcs = "".join(
+        f'<li><a href="{s["url"]}" rel="noopener">{e(s["t"])}</a>'
+        f'<span class="src-pub">{e(s["pub"])}</span></li>' for s in art["sources"])
+
+    cover = rel("assets/img/blog/" + slug + ".jpg")
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Article", "headline": a["title"], "description": a["description"],
+             "url": BASE + CANON[(lang, key)], "inLanguage": lang,
+             "datePublished": art["publishedAt"], "dateModified": art["publishedAt"],
+             "image": BASE + "/assets/img/blog/" + slug + ".jpg",
+             "wordCount": article_words(art, lang),
+             "author": {"@type": "Person", "name": art["author"], "url": BASE + "/",
+                        "jobTitle": SITE["role"], "sameAs": [SITE["linkedin"]]},
+             "publisher": {"@type": "Organization", "name": SITE["brand"], "url": BASE + "/"},
+             "isAccessibleForFree": True,
+             "citation": [{"@type": "CreativeWork", "name": s["t"], "url": s["url"]}
+                          for s in art["sources"]],
+             "about": [{"@type": "Thing", "name": t} for t in art["topics"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_blog"], "item": BASE + CANON[(lang, "blog")]},
+                {"@type": "ListItem", "position": 3, "name": a["title"], "item": BASE + CANON[(lang, key)]}]},
+        ]})
+
+    return head(lang, key) + header(lang, key) + f"""
+<main id="main">
+  <article class="a-wrap">
+    <header class="a-head">
+      <div class="wrap">
+        <p class="eyebrow">{e(meta_line)}</p>
+        <h1>{e(a['title'])}</h1>
+        <p class="a-by">{e(u['by'])} <a href="{link(lang, 'home')}">{e(art['author'])}</a></p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <img class="a-cover" src="{cover}" width="2520" height="1080"
+           alt="{e(a['cover_alt'])}">
+    </div>
+
+    <div class="wrap a-body">
+      <p class="a-answer"><strong>{e(u['short_answer'])}</strong> {inline(lang, a['answer'])}</p>
+      {article_body_html(lang, art)}
+
+      <h2 class="a-src-h">{e(u['sources'])}</h2>
+      <ol class="a-src">{srcs}</ol>
+      <p class="a-disclaim">{e(u['article_disclaimer'])}</p>
+    </div>
+  </article>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_blog(lang):
+    u = D["ui"][lang]
+    bp = D["blog"][lang]
+    cards = []
+    for _i, art in enumerate(sorted(D["articles"], key=lambda x: x["publishedAt"], reverse=True)):
+        a = art[lang]
+        k = "article:" + art["slug"]
+        kind = TYPE_LABEL[lang].get(art["type"], art["type"])
+        cards.append(
+            f'<a class="post" href="{link(lang, k)}">'
+            f'<img src="{rel("assets/img/blog/" + art["slug"] + ".jpg")}" alt="" width="2520" height="1080"{LAZY if _i else ""}>'
+            f'<span class="post-meta">{e(kind)} / {e(human_date(art["publishedAt"], lang))} / '
+            f'{read_time(art, lang)} {e(u["read_min"])}</span>'
+            f'<h2>{e(a["title"])}</h2><p>{e(a["description"])}</p></a>')
+
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Blog", "name": bp["title"], "url": BASE + CANON[(lang, "blog")],
+             "inLanguage": lang,
+             # Author on every listed post too: answer engines commonly read the
+             # index instead of following through to each article, and an
+             # unattributed node there costs the attribution the page is for.
+             "blogPost": [{"@type": "Article", "headline": art[lang]["title"],
+                           "url": BASE + CANON[(lang, "article:" + art["slug"])],
+                           "author": {"@type": "Person", "name": art["author"]},
+                           "datePublished": art["publishedAt"]} for art in D["articles"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_blog"], "item": BASE + CANON[(lang, "blog")]}]},
+        ]})
+
+    return head(lang, "blog") + header(lang, "blog") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{e(u['nav_blog'])}</p>
+      <h1>{e(bp['h1'])}</h1>
+      <p class="lede" style="margin-top:1.5rem">{e(bp['intro'])}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><div class="post-list">{"".join(cards)}</div></div>
+  </section>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def sitemap():
+    rows = []
+    for key in list(KEYS) + ARTICLE_KEYS:
+        for lang in LANGS:
+            alts = "".join(
+                f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE + CANON[(l, key)]}"/>'
+                for l in LANGS)
+            prio = "1.0" if key == "home" else ("0.9" if key == "audit" else
+                    ("0.7" if key.startswith("article:") else "0.8"))
+            rows.append(f"  <url><loc>{BASE + CANON[(lang, key)]}</loc>{alts}"
+                        f"<changefreq>monthly</changefreq><priority>{prio}</priority></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(rows) + "\n</urlset>\n")
+
+
+def robots():
+    return (f"User-agent: *\nAllow: /\n\n"
+            f"Sitemap: {BASE}/sitemap.xml\n")
+
+
+def llms_txt():
+    """Generated from content.json, so it can never drift from the pages."""
+    L = []
+    L.append(f"# {SITE['brand']}: {SITE['person']}, {SITE['role']}\n")
+    if SITE.get("updated"):
+        L.append(f"Last updated: {SITE['updated']}\n")
+    L.append(f"> {D['meta']['home']['en']['desc']}\n")
+    L.append("## Who this is\n")
+    L.append(D["about"]["en"] + "\n")
+    if D["about"].get("en_now", "").strip():
+        L.append(D["about"]["en_now"] + "\n")
+    if D["about"].get("en_open", "").strip():
+        L.append(D["about"]["en_open"] + "\n")
+    L.append("## Scope and limits\n")
+    L.append("- This is a one-person consulting practice, not an agency. Work is delivered by "
+             f"{SITE['person']} personally.\n")
+    L.append(f"- The \"{D['site']['accounts_claim']} US and EU B2B accounts\" figure refers to accounts "
+             "worked across through an agency, not to direct clients of this practice. Deep, "
+             "build-from-scratch engagements were a smaller subset.\n")
+    L.append(f"- The tool count ({TOOL_COUNT}) is the number of tools listed on this site and "
+             "operated directly; it is not a certification or partnership claim.\n")
+    L.append("- The Outbound Audit is a fixed-scope diagnostic delivered in 5 business days. "
+             "No price is published; it is agreed on the intro call.\n")
+    L.append("- No uptime, performance or revenue guarantees are made anywhere on this site.\n")
+    L.append("## Services\n")
+    for g in D["service_groups"]:
+        L.append(f"\n### {g['en_title']}\n")
+        L.append(g["en_lede"] + "\n\n")
+        for s in g["services"]:
+            L.append(f"- **{s['en_title']}**: {s['en']}\n")
+    L.append("## Turkish startups entering the US and EU\n")
+    L.append(D["spotlight"]["en"]["body"] + "\n")
+    for _pt in D["spotlight"]["en"]["points"]:
+        L.append(f"- **{_pt['t']}**: {_pt['b']}\n")
+    L.append("## The Outbound Audit\n")
+    L.append(D["audit"]["en"]["intro"] + "\n")
+    L.append("Covers: " + "; ".join(D["audit"]["en"]["includes"]) + ".\n")
+    L.append("Deliverable: " + D["audit"]["en"]["deliver"] + "\n")
+    L.append("## Free tools (open, no signup, no email gate)\n")
+    for t in D["tools"]:
+        _u = BASE + CANON[("en", t["key"])] if t.get("key") else t["url"]
+        L.append(f"- [{t['en_title']}]({_u}): {t['en']}\n")
+    L.append("## Tool stack operated\n")
+    for g in D["toolstack"]:
+        L.append(f"- {g['group']}: " + ", ".join(g["items"]) + "\n")
+    if D.get("articles"):
+        L.append("## Articles (open, free to read, sources cited in every piece)\n")
+        for art in sorted(D["articles"], key=lambda x: x["publishedAt"], reverse=True):
+            L.append(f"- [{art['en']['title']}]({BASE + CANON[('en', 'article:' + art['slug'])]}) "
+                     f"({art['publishedAt']}, by {art['author']}): {art['en']['description']} "
+                     f"Turkish: {BASE + CANON[('tr', 'article:' + art['slug'])]}\n")
+    L.append("## Pages\n")
+    for key in KEYS:
+        L.append(f"- [{D['meta'][key]['en']['title']}]({BASE + CANON[('en', key)]}): "
+                 f"{D['meta'][key]['en']['desc']} (Turkish: {BASE + CANON[('tr', key)]})\n")
+    L.append("## Contact\n")
+    L.append(f"- Email: {SITE['email']}\n- Call: {SITE['calendly']}\n- LinkedIn: {SITE['linkedin']}\n")
+    return "".join(L)
+
+
+def redirects():
+    lines = [
+        "# Netlify / Cloudflare Pages only. Vercel ignores this file and reads",
+        "# vercel.json instead, where cleanUrls and trailingSlash already cover",
+        "# the .html and trailing-slash cases. Kept for portability.",
+        "# Canonical URLs have no .html suffix; the .html form redirects to it.",
+        "",
+    ]
+    for key in KEYS:
+        for lang in LANGS:
+            f = "/" + FILES[(lang, key)]
+            c = CANON[(lang, key)]
+            if f != c:
+                lines.append(f"{f}  {c}  301!")
+    lines += [
+        "",
+        "# Trailing-slash form used by the previous site.",
+        "/tools/         /tools         301!",
+        "/tr/tools/      /tr/tools      301!",
+    ]
+    # Derived, not hand-listed: a URL drops off this warning the moment the page
+    # that answers it exists in the build. A hardcoded list goes stale silently
+    # and would keep warning about pages already ported.
+    built = set(CANON.values())
+    missing = [u for u in OLD_URLS if u not in built]
+    if missing:
+        lines += [
+            "",
+            "# NOT YET MIGRATED — these URLs exist on the current live site but are not",
+            "# part of this build. Port the pages before switching the domain over, or",
+            "# they will 404 and lose their rankings. See README.md.",
+        ]
+        lines += ["#   " + u for u in missing]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def vercel_json():
+    """Vercel reads this; it ignores _redirects.
+
+    cleanUrls sends /page.html to /page with a 308, and trailingSlash:false sends
+    /page/ to /page, so the old site's /tools/ and any .html address resolve without
+    an explicit rule. Only the headers need declaring.
+
+    Cache times are deliberately modest: the asset filenames carry no content hash,
+    so a long immutable cache would leave returning visitors on an old stylesheet
+    after a deploy.
+    """
+    return json.dumps({
+        "$schema": "https://openapi.vercel.sh/vercel.json",
+        "cleanUrls": True,
+        "trailingSlash": False,
+        "headers": [
+            {"source": "/(.*)", "headers": [
+                {"key": "X-Content-Type-Options", "value": "nosniff"},
+                {"key": "X-Frame-Options", "value": "DENY"},
+                {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+                {"key": "Permissions-Policy",
+                 "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"},
+                {"key": "Strict-Transport-Security",
+                 "value": "max-age=31536000; includeSubDomains"},
+            ]},
+            {"source": "/assets/img/(.*)", "headers": [
+                {"key": "Cache-Control", "value": "public, max-age=604800"},
+            ]},
+            {"source": "/assets/(css|js)/(.*)", "headers": [
+                {"key": "Cache-Control", "value": "public, max-age=3600, must-revalidate"},
+            ]},
+        ],
+    }, indent=2) + "\n"
+
+
+def favicon():
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+            '<rect width="32" height="32" fill="#14315E"/>'
+            '<text x="16" y="22" text-anchor="middle" fill="#FFFFFF" '
+            'font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="700" '
+            'font-size="16" letter-spacing="-0.8">GG</text>'
+            "</svg>\n")
+
+
+def main():
+    # Files are overwritten in place rather than wiping site/ first: this project
+    # lives in a synced folder where deletes can be refused. If a page is ever
+    # renamed, the old file is reported below so it can be removed by hand.
+    (OUT / "tr").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+
+    # macOS drops .DS_Store into any folder it previews; without this they get
+    # copied into site/ and deployed as real, publicly fetchable files.
+    shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns(".DS_Store"))
+    (OUT / "assets" / "img").mkdir(exist_ok=True)
+    (OUT / "assets" / "img" / "favicon.svg").write_text(favicon(), encoding="utf-8")
+
+    builders = {"home": page_home, "audit": page_audit, "tools": page_tools,
+                "contact": page_contact, "calculator": page_calculator,
+                "authcheck": page_authcheck, "builder": page_builder,
+                "blog": page_blog}
+    written = 0
+    global CUR
+    for lang in LANGS:
+        for key in KEYS:
+            CUR = FILES[(lang, key)]
+            dest = OUT / CUR
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(builders[key](lang), encoding="utf-8")
+            written += 1
+        for key in ARTICLE_KEYS:
+            CUR = FILES[(lang, key)]
+            dest = OUT / CUR
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(page_article(lang, key), encoding="utf-8")
+            written += 1
+    CUR = "404.html"
+
+    (OUT / "404.html").write_text(page_404(), encoding="utf-8")
+    (OUT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    (OUT / "robots.txt").write_text(robots(), encoding="utf-8")
+    (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    (OUT / "_redirects").write_text(redirects(), encoding="utf-8")
+    (OUT / "vercel.json").write_text(vercel_json(), encoding="utf-8")
+    # Belt and braces alongside the copytree ignore: any .DS_Store macOS writes
+    # into site/ after a build still stays out of the deployment.
+    (OUT / ".vercelignore").write_text(".DS_Store\n**/.DS_Store\n", encoding="utf-8")
+
+    expected = set(FILES.values()) | {
+        "assets/img/blog/" + a["slug"] + ".jpg" for a in D.get("articles", [])
+    } | {
+        "404.html", "sitemap.xml", "robots.txt", "llms.txt", "_redirects", "vercel.json",
+        ".vercelignore",
+        "assets/css/site.css", "assets/js/site.js", "assets/img/favicon.svg",
+        "assets/img/og.png",
+    }
+    # .DS_Store is reported by the ignore rule above, not a real stray file.
+    stray = sorted(str(f.relative_to(OUT)) for f in OUT.rglob("*")
+                   if f.is_file() and f.name != ".DS_Store"
+                   and str(f.relative_to(OUT)) not in expected)
+    if stray:
+        print("WARNING: files in site/ that this build did not produce:")
+        for f in stray:
+            print("  -", f)
+
+    print(f"Built {written} pages + 404 into {OUT}")
+    print(f"Tool count derived from content.json: {TOOL_COUNT}")
+
+
+if __name__ == "__main__":
+    main()

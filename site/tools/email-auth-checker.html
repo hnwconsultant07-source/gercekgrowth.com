@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPF, DKIM &amp; DMARC Checker: live email authentication lookup</title>
+  <meta name="description" content="Look up any domain&#x27;s SPF, DKIM and DMARC records live, and get plain-English feedback on what is set up and what is putting deliverability at risk.">
+  <link rel="canonical" href="https://gercekgrowth.com/tools/email-auth-checker">
+  <link rel="alternate" hreflang="en" href="https://gercekgrowth.com/tools/email-auth-checker">
+  <link rel="alternate" hreflang="tr" href="https://gercekgrowth.com/tr/tools/email-auth-checker">
+  <link rel="alternate" hreflang="x-default" href="https://gercekgrowth.com/tools/email-auth-checker">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GercekGrowth">
+  <meta property="og:title" content="SPF, DKIM &amp; DMARC Checker: live email authentication lookup">
+  <meta property="og:description" content="Look up any domain&#x27;s SPF, DKIM and DMARC records live, and get plain-English feedback on what is set up and what is putting deliverability at risk.">
+  <meta property="og:url" content="https://gercekgrowth.com/tools/email-auth-checker">
+  <meta property="og:image" content="https://gercekgrowth.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>GercekGrowth
+      <span class="sub">GTM Engineer</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../outbound-audit.html">Outbound Audit</a>
+      <a href="../tools.html" aria-current="page">Free tools</a>
+      <a href="../blog.html">Writing</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../tr/tools/email-auth-checker.html" lang="tr" aria-label="Türkçe&#x27;ye geç">TR</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free tool / No signup</p>
+      <h1>SPF, DKIM &amp; DMARC Checker</h1>
+      <p class="lede" style="margin-top:1.5rem">Enter a domain and see its live email authentication records, read back in plain English. Most cold email that lands in spam fails here first: a missing DKIM key, an SPF record over the ten-lookup limit, or a DMARC policy set to none and never moved.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <form class="tool-panel" id="ac" autocomplete="off" onsubmit="return false">
+        <div class="fields fields-row">
+          <div class="field"><label for="ac_domain">Domain</label>
+            <input id="ac_domain" type="text" placeholder="example.com" spellcheck="false"></div>
+          <div class="field"><label for="ac_sel">DKIM selector</label>
+            <input id="ac_sel" type="text" value="google" placeholder="google" spellcheck="false"></div>
+        </div>
+        <p class="field-help">Common selectors: google (Google Workspace), selector1 (Microsoft 365), k1 (Mailchimp), s1 (SendGrid). If the lookup says not found, the key probably lives under a different selector.</p>
+        <button class="btn btn-primary" type="submit" id="ac_go">Check domain</button>
+      </form>
+      <div id="ac_out" class="ac-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><p class="tool-note">Records are read live over public DNS-over-HTTPS (Cloudflare, falling back to Google). Nothing you type is stored or sent anywhere else. A not-found result can mean the record uses a different name or selector rather than that it is absent.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Want a straight answer on your outbound?</h2>
+        <p>Book 30 minutes. We look at what you&#x27;re running, I tell you what I&#x27;d check first, and you decide whether the audit is worth it.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Book a free call <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="../outbound-audit.html">See the Outbound Audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>GercekGrowth</a>
+        <p class="foot-note">Independent GTM engineering and outbound systems work. Based in Istanbul, working with B2B teams across the US and EU.</p>
+      </div>
+      <div>
+        <h2>Primary</h2>
+        <ul class="foot-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../outbound-audit.html">Outbound Audit</a></li>
+        <li><a href="../tools.html">Free tools</a></li>
+        <li><a href="../blog.html">Writing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="foot-links">
+          <li><a href="https://calendly.com/ozzy-g-gercekgrowth/30min" rel="noopener">Book a free call</a></li>
+          <li><a href="mailto:ozzy@gercekgrowth.com">ozzy@gercekgrowth.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ozzy-gercek-68b6621ab/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ozzy Gercek &middot; GTM Engineer</span>
+      <span>All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SPF, DKIM & DMARC Checker","url":"https://gercekgrowth.com/tools/email-auth-checker","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Look up any domain's SPF, DKIM and DMARC records live, and get plain-English feedback on what is set up and what is putting deliverability at risk.","inLanguage":"en","dateModified":"2026-08-27","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ozzy Gercek","url":"https://gercekgrowth.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gercekgrowth.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gercekgrowth.com/tools"},{"@type":"ListItem","position":3,"name":"SPF, DKIM & DMARC Checker","item":"https://gercekgrowth.com/tools/email-auth-checker"}]}]}</script>
+<script>
+
+(function(){
+  var M = {"spf_none": "No SPF record. Receivers have no list of who may send for this domain, so cold email from it is a coin flip.", "spf_ok": "SPF is published and ends in -all, which tells receivers to reject anything not on the list. This is the strict setting and the right one.", "spf_soft": "SPF ends in ~all (softfail). Mail from unlisted senders is accepted but marked. Fine while you are still adding senders; move to -all once the list is complete.", "spf_weak": "SPF ends in ?all or +all, which asks receivers to accept anything. That is close to having no SPF at all.", "spf_noall": "SPF has no all mechanism at the end. Receivers are left to guess what to do with unlisted senders.", "spf_lookups_ok": "DNS lookups: {n} of the 10 allowed.", "spf_lookups_warn": "DNS lookups: {n}, over the hard limit of 10. Everything past the tenth is not evaluated, so senders you think are authorised are not. This one silently breaks deliverability.", "spf_multi": "More than one SPF record found. That is invalid, and receivers treat it as a permanent error. Merge them into one.", "dkim_none": "No DKIM key under this selector. Either the domain does not sign its mail, or the key lives under a different selector. Try the ones listed above before concluding it is missing.", "dkim_ok": "DKIM key found. Mail signed with it can be verified, which is what survives forwarding when SPF does not.", "dkim_revoked": "A DKIM record exists but carries no public key (p= is empty). That is a revoked key: signatures against it fail.", "dmarc_none": "No DMARC record. Nothing tells receivers what to do when SPF and DKIM fail, and you get no reports, so you cannot see spoofing at all.", "dmarc_none_policy": "DMARC is published with p=none. That is monitoring only, and nothing is enforced. It is the correct first step, but a domain left here for months is not protected.", "dmarc_quarantine": "DMARC is at p=quarantine. Failing mail goes to spam rather than the inbox. A reasonable middle step on the way to reject.", "dmarc_reject": "DMARC is at p=reject, the enforcing setting. Mail failing authentication is refused outright.", "dmarc_pct": "Policy applies to {n}% of mail, not all of it.", "dmarc_rua": "Aggregate reports are being sent, so failures are visible.", "dmarc_norua": "No rua address, so no aggregate reports. The policy is running blind."}, L = {"record": "Record found", "none": "No record found", "notes": "What this means"};
+  var RUN = "Check domain", BUSY = "Querying DNS…", ERRD = "Enter a domain, without http:// or a path.", ERRN = "The DNS lookup could not be completed. Check the domain and try again.";
+  var out = document.getElementById("ac_out"), go = document.getElementById("ac_go");
+  var form = document.getElementById("ac");
+
+  function esc(s){ var p = document.createElement("span"); p.textContent = s; return p.innerHTML; }
+
+  function txt(name){
+    var urls = ["https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=TXT",
+                "https://dns.google/resolve?name=" + encodeURIComponent(name) + "&type=TXT"];
+    function tryOne(i){
+      if(i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i], {headers:{"Accept":"application/dns-json"}})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(j){
+          return (j.Answer || []).filter(function(a){ return a.type === 16; })
+            .map(function(a){ return String(a.data).replace(/^"|"$/g,"").replace(/"\s*"/g,""); });
+        })
+        .catch(function(){ return tryOne(i+1); });
+    }
+    return tryOne(0);
+  }
+
+  function card(title, state, record, notes){
+    var cls = state === "ok" ? "ac-ok" : (state === "warn" ? "ac-warn" : "ac-bad");
+    var h = '<article class="ac-card ' + cls + '"><h2>' + esc(title) + '</h2>';
+    h += '<p class="ac-lab">' + esc(record ? L.record : L.none) + '</p>';
+    if(record){ h += '<pre class="ac-rec">' + esc(record) + '</pre>'; }
+    h += '<p class="ac-lab">' + esc(L.notes) + '</p><ul class="ac-notes">';
+    notes.forEach(function(n){ h += '<li>' + esc(n) + '</li>'; });
+    return h + '</ul></article>';
+  }
+
+  function spfLookups(rec){
+    var n = 0, parts = rec.split(/\s+/);
+    parts.forEach(function(p){
+      if(/^include:/i.test(p) || /^exists:/i.test(p) || /^redirect=/i.test(p) ||
+         /^ptr$/i.test(p) || /^ptr:/i.test(p) || /^mx$/i.test(p) || /^mx:/i.test(p) ||
+         /^a$/i.test(p) || /^a:/i.test(p)) n++;
+    });
+    return n;
+  }
+
+  function run(){
+    var dom = (document.getElementById("ac_domain").value || "").trim().toLowerCase()
+                .replace(/^https?:\/\//,"").replace(/\/.*$/,"").replace(/^www\./,"");
+    var sel = (document.getElementById("ac_sel").value || "google").trim();
+    if(!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(dom)){ out.innerHTML = '<p class="ac-err">' + esc(ERRD) + '</p>'; return; }
+    go.disabled = true; go.textContent = BUSY; out.innerHTML = "";
+
+    Promise.all([txt(dom), txt(sel + "._domainkey." + dom), txt("_dmarc." + dom)])
+      .then(function(res){
+        if(res[0] === null && res[1] === null && res[2] === null){
+          out.innerHTML = '<p class="ac-err">' + esc(ERRN) + '</p>'; return;
+        }
+        var html = "";
+
+        // SPF
+        var spfAll = (res[0] || []).filter(function(r){ return /^v=spf1/i.test(r); });
+        var spf = spfAll[0] || "", n = [], st = "bad";
+        if(!spf){ n.push(M.spf_none); }
+        else {
+          if(spfAll.length > 1) n.push(M.spf_multi);
+          if(/-all\s*$/i.test(spf)){ st = "ok"; n.push(M.spf_ok); }
+          else if(/~all\s*$/i.test(spf)){ st = "warn"; n.push(M.spf_soft); }
+          else if(/[?+]all\s*$/i.test(spf)){ st = "bad"; n.push(M.spf_weak); }
+          else { st = "warn"; n.push(M.spf_noall); }
+          var lk = spfLookups(spf);
+          if(lk > 10){ st = "bad"; n.push(M.spf_lookups_warn.replace("{n}", lk)); }
+          else { n.push(M.spf_lookups_ok.replace("{n}", lk)); }
+          if(spfAll.length > 1) st = "bad";
+        }
+        html += card("SPF", st, spf, n);
+
+        // DKIM
+        var dk = (res[1] || []).filter(function(r){ return /v=DKIM1|(^|;)\s*p=/i.test(r); })[0] || "";
+        n = []; st = "bad";
+        if(!dk){ n.push(M.dkim_none); }
+        else if(/(^|;)\s*p=\s*(;|$)/i.test(dk)){ st = "bad"; n.push(M.dkim_revoked); }
+        else { st = "ok"; n.push(M.dkim_ok); }
+        html += card("DKIM (" + sel + ")", st, dk, n);
+
+        // DMARC
+        var dm = (res[2] || []).filter(function(r){ return /^v=DMARC1/i.test(r); })[0] || "";
+        n = []; st = "bad";
+        if(!dm){ n.push(M.dmarc_none); }
+        else {
+          var pol = (dm.match(/[;\s]p=\s*([a-z]+)/i) || [])[1];
+          if(pol === "reject"){ st = "ok"; n.push(M.dmarc_reject); }
+          else if(pol === "quarantine"){ st = "warn"; n.push(M.dmarc_quarantine); }
+          else { st = "warn"; n.push(M.dmarc_none_policy); }
+          var pct = (dm.match(/[;\s]pct=\s*(\d+)/i) || [])[1];
+          if(pct && pct !== "100"){ n.push(M.dmarc_pct.replace("{n}", pct)); if(st === "ok") st = "warn"; }
+          if(/rua=/i.test(dm)){ n.push(M.dmarc_rua); } else { n.push(M.dmarc_norua); if(st === "ok") st = "warn"; }
+        }
+        html += card("DMARC", st, dm, n);
+
+        out.innerHTML = html;
+      })
+      .catch(function(){ out.innerHTML = '<p class="ac-err">' + esc(ERRN) + '</p>'; })
+      .then(function(){ go.disabled = false; go.textContent = RUN; });
+  }
+
+  if(form){ form.addEventListener("submit", function(ev){ ev.preventDefault(); run(); }); }
+  if(go){ go.addEventListener("click", run); }
+})();
+
+</script>
+</body>
+</html>
