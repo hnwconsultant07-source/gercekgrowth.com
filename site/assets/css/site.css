@@ -6,36 +6,35 @@
 
 /* ---- 1. Tokens: light is the base, dark overrides only what changes ---- */
 :root {
-  /* Bureau — the brand system. Light only: this identity has no dark mode. */
-  --bg:            #F6F7F9;
-  --bg-elev:       #FFFFFF;
-  --bg-sunken:     #EEF1F4;
-  --border:        #DFE3E9;
-  --border-strong: #C3CBD6;
-  --text:          #0F1419;
-  --text-muted:    #5A6472;
-  --text-faint:    #626C7A;
-  --accent:        #14315E;
+  /* Afis, calm: off-white paper, ink, one cobalt. Light only. */
+  --bg:            #F2F2EE;
+  --bg-elev:       #FAFAF7;
+  --bg-sunken:     #E6E6E0;
+  --border:        #D3D3CB;
+  --border-strong: #A9A9A0;
+  --text:          #0E0F12;
+  --text-muted:    #474B54;
+  --text-faint:    #595D66;
+  --accent:        #1D3FB8;
   --accent-text:   #FFFFFF;
   --on-accent:     #FFFFFF;
-  --on-accent-muted: #AEBACB;
-  --on-accent-rule: rgba(255,255,255,.18);
-  --accent-soft:   rgba(20,49,94,.08);
+  --on-accent-muted: #CBD4F5;
+  --on-accent-rule: rgba(255,255,255,.22);
+  --accent-soft:   rgba(29,63,184,.08);
   --warn:          #8C5A10;
   --warn-soft:     rgba(140,90,16,.08);
-  --focus:         #14315E;
-  --grid-line:     rgba(15,20,25,.05);
-  --shadow:        0 1px 2px rgba(15,20,25,.04), 0 10px 28px -14px rgba(15,20,25,.16);
+  --focus:         #1D3FB8;
+  --shadow:        none;
 
-  --font-display: Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body:    Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: Geist, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body:    Geist, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --wrap: 1160px;
+  --wrap: 1200px;
   --pad: clamp(1.25rem, 4vw, 2.5rem);
   --radius: 0px;
   --radius-lg: 0px;
-  --sect: clamp(4.5rem, 9vw, 7.5rem);
+  --sect: clamp(4rem, 8vw, 6.5rem);
 }
 
 /* ---- 2. Reset & base ---- */
@@ -72,8 +71,8 @@ h1, h2, h3, h4 {
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.05rem, 4.3vw, 3.3rem); font-weight: 700; letter-spacing: -0.038em; }
-h2 { font-size: clamp(1.65rem, 3.1vw, 2.4rem); font-weight: 700; letter-spacing: -0.032em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -0.04em; }
 h3 { font-size: 1.1rem; letter-spacing: -0.01em; line-height: 1.3; }
 h4 { font-size: 1.1rem; letter-spacing: -0.01em; line-height: 1.3; }
 .tool h2 { font-size: 1.1rem; letter-spacing: -0.01em; line-height: 1.3; }
@@ -87,15 +86,9 @@ p { text-wrap: pretty; }
 .lede { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: var(--text-muted); max-width: 62ch; }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: .74rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .95rem;
+  font-weight: 500;
   color: var(--accent);
-  display: flex; align-items: center; gap: .6rem;
-}
-.eyebrow::before {
-  content: ""; width: 1.6rem; height: 1px; background: currentColor; flex: none; opacity: .7;
 }
 
 .sect-head { max-width: 62ch; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
@@ -115,8 +108,7 @@ p { text-wrap: pretty; }
 /* ---- 5. Header ---- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
-  backdrop-filter: blur(12px) saturate(1.4);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .site-header .wrap {
@@ -193,14 +185,6 @@ p { text-wrap: pretty; }
 
 /* ---- 7. Hero ---- */
 .hero { position: relative; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 20%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 20%, transparent 78%);
-}
 .hero-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
 @media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); } }
 .hero h1 { margin: 1.15rem 0 1.5rem; }
@@ -326,7 +310,7 @@ p { text-wrap: pretty; }
 .about-body p + p { margin-top: 1.1rem; }
 .about-body p { color: var(--text-muted); font-size: 1.02rem; }
 .about-note {
-  border: 1px solid var(--border); border-left: 2px solid var(--accent);
+  border: 1px solid var(--border); border-top: 3px solid var(--accent);
   border-radius: var(--radius); background: var(--bg-elev); padding: 1.35rem;
   font-size: .93rem; color: var(--text-muted); align-self: start;
 }
@@ -421,16 +405,8 @@ p { text-wrap: pretty; }
 .plain-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--font-mono); }
 
 /* ---- 21. CTA band ---- */
-.cta-band { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-elev); padding: clamp(2rem, 5vw, 3.25rem); position: relative; overflow: hidden; }
-.cta-band::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 70% 100% at 100% 50%, #000, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 100% 50%, #000, transparent 70%);
-}
-.cta-band > * { position: relative; }
-.cta-band h2 { margin-bottom: .9rem; }
+.cta-band { border-top: 3px solid var(--text); padding: clamp(2rem, 5vw, 3.25rem) 0 0; }
+.cta-band h2 { margin-bottom: .9rem; max-width: 22ch; }
 .cta-band p { color: var(--text-muted); max-width: 54ch; margin-bottom: 1.75rem; }
 
 /* ---- 22. Footer ---- */
@@ -604,3 +580,96 @@ p { text-wrap: pretty; }
 }
 .post h2 { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.28; }
 .post p { color: var(--text-muted); font-size: .93rem; line-height: 1.6; }
+
+
+/* =========================================================================
+   28. Home: the poster. One loud element (the stacked title), everything
+   after it quiet. Cobalt appears as a field twice: the poster block and
+   the Anoiq band.
+   ========================================================================= */
+.poster { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 5vw, 4rem); }
+.poster-title {
+  font-size: clamp(3.1rem, 12vw, 9.75rem);
+  font-weight: 600; line-height: .9; letter-spacing: -.062em;
+  text-wrap: nowrap;
+}
+.poster-line { display: block; }
+.poster-line:nth-child(2) { color: var(--accent); }
+.poster-line:nth-child(3) { font-size: .62em; letter-spacing: -.055em; line-height: 1.05; margin-top: .12em; }
+.poster-foot { display: grid; gap: 1.5rem 3rem; margin-top: clamp(2rem, 5vw, 3.5rem); align-items: end; }
+@media (min-width: 900px) { .poster-foot { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.poster-block { background: var(--accent); color: var(--on-accent); padding: clamp(1.5rem, 3.2vw, 2.5rem); }
+.poster-lead { font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 500; line-height: 1.18; letter-spacing: -.025em; max-width: 24ch; }
+.poster-block .btn-row { margin-top: 1.75rem; }
+.poster-sub { color: var(--text-muted); font-size: 1.05rem; max-width: 46ch; padding-bottom: .4rem; }
+
+.btn-invert { background: var(--on-accent); color: var(--accent); }
+.btn-invert:hover { background: var(--bg-sunken); }
+.btn-line { border-color: var(--on-accent-rule); color: var(--on-accent); }
+.btn-line:hover { border-color: var(--on-accent); }
+
+.login { font-size: .92rem; font-weight: 500; text-decoration: none; padding: .6rem .5rem; color: var(--text); }
+.login:hover { color: var(--accent); }
+@media (max-width: 420px) { .login { display: none; } }
+
+.sect-title { max-width: 20ch; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+.sect-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; }
+.text-link { font-weight: 500; color: var(--accent); text-underline-offset: .25em; padding-block: .5rem; margin-bottom: 1.25rem; }
+
+/* who it is for: three plain columns under one rule */
+.fit-cols { display: grid; gap: 1.75rem 2.5rem; border-top: 3px solid var(--text); padding-top: 1.75rem; }
+@media (min-width: 820px) { .fit-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fit-col h3 { font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: .5rem; }
+.fit-col p { color: var(--text-muted); max-width: 34ch; }
+.fit-note { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--bg-sunken); max-width: 68ch; font-size: .98rem; }
+
+/* the three engagements: a real sequence, so they are numbered */
+.offers { list-style: none; padding: 0; border-top: 3px solid var(--text); }
+.offer { display: grid; gap: .35rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--border); grid-template-columns: 2.5rem minmax(0, 1fr); }
+.offer-n { font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1.1; letter-spacing: -.03em; grid-row: span 3; font-variant-numeric: tabular-nums; }
+.offer h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -.03em; line-height: 1.1; }
+.offer h3 a { text-decoration-thickness: 2px; text-underline-offset: .18em; text-decoration-color: var(--accent); }
+.offer h3 a:hover { color: var(--accent); }
+.offer-time { font-weight: 500; color: var(--text); }
+.offer-d { color: var(--text-muted); max-width: 60ch; }
+@media (min-width: 900px) {
+  .offer { grid-template-columns: 3.5rem minmax(0, 18rem) 9rem minmax(0, 1fr); align-items: baseline; }
+  .offer-n { grid-row: auto; }
+}
+
+/* the system: five stages on one line */
+.flow { list-style: none; padding: 0; display: grid; gap: 0; counter-reset: f; }
+.flow li { padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--border-strong); display: grid; gap: .3rem; position: relative; }
+.flow li:first-child { border-top: 3px solid var(--text); }
+.flow b { font-size: 1.35rem; font-weight: 600; letter-spacing: -.03em; }
+.flow span { color: var(--text-muted); font-size: .95rem; max-width: 24ch; }
+.flow li:last-child b { color: var(--accent); }
+@media (min-width: 900px) {
+  .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .flow li, .flow li:first-child { border-top: 3px solid var(--text); padding-right: 1.25rem; }
+  .flow li:last-child { border-top-color: var(--accent); }
+}
+
+/* Anoiq band: the second cobalt field */
+.band { background: var(--accent); color: var(--on-accent); padding-block: clamp(3rem, 7vw, 5.5rem); margin-block: var(--sect) 0; }
+.band + .section { padding-top: var(--sect); }
+.band-grid { display: grid; gap: 1.5rem 4rem; }
+@media (min-width: 900px) { .band-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; } }
+.band h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); max-width: 16ch; }
+.band p { color: var(--on-accent-muted); font-size: 1.08rem; max-width: 52ch; }
+.band .btn-row { margin-top: 1.75rem; }
+
+/* secondary services: lists, not cards */
+.more-cols { display: grid; gap: 2rem 2.5rem; border-top: 3px solid var(--text); padding-top: 1.75rem; }
+@media (min-width: 820px) { .more-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.more-col h3 { font-size: 1.2rem; letter-spacing: -.02em; margin-bottom: .75rem; }
+.more-col ul { list-style: none; padding: 0; display: grid; gap: .4rem; color: var(--text-muted); }
+
+/* three posts with their covers */
+@media (min-width: 860px) { .post-list-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.post-list-3 .post h3 { font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.28; }
+
+.stack-line { margin-top: clamp(2rem, 4vw, 3rem); }
+.about-note b { color: var(--text); }
+.about-note p + p { margin-top: .75rem; }
+.about-note a { color: var(--accent); font-weight: 500; }

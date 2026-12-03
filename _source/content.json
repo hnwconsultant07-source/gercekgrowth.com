@@ -8,7 +8,9 @@
     "calendly": "https://calendly.com/ozzy-g-gercekgrowth/30min",
     "linkedin": "https://www.linkedin.com/in/ozzy-gercek-68b6621ab/",
     "accounts_claim": "100+",
-    "updated": "2026-08-27"
+    "updated": "2026-12-04",
+    "tagline": "Outbound / Growth / Revenue Engineering",
+    "crm_url": "https://crm.gercekgrowth.com"
   },
   "pages": [
     {
@@ -43,12 +45,12 @@
   "meta": {
     "home": {
       "en": {
-        "title": "Ozzy Gercek, GTM Engineer: outbound, website, growth",
-        "desc": "I build the systems behind B2B pipeline: outbound and RevOps, the website campaigns land on, and the SEO, GEO and content that keep both fed."
+        "title": "GercekGrowth: outbound systems for Turkish B2B startups",
+        "desc": "We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting."
       },
       "tr": {
-        "title": "GTM Engineer Ozzy Gercek: outbound, website ve growth",
-        "desc": "B2B pipeline'ın arkasındaki sistemleri kuruyorum: outbound ve RevOps, kampanyaların düştüğü website, ikisini de besleyen SEO, GEO ve içerik."
+        "title": "GercekGrowth: Türk B2B startup'ları için outbound sistemi",
+        "desc": "Avrupa ve ABD'ye satan Türk B2B startup'ları için outbound sistemini kuruyoruz: hedef liste, deliverability, sequence, CRM ve raporlama."
       }
     },
     "audit": {
@@ -80,6 +82,16 @@
         "title": "İletişim: Ozzy Gercek, GTM Engineer",
         "desc": "Outbound'un için 30 dakikalık görüşme ayarla ya da e-posta veya LinkedIn üzerinden yaz. Form yok, drip sequence yok, sunum yok."
       }
+    },
+    "anoiq": {
+      "en": {
+        "title": "Anoiq: the CRM we built and run our outbound on",
+        "desc": "Anoiq is the CRM GercekGrowth built for its own outbound work. Clients can have their system delivered in it, or keep the CRM they already use."
+      },
+      "tr": {
+        "title": "Anoiq: kendi outbound'umuzu yürüttüğümüz CRM",
+        "desc": "Anoiq, GercekGrowth'un kendi outbound işi için geliştirdiği CRM. Müşteriler sistemi Anoiq içinde teslim alabilir ya da mevcut CRM'leriyle devam edebilir."
+      }
     }
   },
   "ui": {
@@ -95,11 +107,11 @@
       "lang_short": "TR",
       "theme_label": "Switch colour theme",
       "cta_call": "Book a free call",
-      "cta_audit": "Start with an audit",
+      "cta_audit": "See the Outbound Audit",
       "cta_audit_see": "See the Outbound Audit",
       "cta_email": "Email me",
       "cta_linkedin": "LinkedIn",
-      "footer_note": "Independent GTM engineering and outbound systems work. Based in Istanbul, working with B2B teams across the US and EU.",
+      "footer_note": "Outbound systems for Turkish B2B startups selling into Europe and the US. Based in Istanbul.",
       "footer_rights": "All rights reserved.",
       "nav_aria": "Primary",
       "footer_aria": "Footer",
@@ -114,7 +126,9 @@
       "by": "By",
       "short_answer": "Short answer:",
       "sources": "Sources",
-      "article_disclaimer": "Every figure above is linked to its primary source and dated. Where a number is asserted by a source rather than measured, the text says so. If you find something out of date, tell me and I will correct it."
+      "article_disclaimer": "Every figure above is linked to its primary source and dated. Where a number is asserted by a source rather than measured, the text says so. If you find something out of date, tell me and I will correct it.",
+      "nav_anoiq": "Anoiq",
+      "nav_login": "Log in"
     },
     "tr": {
       "nav_home": "Ana sayfa",
@@ -128,11 +142,11 @@
       "lang_short": "EN",
       "theme_label": "Renk temasını değiştir",
       "cta_call": "Ücretsiz görüşme ayarla",
-      "cta_audit": "Audit ile başla",
+      "cta_audit": "Outbound Audit'i incele",
       "cta_audit_see": "Outbound Audit'i incele",
       "cta_email": "E-posta gönder",
       "cta_linkedin": "LinkedIn",
-      "footer_note": "Bağımsız GTM engineering ve outbound sistem kurulumu. İstanbul merkezli; ABD ve Avrupa'daki B2B ekiplerle çalışıyorum.",
+      "footer_note": "Avrupa ve ABD'ye satan Türk B2B startup'ları için outbound sistemleri. İstanbul merkezli.",
       "footer_rights": "Tüm hakları saklıdır.",
       "nav_aria": "Ana",
       "footer_aria": "Alt bilgi",
@@ -147,7 +161,9 @@
       "by": "Yazan",
       "short_answer": "Kısa cevap:",
       "sources": "Kaynaklar",
-      "article_disclaimer": "Yukarıdaki her rakam birincil kaynağına bağlı ve tarihli. Bir rakam ölçülmüş değil de kaynak tarafından ileri sürülmüşse metinde bu belirtiliyor. Güncelliğini yitirmiş bir şey görürsen yaz, düzeltirim."
+      "article_disclaimer": "Yukarıdaki her rakam birincil kaynağına bağlı ve tarihli. Bir rakam ölçülmüş değil de kaynak tarafından ileri sürülmüşse metinde bu belirtiliyor. Güncelliğini yitirmiş bir şey görürsen yaz, düzeltirim.",
+      "nav_anoiq": "Anoiq",
+      "nav_login": "Giriş"
     }
   },
   "hero": {
@@ -181,8 +197,8 @@
   "stats": [
     {
       "value": "100+",
-      "en": "US and EU B2B accounts worked across, through an agency",
-      "tr": "Ajans üzerinden çalışılan ABD ve AB merkezli B2B account"
+      "en": "US and EU B2B accounts our founder worked across, through an agency",
+      "tr": "Kurucumuzun bir ajans üzerinden çalıştığı ABD ve AB merkezli B2B account"
     },
     {
       "value": "5",
@@ -191,8 +207,8 @@
     },
     {
       "value": "AUTO_TOOLCOUNT",
-      "en": "GTM tools in the stack I actively operate",
-      "tr": "Aktif kullandığım stack'teki GTM aracı"
+      "en": "GTM tools in the stack we actively operate",
+      "tr": "Aktif kullandığımız stack'teki GTM aracı"
     }
   ],
   "sections": {
@@ -295,8 +311,8 @@
   "about": {
     "en": "I'm a GTM operator focused on outbound systems, RevOps workflows, and practical automation. I started out in lead gen and SDR work, but where I'm strongest is building the systems around outbound: sourcing, CRM structure, dashboards, and data infrastructure. Through an agency I've worked across 100+ US and EU B2B accounts, with deep, build-from-scratch work on a focused handful of them: CRM rebuilds, data infrastructure, event-driven automation. I've seen what breaks at pretty much every stage, and I know how to fix it fast. I'm at my best in messy situations, the ones where you need someone who can actually understand the problem, connect the tools, clean up the process, and turn all that activity into something clear.",
     "tr": "Outbound sistemleri, RevOps workflow'ları ve pratik otomasyon üzerine çalışan bir GTM operatörüyüm. İşe lead gen ve SDR tarafında başladım ama asıl güçlü olduğum yer outbound'un etrafındaki sistemi kurmak: sourcing, CRM yapısı, dashboard'lar ve data altyapısı. Bir ajans üzerinden 100'den fazla ABD ve AB merkezli B2B account'ta çalıştım; bunların bir kısmında sıfırdan kurulum yaptım: CRM rebuild, data altyapısı, event-driven otomasyon. Neredeyse her aşamada neyin bozulduğunu gördüm ve nasıl hızlı düzeltileceğini biliyorum. En iyi olduğum yer dağınık durumlar: problemi gerçekten anlayan, araçları birbirine bağlayan, süreci temizleyen ve bütün o aktiviteyi net bir şeye dönüştüren birine ihtiyaç duyulan yerler.",
-    "en_open": "Open to GTM Engineering, Growth Ops, RevOps and outbound systems work, consulting or full-time.",
-    "tr_open": "GTM Engineering, Growth Ops, RevOps ve outbound sistemleri işlerine açığım: danışmanlık ya da tam zamanlı.",
+    "en_open": "",
+    "tr_open": "",
     "en_now": "Today that work covers three areas: the outbound and RevOps systems themselves, the website every campaign lands on, and the SEO, GEO and content programmes that feed both.",
     "tr_now": "Bugün bu iş üç alanı kapsıyor: outbound ve RevOps sistemlerinin kendisi, her kampanyanın indiği website ve ikisini besleyen SEO, GEO ve içerik programları."
   },
@@ -3185,5 +3201,236 @@
         ]
       }
     }
-  ]
+  ],
+  "home": {
+    "featured": [
+      "turk-startuplari-yurtdisi-cikis-orani",
+      "turkiye-b2b-yatirim-turlari-ve-miktarlari",
+      "turkiye-email-metrikleri-ve-cold-call-kulturu"
+    ],
+    "en": {
+      "poster": [
+        "Outbound",
+        "Growth",
+        "Revenue Engineering"
+      ],
+      "lead": "We build the outbound system Turkish B2B startups use to sell into Europe and the US.",
+      "sub": "Target lists, deliverability, sequences, CRM and reporting, set up as one system your team can run. You keep the system when we leave.",
+      "fit_title": "Built for one kind of company.",
+      "fit": [
+        {
+          "t": "Turkish founders, B2B product",
+          "d": "SaaS, AI, fintech, cybersecurity or infrastructure, sold to other companies."
+        },
+        {
+          "t": "The next customers are abroad",
+          "d": "Europe or the US is the growth market, and the home network does not reach it."
+        },
+        {
+          "t": "Sales still runs on the founders",
+          "d": "There is no repeatable way to open conversations with strangers yet."
+        }
+      ],
+      "fit_note": "Turkish founder and only want a second opinion? Write to us. A call costs nothing and does not have to lead anywhere.",
+      "offer_title": "Three ways to work with us, in this order.",
+      "offers": [
+        {
+          "t": "Outbound Audit",
+          "time": "5 business days",
+          "d": "A fixed-scope teardown of what you run today, with a ranked fix plan. The low-risk way to start.",
+          "link": "audit"
+        },
+        {
+          "t": "Outbound Build",
+          "time": "4 to 6 weeks",
+          "d": "We set up the whole system: ICP and target list, sending domains and deliverability, sequences, CRM and a weekly dashboard."
+        },
+        {
+          "t": "Outbound Run",
+          "time": "Month to month",
+          "d": "We operate the system with you: fresh lists, sending, reply handling and a weekly report on what is working."
+        }
+      ],
+      "system_title": "What the system is made of.",
+      "system": [
+        {
+          "t": "List",
+          "d": "Named accounts and the right people in them"
+        },
+        {
+          "t": "Enrich",
+          "d": "Verified contacts and a reason to write"
+        },
+        {
+          "t": "Sequence",
+          "d": "Email, LinkedIn and calls in one rhythm"
+        },
+        {
+          "t": "CRM",
+          "d": "Every reply and meeting recorded once"
+        },
+        {
+          "t": "Meetings",
+          "d": "Qualified conversations on your calendar"
+        }
+      ],
+      "anoiq_title": "Delivered in Anoiq, the CRM we built ourselves.",
+      "anoiq": "We run our own outbound in Anoiq. If you have no CRM, or do not want to pay for one yet, your system comes set up in it. If you already use HubSpot or another CRM, we build there instead.",
+      "anoiq_cta": "See Anoiq",
+      "more_title": "Also on the table.",
+      "writing_title": "We write with numbers about the Turkish market.",
+      "writing_cta": "All writing",
+      "about_title": "Who is behind this.",
+      "about_role": "Founder",
+      "cta_title": "Selling abroad next year? Talk to us first.",
+      "cta": "Book 30 minutes. We look at where you sell today and what a first outbound system would take. You decide what happens after.",
+      "about": "GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, then spent years building the systems around outbound: sourcing, CRM structure, dashboards and data infrastructure. Through an agency he worked across 100+ US and EU B2B accounts, and built several of those systems from scratch."
+    },
+    "tr": {
+      "poster": [
+        "Outbound",
+        "Growth",
+        "Revenue Engineering"
+      ],
+      "lead": "Avrupa ve ABD'ye satan Türk B2B startup'ları için outbound sistemini kuruyoruz.",
+      "sub": "Hedef liste, deliverability, sequence, CRM ve raporlama; ekibinin yürütebileceği tek bir sistem olarak. Biz çıktıktan sonra sistem sende kalır.",
+      "fit_title": "Tek bir şirket tipi için kurduk.",
+      "fit": [
+        {
+          "t": "Türk kurucular, B2B ürün",
+          "d": "Başka şirketlere satılan SaaS, AI, fintech, siber güvenlik ya da altyapı ürünü."
+        },
+        {
+          "t": "Sıradaki müşteriler yurt dışında",
+          "d": "Büyüme pazarı Avrupa ya da ABD ve buradaki çevre oraya ulaşmıyor."
+        },
+        {
+          "t": "Satış hâlâ kurucuların üzerinde",
+          "d": "Tanımadığın şirketlerle görüşme açmanın tekrarlanabilir bir yolu henüz yok."
+        }
+      ],
+      "fit_note": "Türk kurucusun ve sadece fikir almak mı istiyorsun? Yaz. Görüşme ücretsiz, bir yere bağlanmak zorunda da değil.",
+      "offer_title": "Bizimle çalışmanın üç yolu, bu sırayla.",
+      "offers": [
+        {
+          "t": "Outbound Audit",
+          "time": "5 iş günü",
+          "d": "Bugün yürüttüğün sistemin sabit kapsamlı teardown'u ve sıralanmış aksiyon planı. Başlamanın düşük riskli yolu.",
+          "link": "audit"
+        },
+        {
+          "t": "Outbound Kurulum",
+          "time": "4 ila 6 hafta",
+          "d": "Sistemin tamamını kuruyoruz: ICP ve hedef liste, gönderim domain'leri ve deliverability, sequence'lar, CRM ve haftalık dashboard."
+        },
+        {
+          "t": "Outbound Operasyon",
+          "time": "Aydan aya",
+          "d": "Sistemi seninle birlikte yürütüyoruz: yeni listeler, gönderim, cevap yönetimi ve neyin işlediğini gösteren haftalık rapor."
+        }
+      ],
+      "system_title": "Sistem nelerden oluşuyor.",
+      "system": [
+        {
+          "t": "Liste",
+          "d": "İsimli hesaplar ve içlerindeki doğru kişiler"
+        },
+        {
+          "t": "Enrich",
+          "d": "Doğrulanmış kontaklar ve yazmak için bir sebep"
+        },
+        {
+          "t": "Sequence",
+          "d": "E-posta, LinkedIn ve arama tek ritimde"
+        },
+        {
+          "t": "CRM",
+          "d": "Her cevap ve toplantı tek yerde kayıtlı"
+        },
+        {
+          "t": "Toplantı",
+          "d": "Takviminde nitelikli görüşmeler"
+        }
+      ],
+      "anoiq_title": "Kendi geliştirdiğimiz CRM'de, Anoiq'te teslim ediyoruz.",
+      "anoiq": "Kendi outbound'umuzu Anoiq'te yürütüyoruz. CRM'in yoksa ya da henüz bir CRM'e para vermek istemiyorsan sistemin Anoiq içinde kurulu gelir. HubSpot ya da başka bir CRM kullanıyorsan orada kuruyoruz.",
+      "anoiq_cta": "Anoiq'i incele",
+      "more_title": "Bunları da yapıyoruz.",
+      "writing_title": "Türkiye pazarını rakamlarla yazıyoruz.",
+      "writing_cta": "Tüm yazılar",
+      "about_title": "Arkasında kim var.",
+      "about_role": "Kurucu",
+      "cta_title": "Seneye yurt dışına mı satacaksın? Önce bizimle konuş.",
+      "cta": "30 dakika ayır. Bugün nereye sattığına ve ilk outbound sisteminin ne gerektirdiğine bakıyoruz. Sonrasına sen karar veriyorsun.",
+      "about": "GercekGrowth'u Ozzy Gercek yürütüyor. İşe lead generation ve SDR tarafında başladı, sonra yıllarca outbound'un etrafındaki sistemi kurdu: sourcing, CRM yapısı, dashboard'lar ve data altyapısı. Bir ajans üzerinden 100'den fazla ABD ve AB merkezli B2B account'ta çalıştı, bunların bir kısmında sistemi sıfırdan kurdu."
+    }
+  },
+  "anoiq": {
+    "en": {
+      "h1": "Anoiq.",
+      "h1_sub": "The CRM we built and run our outbound on.",
+      "intro": "We spent years working inside other people's CRMs and kept fixing the same problems. Anoiq is the one we built for our own work. It is not something we sell on its own; it is the system we deliver our outbound work in.",
+      "what_title": "What it covers",
+      "what": [
+        "Contacts, companies and deals in one record layout",
+        "Email sequences with manual and automatic steps",
+        "Connected Gmail and Outlook mailboxes",
+        "Marketing email with per-campaign results",
+        "Forms that write straight to contacts",
+        "Reports and dashboards for pipeline and activity"
+      ],
+      "how_title": "How clients use it",
+      "how": [
+        {
+          "title": "As the delivery system",
+          "body": "On a Build engagement your lists, sequences and pipeline arrive set up in an Anoiq workspace that belongs to your company."
+        },
+        {
+          "title": "Or not at all",
+          "body": "If you already run HubSpot or another CRM, we build there. Anoiq is an option, never a condition."
+        },
+        {
+          "title": "With your data staying yours",
+          "body": "You can export your records at any time, and we delete a workspace on request."
+        }
+      ],
+      "status_title": "Where it stands",
+      "status": "Anoiq is in active development and is used by invitation. There is no public sign-up; workspaces are opened for clients and for teams we work with.",
+      "cta_login": "Log in to Anoiq",
+      "cta_talk": "Ask about a workspace"
+    },
+    "tr": {
+      "h1": "Anoiq.",
+      "h1_sub": "Kendi outbound'umuzu yürüttüğümüz, kendi geliştirdiğimiz CRM.",
+      "intro": "Yıllarca başkalarının CRM'lerinin içinde çalıştık ve hep aynı sorunları düzelttik. Anoiq, kendi işimiz için kurduğumuz CRM. Tek başına sattığımız bir ürün değil; outbound işimizi içinde teslim ettiğimiz sistem.",
+      "what_title": "Neleri kapsıyor",
+      "what": [
+        "Kontaklar, şirketler ve deal'lar tek kayıt düzeninde",
+        "Manuel ve otomatik adımlı e-posta sequence'ları",
+        "Bağlı Gmail ve Outlook posta kutuları",
+        "Kampanya bazında sonuçlarıyla marketing email",
+        "Doğrudan kontağa yazan formlar",
+        "Pipeline ve aktivite için raporlar ve dashboard'lar"
+      ],
+      "how_title": "Müşteriler nasıl kullanıyor",
+      "how": [
+        {
+          "title": "Teslim sistemi olarak",
+          "body": "Kurulum işinde listelerin, sequence'ların ve pipeline'ın, şirketine ait bir Anoiq workspace'inde kurulu olarak gelir."
+        },
+        {
+          "title": "Ya da hiç kullanmadan",
+          "body": "HubSpot ya da başka bir CRM kullanıyorsan orada kuruyoruz. Anoiq bir seçenek, şart değil."
+        },
+        {
+          "title": "Verin sende kalarak",
+          "body": "Kayıtlarını istediğin zaman dışa aktarabilirsin; talep ettiğinde workspace'i sileriz."
+        }
+      ],
+      "status_title": "Şu an nerede",
+      "status": "Anoiq aktif geliştirme aşamasında ve davetle kullanılıyor. Herkese açık kayıt yok; workspace'ler müşteriler ve birlikte çalıştığımız ekipler için açılıyor.",
+      "cta_login": "Anoiq'e giriş yap",
+      "cta_talk": "Workspace için sor"
+    }
+  }
 }

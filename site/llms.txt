@@ -1,10 +1,9 @@
 # GercekGrowth: Ozzy Gercek, GTM Engineer
-Last updated: 2026-08-27
-> I build the systems behind B2B pipeline: outbound and RevOps, the website campaigns land on, and the SEO, GEO and content that keep both fed.
+Last updated: 2026-12-04
+> We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting.
 ## Who this is
 I'm a GTM operator focused on outbound systems, RevOps workflows, and practical automation. I started out in lead gen and SDR work, but where I'm strongest is building the systems around outbound: sourcing, CRM structure, dashboards, and data infrastructure. Through an agency I've worked across 100+ US and EU B2B accounts, with deep, build-from-scratch work on a focused handful of them: CRM rebuilds, data infrastructure, event-driven automation. I've seen what breaks at pretty much every stage, and I know how to fix it fast. I'm at my best in messy situations, the ones where you need someone who can actually understand the problem, connect the tools, clean up the process, and turn all that activity into something clear.
 Today that work covers three areas: the outbound and RevOps systems themselves, the website every campaign lands on, and the SEO, GEO and content programmes that feed both.
-Open to GTM Engineering, Growth Ops, RevOps and outbound systems work, consulting or full-time.
 ## Scope and limits
 - This is a one-person consulting practice, not an agency. Work is delivered by Ozzy Gercek personally.
 - The "100+ US and EU B2B accounts" figure refers to accounts worked across through an agency, not to direct clients of this practice. Deep, build-from-scratch engagements were a smaller subset.
@@ -59,8 +58,9 @@ Deliverable: A written audit report, a ranked action plan you can hand to your t
 - [Email metrics and cold calling in Türkiye](https://gercekgrowth.com/blog/turkiye-email-metrikleri-ve-cold-call-kulturu) (2026-08-27, by Ozzy Gercek): No cold email or cold call benchmark is published for Türkiye. What exists: the global 2025 numbers, BTK's phone data, and the İYS and KVKK rules that bind. Turkish: https://gercekgrowth.com/tr/blog/turkiye-email-metrikleri-ve-cold-call-kulturu
 - [The Turkish startup ecosystem in H1 2026](https://gercekgrowth.com/blog/turkiye-startup-ekosistemi-2026-ilk-yari-rakamlari) (2026-08-27, by Ozzy Gercek): Three trackers measured the same half year and published three different totals. What each one counts, and what sits under the eightfold growth headline. Turkish: https://gercekgrowth.com/tr/blog/turkiye-startup-ekosistemi-2026-ilk-yari-rakamlari
 ## Pages
-- [Ozzy Gercek, GTM Engineer: outbound, website, growth](https://gercekgrowth.com/): I build the systems behind B2B pipeline: outbound and RevOps, the website campaigns land on, and the SEO, GEO and content that keep both fed. (Turkish: https://gercekgrowth.com/tr/)
+- [GercekGrowth: outbound systems for Turkish B2B startups](https://gercekgrowth.com/): We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting. (Turkish: https://gercekgrowth.com/tr/)
 - [The Outbound Audit: find what's leaking your pipeline](https://gercekgrowth.com/outbound-audit): A fixed-scope, 5-business-day teardown of your outbound system: data, deliverability, sequences, CRM and reporting, with a ranked fix plan. (Turkish: https://gercekgrowth.com/tr/outbound-audit)
+- [Anoiq: the CRM we built and run our outbound on](https://gercekgrowth.com/anoiq): Anoiq is the CRM GercekGrowth built for its own outbound work. Clients can have their system delivered in it, or keep the CRM they already use. (Turkish: https://gercekgrowth.com/tr/anoiq)
 - [Free GTM tools for B2B outbound teams](https://gercekgrowth.com/tools): Free, no-signup tools for B2B outbound: a pipeline calculator, an SPF/DKIM/DMARC checker, an automation builder and a deliverability checklist. (Turkish: https://gercekgrowth.com/tr/tools)
 - [Contact Ozzy Gercek, GTM Engineer](https://gercekgrowth.com/contact): Book a 30-minute call about your outbound, or get in touch by email or LinkedIn. No form, no drip sequence, no deck. (Turkish: https://gercekgrowth.com/tr/contact)
 - [Outbound Pipeline Calculator: leads, emails, cost per deal](https://gercekgrowth.com/tools/lead-calculator): Work backwards from a revenue goal to the leads, emails and meetings outbound needs, plus cost per opportunity and per closed deal. (Turkish: https://gercekgrowth.com/tr/tools/lead-calculator)

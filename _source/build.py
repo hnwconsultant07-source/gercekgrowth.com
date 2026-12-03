@@ -32,7 +32,7 @@ BASE = SITE["base_url"].rstrip("/")
 TOOL_COUNT = sum(len(g["items"]) for g in D["toolstack"])
 
 LANGS = ("en", "tr")
-KEYS = ("home", "audit", "tools", "contact", "calculator", "authcheck", "builder", "blog")
+KEYS = ("home", "audit", "anoiq", "tools", "contact", "calculator", "authcheck", "builder", "blog")
 
 # Canonical production paths, one owner per page.
 CANON = {
@@ -52,6 +52,8 @@ CANON = {
     ("tr", "builder"):    "/tr/tools/automation-builder",
     ("en", "blog"):       "/blog",
     ("tr", "blog"):       "/tr/blog",
+    ("en", "anoiq"):      "/anoiq",
+    ("tr", "anoiq"):      "/tr/anoiq",
 }
 
 # On-disk file for each page (relative to site/).
@@ -72,6 +74,8 @@ FILES = {
     ("tr", "builder"):    "tr/tools/automation-builder.html",
     ("en", "blog"):       "blog.html",
     ("tr", "blog"):       "tr/blog.html",
+    ("en", "anoiq"):      "anoiq.html",
+    ("tr", "anoiq"):      "tr/anoiq.html",
 }
 
 # Articles register themselves. The slug is the pairing key: the same slug in
@@ -225,11 +229,11 @@ def head(lang, key, extra_meta=""):
   <meta property="og:locale" content="{OG_LOCALE[lang]}">
   <meta property="og:locale:alternate" content="{OG_LOCALE['tr' if lang == 'en' else 'en']}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F6F7F9">
+  <meta name="theme-color" content="#F2F2EE">
   <link rel="icon" href="{rel("assets/img/favicon.svg")}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{rel("assets/css/site.css")}">
 {extra_meta}</head>
 """
@@ -247,7 +251,7 @@ def nav_current(key):
 
 def header(lang, key):
     u = D["ui"][lang]
-    items = [("home", u["nav_home"]), ("audit", u["nav_audit"]),
+    items = [("home", u["nav_home"]), ("audit", u["nav_audit"]), ("anoiq", u["nav_anoiq"]),
              ("tools", u["nav_tools"]), ("blog", u["nav_blog"]), ("contact", u["nav_contact"])]
     nav = "\n      ".join(
         f'<a href="{link(lang, k)}"{CUR_ATTR if k == nav_current(key) else ""}>{e(label)}</a>'
@@ -259,12 +263,12 @@ def header(lang, key):
   <div class="wrap">
     <a class="brand" href="{link(lang, 'home')}">
       <span class="dot" aria-hidden="true"></span>{e(SITE['brand'])}
-      <span class="sub">{e(SITE['role'])}</span>
     </a>
     <nav class="nav" id="primary-nav" aria-label="{e(u['nav_aria'])}">
       {nav}
     </nav>
     <div class="head-tools">
+      <a class="login" href="{SITE['crm_url']}" rel="noopener">{e(u['nav_login'])}</a>
       <a class="icon-btn" href="{other_lang_link(lang, key)}" lang="{'en' if lang == 'tr' else 'tr'}" aria-label="{e(u['lang_label'])}">{e(u['lang_short'])}</a>
       <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="{e(u['menu'])}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -279,7 +283,7 @@ def footer(lang):
     u = D["ui"][lang]
     nav = "\n        ".join(
         f'<li><a href="{link(lang, k)}">{e(lbl)}</a></li>'
-        for k, lbl in [("home", u["nav_home"]), ("audit", u["nav_audit"]),
+        for k, lbl in [("home", u["nav_home"]), ("audit", u["nav_audit"]), ("anoiq", u["nav_anoiq"]),
                        ("tools", u["nav_tools"]), ("blog", u["nav_blog"]), ("contact", u["nav_contact"])])
     return f"""
 <footer class="site-footer" aria-label="{e(u['footer_aria'])}">
@@ -301,11 +305,12 @@ def footer(lang):
           <li><a href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])}</a></li>
           <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
           <li><a href="{SITE['linkedin']}" rel="noopener">LinkedIn</a></li>
+          <li><a href="{SITE['crm_url']}" rel="noopener">Anoiq {e(u['nav_login'])}</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>&copy; <span data-year>2026</span> {e(SITE['person'])} &middot; {e(SITE['role'])}</span>
+      <span>&copy; <span data-year>2026</span> {e(SITE['brand'])}</span>
       <span>{e(u['footer_rights'])}</span>
     </div>
   </div>
@@ -322,12 +327,7 @@ def jsonld(obj):
 
 def cta_band(lang, key_exclude=None):
     u = D["ui"][lang]
-    txt = {
-        "en": ("Want a straight answer on your outbound?",
-               "Book 30 minutes. We look at what you're running, I tell you what I'd check first, and you decide whether the audit is worth it."),
-        "tr": ("Outbound'un için dobra bir cevap ister misin?",
-               "30 dakika ayır. Ne yürüttüğüne bakıyoruz, önce neyi kontrol edeceğimi söylüyorum, audit'in değip değmediğine sen karar veriyorsun."),
-    }[lang]
+    txt = (D["home"][lang]["cta_title"], D["home"][lang]["cta"])
     second = (f'<a class="btn btn-ghost" href="{link(lang, "audit")}">{e(u["cta_audit_see"])}</a>'
               if key_exclude != "audit" else
               f'<a class="btn btn-ghost" href="mailto:{SITE["email"]}">{e(u["cta_email"])}</a>')
@@ -406,6 +406,7 @@ def page_home(lang):
         for g in D["toolstack"])
 
     about = D["about"]
+    hm_feat = D["home"]["featured"]
     now_line = about.get(lang + "_now", "").strip()
     about_now = f"<p>{e(now_line)}</p>" if now_line else ""
     open_line = about.get(lang + "_open", "").strip()
@@ -439,64 +440,170 @@ def page_home(lang):
                      for g in D["service_groups"]]}},
         ]})
 
+    hm = D["home"][lang]
+    poster = "".join(f'<span class="poster-line">{e(w)}</span>' for w in hm["poster"])
+    fit = "".join(f'<div class="fit-col"><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p></div>' for x in hm["fit"])
+    offers = []
+    for i, o in enumerate(hm["offers"], 1):
+        title = e(o["t"])
+        if o.get("link"):
+            title = f'<a href="{link(lang, o["link"])}">{title}</a>'
+        offers.append(f'<li class="offer"><span class="offer-n">{i}</span><h3>{title}</h3>'
+                      f'<p class="offer-time">{e(o["time"])}</p><p class="offer-d">{e(o["d"])}</p></li>')
+    system = "".join(f'<li><b>{e(x["t"])}</b><span>{e(x["d"])}</span></li>' for x in hm["system"])
+    more = "".join(
+        f'<div class="more-col"><h3>{e(g[lang + "_title"])}</h3><ul>'
+        + "".join(f'<li>{e(sv[lang + "_title"])}</li>' for sv in g["services"]) + "</ul></div>"
+        for g in D["service_groups"])
+    posts = []
+    for slug in hm_feat:
+        art = ARTICLES[slug]
+        k = "article:" + slug
+        posts.append(
+            f'<a class="post" href="{link(lang, k)}">'
+            f'<img src="{rel("assets/img/blog/" + slug + ".jpg")}" alt="" width="2520" height="1080"{LAZY}>'
+            f'<h3>{e(art[lang]["title"])}</h3></a>')
+
     return head(lang, "home") + header(lang, "home") + f"""
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">{e(h['eyebrow'])}</p>
-        <h1>{e(h['h1'])}</h1>
-        <p class="lede">{e(h['sub'])}</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])} {ARW}</a>
-          <a class="btn btn-ghost" href="{link(lang, 'audit')}">{e(u['cta_audit'])}</a>
+  <section class="poster">
+    <div class="wrap">
+      <h1 class="poster-title">{poster}</h1>
+      <div class="poster-foot">
+        <div class="poster-block">
+          <p class="poster-lead">{e(hm['lead'])}</p>
+          <div class="btn-row">
+            <a class="btn btn-invert" href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])}</a>
+            <a class="btn btn-line" href="{link(lang, 'audit')}">{e(u['cta_audit'])}</a>
+          </div>
         </div>
+        <p class="poster-sub">{e(hm['sub'])}</p>
       </div>
-{schematic(lang)}
     </div>
   </section>
 
   <div class="stats-wrap"><div class="stats">{stats}</div></div>
 
-  <section class="section" id="work">
+  <section class="section" id="fit">
     <div class="wrap">
-      <div class="sect-head">
-        <p class="eyebrow">01 / {e(u["sect_labels"]["services"])}</p>
-        <h2>{e(s['services'])}</h2>
-      </div>
-      {services}
-    </div>
-  </section>
-  <section class="section" id="values">
-    <div class="wrap">
-      <div class="sect-head">
-        <p class="eyebrow">02 / {e(u["sect_labels"]["values"])}</p>
-        <h2>{e(s['values'])}</h2>
-      </div>
-      <dl class="specs">{values}</dl>
+      <h2 class="sect-title">{e(hm['fit_title'])}</h2>
+      <div class="fit-cols">{fit}</div>
+      <p class="fit-note">{e(hm['fit_note'])}</p>
     </div>
   </section>
 
-  <section class="section" id="stack">
+  <section class="section" id="work">
     <div class="wrap">
-      <div class="sect-head">
-        <p class="eyebrow">03 / {e(u["sect_labels"]["stack"])}</p>
-        <h2>{e(s['stack'])}</h2>
+      <h2 class="sect-title">{e(hm['offer_title'])}</h2>
+      <ol class="offers">{"".join(offers)}</ol>
+    </div>
+  </section>
+
+  <section class="section" id="system">
+    <div class="wrap">
+      <h2 class="sect-title">{e(hm['system_title'])}</h2>
+      <ol class="flow">{system}</ol>
+    </div>
+  </section>
+
+  <section class="band" id="anoiq">
+    <div class="wrap band-grid">
+      <h2>{e(hm['anoiq_title'])}</h2>
+      <div>
+        <p>{e(hm['anoiq'])}</p>
+        <div class="btn-row">
+          <a class="btn btn-invert" href="{link(lang, 'anoiq')}">{e(hm['anoiq_cta'])}</a>
+          <a class="btn btn-line" href="{SITE['crm_url']}" rel="noopener">{e(u['nav_login'])}</a>
+        </div>
       </div>
-      {stack}
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="wrap">
+      <h2 class="sect-title">{e(hm['more_title'])}</h2>
+      <div class="more-cols">{more}</div>
+    </div>
+  </section>
+
+  <section class="section" id="writing">
+    <div class="wrap">
+      <div class="sect-row">
+        <h2 class="sect-title">{e(hm['writing_title'])}</h2>
+        <a class="text-link" href="{link(lang, 'blog')}">{e(hm['writing_cta'])}</a>
+      </div>
+      <div class="post-list post-list-3">{"".join(posts)}</div>
     </div>
   </section>
 
   <section class="section" id="about">
     <div class="wrap">
-      <div class="sect-head">
-        <p class="eyebrow">04 / {e(u["sect_labels"]["about"])}</p>
-        <h2>{e(s['about'])}</h2>
-      </div>
+      <h2 class="sect-title">{e(hm['about_title'])}</h2>
       <div class="about-grid">
-        <div class="about-body"><p>{e(about[lang])}</p>{about_now}</div>
-        {about_note}
+        <div class="about-body"><p>{e(hm['about'])}</p></div>
+        <aside class="about-note"><p><b>{e(SITE['person'])}</b><br>{e(hm['about_role'])}, {e(SITE['brand'])}</p>
+          <p><a href="{SITE['linkedin']}" rel="noopener">LinkedIn</a></p></aside>
       </div>
+      <div class="stack-line">{stack}</div>
+    </div>
+  </section>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_anoiq(lang):
+    u, a = D["ui"][lang], D["anoiq"][lang]
+    what = "".join(f"<li>{CHECK}<span>{e(x)}</span></li>" for x in a["what"])
+    how = "".join(
+        f'<li><span class="n">{i + 1:02d}</span><div><h3>{e(st["title"])}</h3><p>{e(st["body"])}</p></div></li>'
+        for i, st in enumerate(a["how"]))
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "SoftwareApplication", "name": "Anoiq",
+             "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+             "url": BASE + CANON[(lang, "anoiq")],
+             "description": D["meta"]["anoiq"][lang]["desc"],
+             "publisher": {"@type": "Organization", "name": SITE["brand"], "url": BASE + "/"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_anoiq"], "item": BASE + CANON[(lang, "anoiq")]}]},
+        ]})
+    return head(lang, "anoiq") + header(lang, "anoiq") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>{e(a['h1'])} <span class="muted">{e(a['h1_sub'])}</span></h1>
+      <p class="lede" style="margin-top:1.5rem">{e(a['intro'])}</p>
+      <div class="btn-row" style="margin-top:2.25rem">
+        <a class="btn btn-primary" href="{SITE['crm_url']}" rel="noopener">{e(a['cta_login'])}</a>
+        <a class="btn btn-ghost" href="{link(lang, 'contact')}">{e(a['cta_talk'])}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><h2>{e(a['what_title'])}</h2></div>
+      <ul class="checklist">{what}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><h2>{e(a['how_title'])}</h2></div>
+      <ol class="rail">{how}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sect-head"><h2>{e(a['status_title'])}</h2></div>
+      <p class="lede">{e(a['status'])}</p>
     </div>
   </section>
 {cta_band(lang)}
@@ -1379,9 +1486,9 @@ def vercel_json():
 
 def favicon():
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
-            '<rect width="32" height="32" fill="#14315E"/>'
+            '<rect width="32" height="32" fill="#1D3FB8"/>'
             '<text x="16" y="22" text-anchor="middle" fill="#FFFFFF" '
-            'font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="700" '
+            'font-family="Geist, Helvetica, Arial, sans-serif" font-weight="700" '
             'font-size="16" letter-spacing="-0.8">GG</text>'
             "</svg>\n")
 
@@ -1403,7 +1510,7 @@ def main():
     builders = {"home": page_home, "audit": page_audit, "tools": page_tools,
                 "contact": page_contact, "calculator": page_calculator,
                 "authcheck": page_authcheck, "builder": page_builder,
-                "blog": page_blog}
+                "blog": page_blog, "anoiq": page_anoiq}
     written = 0
     global CUR
     for lang in LANGS:
