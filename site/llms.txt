@@ -1,5 +1,5 @@
 # GercekGrowth: Ozzy Gercek, GTM Engineer
-Last updated: 2026-12-04
+Last updated: 2026-12-07
 > We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting.
 ## Who this is
 I'm a GTM operator focused on outbound systems, RevOps workflows, and practical automation. I started out in lead gen and SDR work, but where I'm strongest is building the systems around outbound: sourcing, CRM structure, dashboards, and data infrastructure. Through an agency I've worked across 100+ US and EU B2B accounts, with deep, build-from-scratch work on a focused handful of them: CRM rebuilds, data infrastructure, event-driven automation. I've seen what breaks at pretty much every stage, and I know how to fix it fast. I'm at my best in messy situations, the ones where you need someone who can actually understand the problem, connect the tools, clean up the process, and turn all that activity into something clear.
@@ -60,7 +60,7 @@ Deliverable: A written audit report, a ranked action plan you can hand to your t
 ## Pages
 - [GercekGrowth: outbound systems for Turkish B2B startups](https://gercekgrowth.com/): We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting. (Turkish: https://gercekgrowth.com/tr/)
 - [The Outbound Audit: find what's leaking your pipeline](https://gercekgrowth.com/outbound-audit): A fixed-scope, 5-business-day teardown of your outbound system: data, deliverability, sequences, CRM and reporting, with a ranked fix plan. (Turkish: https://gercekgrowth.com/tr/outbound-audit)
-- [Anoiq: the CRM we built and run our outbound on](https://gercekgrowth.com/anoiq): Anoiq is the CRM GercekGrowth built for its own outbound work. Clients can have their system delivered in it, or keep the CRM they already use. (Turkish: https://gercekgrowth.com/tr/anoiq)
+- [Anoiq: our own open source CRM, free for clients](https://gercekgrowth.com/anoiq): Anoiq is the CRM GercekGrowth built to run sales processes efficiently. Our clients use it free of charge, and we share it as open source. (Turkish: https://gercekgrowth.com/tr/anoiq)
 - [Free GTM tools for B2B outbound teams](https://gercekgrowth.com/tools): Free, no-signup tools for B2B outbound: a pipeline calculator, an SPF/DKIM/DMARC checker, an automation builder and a deliverability checklist. (Turkish: https://gercekgrowth.com/tr/tools)
 - [Contact Ozzy Gercek, GTM Engineer](https://gercekgrowth.com/contact): Book a 30-minute call about your outbound, or get in touch by email or LinkedIn. No form, no drip sequence, no deck. (Turkish: https://gercekgrowth.com/tr/contact)
 - [Outbound Pipeline Calculator: leads, emails, cost per deal](https://gercekgrowth.com/tools/lead-calculator): Work backwards from a revenue goal to the leads, emails and meetings outbound needs, plus cost per opportunity and per closed deal. (Turkish: https://gercekgrowth.com/tr/tools/lead-calculator)

@@ -558,6 +558,11 @@ def page_home(lang):
 def page_anoiq(lang):
     u, a = D["ui"][lang], D["anoiq"][lang]
     what = "".join(f"<li>{CHECK}<span>{e(x)}</span></li>" for x in a["what"])
+    repo = SITE.get("anoiq_repo_url", "")
+    terms = "".join(
+        f'<div class="fit-col"><h3>{e(x["t"])}</h3><p>{e(x["d"] if (repo or "d_soon" not in x) else x["d_soon"])}</p></div>'
+        for x in a["terms"])
+    repo_btn = (f'<a class="btn btn-ghost" href="{repo}" rel="noopener">{e(a["repo_cta"])}</a>' if repo else "")
     how = "".join(
         f'<li><span class="n">{i + 1:02d}</span><div><h3>{e(st["title"])}</h3><p>{e(st["body"])}</p></div></li>'
         for i, st in enumerate(a["how"]))
@@ -582,7 +587,15 @@ def page_anoiq(lang):
       <div class="btn-row" style="margin-top:2.25rem">
         <a class="btn btn-primary" href="{SITE['crm_url']}" rel="noopener">{e(a['cta_login'])}</a>
         <a class="btn btn-ghost" href="{link(lang, 'contact')}">{e(a['cta_talk'])}</a>
+        {repo_btn}
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sect-title">{e(a['terms_title'])}</h2>
+      <div class="fit-cols">{terms}</div>
     </div>
   </section>
 

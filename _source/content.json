@@ -8,9 +8,10 @@
     "calendly": "https://calendly.com/ozzy-g-gercekgrowth/30min",
     "linkedin": "https://www.linkedin.com/in/ozzy-gercek-68b6621ab/",
     "accounts_claim": "100+",
-    "updated": "2026-12-04",
+    "updated": "2026-12-07",
     "tagline": "Outbound / Growth / Revenue Engineering",
-    "crm_url": "https://crm.gercekgrowth.com"
+    "crm_url": "https://crm.gercekgrowth.com",
+    "anoiq_repo_url": ""
   },
   "pages": [
     {
@@ -85,12 +86,12 @@
     },
     "anoiq": {
       "en": {
-        "title": "Anoiq: the CRM we built and run our outbound on",
-        "desc": "Anoiq is the CRM GercekGrowth built for its own outbound work. Clients can have their system delivered in it, or keep the CRM they already use."
+        "title": "Anoiq: our own open source CRM, free for clients",
+        "desc": "Anoiq is the CRM GercekGrowth built to run sales processes efficiently. Our clients use it free of charge, and we share it as open source."
       },
       "tr": {
-        "title": "Anoiq: kendi outbound'umuzu yürüttüğümüz CRM",
-        "desc": "Anoiq, GercekGrowth'un kendi outbound işi için geliştirdiği CRM. Müşteriler sistemi Anoiq içinde teslim alabilir ya da mevcut CRM'leriyle devam edebilir."
+        "title": "Anoiq: açık kaynak CRM'imiz, müşterilerimize ücretsiz",
+        "desc": "Anoiq, satış süreçlerini verimli yönetmek için GercekGrowth'un geliştirdiği CRM. Müşterilerimiz ücretsiz kullanıyor, açık kaynak olarak paylaşıyoruz."
       }
     }
   },
@@ -3274,8 +3275,8 @@
           "d": "Qualified conversations on your calendar"
         }
       ],
-      "anoiq_title": "Delivered in Anoiq, the CRM we built ourselves.",
-      "anoiq": "We run our own outbound in Anoiq. If you have no CRM, or do not want to pay for one yet, your system comes set up in it. If you already use HubSpot or another CRM, we build there instead.",
+      "anoiq_title": "Delivered in Anoiq, our own open source CRM.",
+      "anoiq": "We built Anoiq to run sales processes the efficient way, and we run our own outbound in it. Clients get it free of charge. If you already use HubSpot or another CRM, we build there instead.",
       "anoiq_cta": "See Anoiq",
       "more_title": "Also on the table.",
       "writing_title": "We write with numbers about the Turkish market.",
@@ -3352,8 +3353,8 @@
           "d": "Takviminde nitelikli görüşmeler"
         }
       ],
-      "anoiq_title": "Kendi geliştirdiğimiz CRM'de, Anoiq'te teslim ediyoruz.",
-      "anoiq": "Kendi outbound'umuzu Anoiq'te yürütüyoruz. CRM'in yoksa ya da henüz bir CRM'e para vermek istemiyorsan sistemin Anoiq içinde kurulu gelir. HubSpot ya da başka bir CRM kullanıyorsan orada kuruyoruz.",
+      "anoiq_title": "Kendi geliştirdiğimiz açık kaynak CRM'de, Anoiq'te teslim ediyoruz.",
+      "anoiq": "Anoiq'i satış süreçlerini en verimli şekilde yönetmek için geliştirdik; kendi outbound'umuzu da orada yürütüyoruz. Müşterilerimize ücretsiz. HubSpot ya da başka bir CRM kullanıyorsan orada kuruyoruz.",
       "anoiq_cta": "Anoiq'i incele",
       "more_title": "Bunları da yapıyoruz.",
       "writing_title": "Türkiye pazarını rakamlarla yazıyoruz.",
@@ -3368,8 +3369,8 @@
   "anoiq": {
     "en": {
       "h1": "Anoiq.",
-      "h1_sub": "The CRM we built and run our outbound on.",
-      "intro": "We spent years working inside other people's CRMs and kept fixing the same problems. Anoiq is the one we built for our own work. It is not something we sell on its own; it is the system we deliver our outbound work in.",
+      "h1_sub": "The CRM we built to run sales the efficient way.",
+      "intro": "Anoiq is our own CRM. We built it after years inside other people's systems, around one goal: a salesperson should see what to do today and do it without fighting the tool. Our clients use it free of charge, and we share it as open source.",
       "what_title": "What it covers",
       "what": [
         "Contacts, companies and deals in one record layout",
@@ -3395,14 +3396,31 @@
         }
       ],
       "status_title": "Where it stands",
-      "status": "Anoiq is in active development and is used by invitation. There is no public sign-up; workspaces are opened for clients and for teams we work with.",
+      "status": "Anoiq is in active development. Hosted workspaces are opened for our clients and for teams we work with; there is no public sign-up on the hosted version.",
       "cta_login": "Log in to Anoiq",
-      "cta_talk": "Ask about a workspace"
+      "cta_talk": "Ask about a workspace",
+      "terms_title": "Three things to know",
+      "terms": [
+        {
+          "t": "Built by us",
+          "d": "Designed and developed in-house by people who do outbound for a living. We run our own pipeline in it every day."
+        },
+        {
+          "t": "Free for our clients",
+          "d": "If you work with us, your Anoiq workspace costs nothing. No seat fees and no licence."
+        },
+        {
+          "t": "Open source",
+          "d": "We share the code as open source, so you can read it, host it yourself and are never locked in.",
+          "d_soon": "We are sharing the code as open source, so you can read it, host it yourself and are never locked in. The repository link will be listed here."
+        }
+      ],
+      "repo_cta": "View the code on GitHub"
     },
     "tr": {
       "h1": "Anoiq.",
-      "h1_sub": "Kendi outbound'umuzu yürüttüğümüz, kendi geliştirdiğimiz CRM.",
-      "intro": "Yıllarca başkalarının CRM'lerinin içinde çalıştık ve hep aynı sorunları düzelttik. Anoiq, kendi işimiz için kurduğumuz CRM. Tek başına sattığımız bir ürün değil; outbound işimizi içinde teslim ettiğimiz sistem.",
+      "h1_sub": "Satış süreçlerini en verimli şekilde yönetmek için geliştirdiğimiz CRM.",
+      "intro": "Anoiq bizim kendi CRM'imiz. Yıllarca başkalarının sistemlerinde çalıştıktan sonra tek bir hedefle geliştirdik: satışçı bugün ne yapacağını görsün ve araçla uğraşmadan yapsın. Müşterilerimiz ücretsiz kullanıyor, kodunu da açık kaynak olarak paylaşıyoruz.",
       "what_title": "Neleri kapsıyor",
       "what": [
         "Kontaklar, şirketler ve deal'lar tek kayıt düzeninde",
@@ -3428,9 +3446,26 @@
         }
       ],
       "status_title": "Şu an nerede",
-      "status": "Anoiq aktif geliştirme aşamasında ve davetle kullanılıyor. Herkese açık kayıt yok; workspace'ler müşteriler ve birlikte çalıştığımız ekipler için açılıyor.",
+      "status": "Anoiq aktif geliştirme aşamasında. Barındırdığımız workspace'ler müşterilerimiz ve birlikte çalıştığımız ekipler için açılıyor; barındırılan sürümde herkese açık kayıt yok.",
       "cta_login": "Anoiq'e giriş yap",
-      "cta_talk": "Workspace için sor"
+      "cta_talk": "Workspace için sor",
+      "terms_title": "Bilmen gereken üç şey",
+      "terms": [
+        {
+          "t": "Kendimiz geliştirdik",
+          "d": "İşi outbound olan kişiler tarafından tasarlandı ve geliştirildi. Kendi pipeline'ımızı her gün Anoiq'te yürütüyoruz."
+        },
+        {
+          "t": "Müşterilerimize ücretsiz",
+          "d": "Bizimle çalışıyorsan Anoiq workspace'in için ödeme yapmazsın. Kullanıcı başı ücret ya da lisans yok."
+        },
+        {
+          "t": "Açık kaynak",
+          "d": "Kodu açık kaynak olarak paylaşıyoruz; okuyabilir, kendi sunucunda çalıştırabilirsin ve bize bağımlı kalmazsın.",
+          "d_soon": "Kodu açık kaynak olarak paylaşıyoruz; okuyabilir, kendi sunucunda çalıştırabilirsin ve bize bağımlı kalmazsın. Depo adresi burada yer alacak."
+        }
+      ],
+      "repo_cta": "Kodu GitHub'da incele"
     }
   }
 }
