@@ -531,8 +531,9 @@ def page_home(lang):
             <a class="btn btn-invert" href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])}</a>
             <a class="btn btn-line" href="{link(lang, 'audit')}">{e(u['cta_audit'])}</a>
           </div>
+          {f'<p class="poster-sub poster-sub-in">{e(hm["sub"])}</p>' if VIDEOS else ''}
         </div>
-        <p class="poster-sub">{e(hm['sub'])}</p>
+        {hero_videos(lang) if VIDEOS else f'<p class="poster-sub">{e(hm["sub"])}</p>'}
       </div>
     </div>
   </section>
@@ -1380,11 +1381,41 @@ def yt_thumb(v, size="maxresdefault"):
     return f"https://i.ytimg.com/vi/{v['youtube_id']}/{size}.jpg"
 
 
+def video_tag(lang, v):
+    label = D["ui"][lang]["video_types"].get(v.get("type", ""), "")
+    return f'<span class="vtag">{e(label)}</span>' if label else ""
+
+
+def hero_videos(lang):
+    """Hero player: the newest (or pinned) video large, up to four to switch
+    between. Every item is a plain link to its watch page; site.js upgrades the
+    links to play in place, so it still works with scripts off."""
+    u = D["ui"][lang]
+    vids = sorted(VIDEOS, key=lambda v: not v.get("pinned", False))[:4]
+    first = vids[0]
+    def data(v):
+        return (f'data-yt="{v["youtube_id"]}" data-title="{e(v[lang]["title"])}" '
+                f'data-tag="{e(u["video_types"].get(v.get("type", ""), ""))}"')
+    thumbs = "".join(
+        f'<a class="hv-thumb" href="{link(lang, "video:" + v["slug"])}" {data(v)}'
+        f'{CUR_ATTR.replace("page", "true") if v is first else ""}>'
+        f'<img src="{yt_thumb(v, "mqdefault")}" alt="" width="320" height="180">'
+        f'<span>{e(v[lang]["title"])}</span></a>' for v in vids) if len(vids) > 1 else ""
+    return (f'<div class="hero-video" data-hero-video>'
+            f'<a class="hv-main" href="{link(lang, "video:" + first["slug"])}" {data(first)}>'
+            f'<img src="{yt_thumb(first, "hqdefault")}" alt="" width="480" height="360">'
+            f'<span class="hv-play" aria-hidden="true"></span>'
+            f'<span class="sr-only">{e(u["video_play"])}: </span>'
+            f'<span class="hv-cap"><span class="vtag" data-hv-tag>{e(u["video_types"].get(first.get("type", ""), ""))}</span>'
+            f'<span data-hv-title>{e(first[lang]["title"])}</span></span></a>'
+            f'<div class="hv-list">{thumbs}</div></div>')
+
+
 def video_card(lang, v, lazy=True, tag="h3"):
     k = "video:" + v["slug"]
     return (f'<a class="post" href="{link(lang, k)}">'
             f'<img src="{yt_thumb(v, "mqdefault")}" alt="" width="320" height="180"{LAZY if lazy else ""}>'
-            f'<p class="post-meta">{e(human_date(v["publishedAt"], lang))} / {dur_human(v["duration"])}</p>'
+            f'<p class="post-meta">{video_tag(lang, v)}{e(human_date(v["publishedAt"], lang))} / {dur_human(v["duration"])}</p>'
             f'<{tag}>{e(v[lang]["title"])}</{tag}></a>')
 
 
@@ -1415,7 +1446,8 @@ def video_object(lang, v):
 def page_video(lang, key):
     v = VIDEO_BY_SLUG[key.split(":", 1)[1]]
     a, u = v[lang], D["ui"][lang]
-    meta_line = " / ".join([human_date(v["publishedAt"], lang), dur_human(v["duration"])])
+    meta_line = " / ".join([x for x in (u["video_types"].get(v.get("type", ""), ""),
+                                         human_date(v["publishedAt"], lang), dur_human(v["duration"])) if x])
     summary = "".join(f"<p>{inline(lang, para)}</p>" for para in a.get("summary", []))
     verdict = (f'<h2>{e(u["video_verdict"])}</h2><p>{inline(lang, a["verdict"])}</p>'
                if a.get("verdict", "").strip() else "")
