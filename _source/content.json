@@ -141,7 +141,8 @@
         "review": "Review",
         "guide": "Guide"
       },
-      "video_play": "Play video"
+      "video_play": "Play video",
+      "cta_free": "Ask for a free first review"
     },
     "tr": {
       "nav_home": "Ana sayfa",
@@ -187,7 +188,8 @@
         "review": "İnceleme",
         "guide": "Rehber"
       },
-      "video_play": "Videoyu oynat"
+      "video_play": "Videoyu oynat",
+      "cta_free": "Ücretsiz ön rapor iste"
     }
   },
   "hero": {
@@ -413,7 +415,39 @@
         }
       ],
       "cta_primary": "Book the audit",
-      "cta_secondary": "Get in touch"
+      "cta_secondary": "Get in touch",
+      "free": {
+        "title": "A free first review comes first.",
+        "intro": "If you want to see how I look at things before committing to an Audit, start with the first review. It is not an automated scan; I go through your process myself and write it up.",
+        "cols": [
+          {
+            "t": "First review",
+            "tag": "Free",
+            "items": [
+              "Analysis of your current setup",
+              "ICP check",
+              "Messaging check",
+              "CRM status",
+              "Short written comments"
+            ]
+          },
+          {
+            "t": "Outbound Audit",
+            "tag": "5 business days, paid",
+            "items": [
+              "The same ground in detail",
+              "Each bottleneck named",
+              "Detailed recommendations for each",
+              "Deliverability, data and reporting included",
+              "Ranked fix plan"
+            ]
+          }
+        ],
+        "cta": "Ask for a first review",
+        "note": "The button opens a ready email. Your company, your site and how you run outbound today is enough.",
+        "subject": "Free first review",
+        "body": "Company:\nWebsite:\nTarget market and ICP:\nHow we run outbound today:\nCRM we use:\n"
+      }
     },
     "tr": {
       "eyebrow": "Sabit kapsam / 5 iş günü",
@@ -486,7 +520,39 @@
         }
       ],
       "cta_primary": "Audit'i planla",
-      "cta_secondary": "İletişime geç"
+      "cta_secondary": "İletişime geç",
+      "free": {
+        "title": "Önce ücretsiz ön rapor.",
+        "intro": "Audit'e girmeden önce nasıl baktığımı görmek istersen ön raporla başla. Otomatik bir tarama değil; süreçlerine kendim bakıp yazıyorum.",
+        "cols": [
+          {
+            "t": "Ön rapor",
+            "tag": "Ücretsiz",
+            "items": [
+              "Mevcut yapının analizi",
+              "ICP kontrolü",
+              "Messaging kontrolü",
+              "CRM durumu",
+              "Kısa yazılı yorum"
+            ]
+          },
+          {
+            "t": "Outbound Audit",
+            "tag": "5 iş günü, ücretli",
+            "items": [
+              "Aynı alanların detaylı incelemesi",
+              "Bottleneck'ler tek tek",
+              "Her biri için detaylı tavsiye",
+              "Deliverability, data ve raporlama dahil",
+              "Sıralanmış aksiyon planı"
+            ]
+          }
+        ],
+        "cta": "Ön rapor iste",
+        "note": "Buton hazır bir e-posta açar. Şirketini, siteni ve bugün outbound'u nasıl yürüttüğünü yazman yeterli.",
+        "subject": "Ücretsiz ön rapor",
+        "body": "Şirket:\nWebsite:\nHedef pazar ve ICP:\nBugün outbound'u nasıl yürütüyoruz:\nKullandığımız CRM:\n"
+      }
     }
   },
   "tools_page": {
@@ -3258,12 +3324,19 @@
         }
       ],
       "fit_note": "Turkish founder and only want a second opinion? Write to us. A call costs nothing and does not have to lead anywhere.",
-      "offer_title": "Three ways to work with us, in this order.",
+      "offer_title": "Start free, continue if it is worth it.",
       "offers": [
+        {
+          "t": "First review",
+          "time": "Free",
+          "d": "We look at your current setup, check ICP, messaging and CRM, and write up short comments. Done by hand, not generated.",
+          "link": "audit",
+          "hash": "#free"
+        },
         {
           "t": "Outbound Audit",
           "time": "5 business days",
-          "d": "A fixed-scope teardown of what you run today, with a ranked fix plan. The low-risk way to start.",
+          "d": "The detailed version of the same ground: each bottleneck named, with detailed recommendations and a ranked fix plan.",
           "link": "audit"
         },
         {
@@ -3321,6 +3394,10 @@
           "a": "Ozzy Gercek. He takes the first call, does the build and writes the weekly report."
         },
         {
+          "q": "How is the free first review different from the Outbound Audit?",
+          "a": "The first review looks at your current setup, ICP, messaging and CRM and comes back with short comments. The Audit covers the same ground in detail: it names each bottleneck and gives detailed recommendations for it."
+        },
+        {
           "q": "Do we have to leave our current CRM?",
           "a": "No. We build in the CRM you already use, or integrate with it fully. Anoiq is an option, not a requirement."
         },
@@ -3366,12 +3443,19 @@
         }
       ],
       "fit_note": "Türk kurucusun ve sadece fikir almak mı istiyorsun? Yaz. Görüşme ücretsiz, bir yere bağlanmak zorunda da değil.",
-      "offer_title": "Bizimle çalışmanın üç yolu, bu sırayla.",
+      "offer_title": "Ücretsiz başla, gerekirse devam et.",
       "offers": [
+        {
+          "t": "Ön rapor",
+          "time": "Ücretsiz",
+          "d": "Mevcut yapına bakıyor, ICP, messaging ve CRM durumunu kontrol edip kısa bir yorum yazıyoruz. Otomatik değil, elle hazırlanıyor.",
+          "link": "audit",
+          "hash": "#free"
+        },
         {
           "t": "Outbound Audit",
           "time": "5 iş günü",
-          "d": "Bugün yürüttüğün sistemin sabit kapsamlı teardown'u ve sıralanmış aksiyon planı. Başlamanın düşük riskli yolu.",
+          "d": "Aynı alanların detaylı incelemesi: bottleneck'ler tek tek, her biri için detaylı tavsiye ve sıralanmış aksiyon planı.",
           "link": "audit"
         },
         {
@@ -3427,6 +3511,10 @@
         {
           "q": "Kiminle çalışacağım?",
           "a": "Ozzy Gercek ile. İlk görüşmeyi de, kurulumu da, haftalık raporu da o yapıyor."
+        },
+        {
+          "q": "Ücretsiz ön rapor ile Outbound Audit'in farkı ne?",
+          "a": "Ön raporda mevcut yapına, ICP'ne, messaging'ine ve CRM durumuna bakıp kısa bir yorum yazıyoruz. Audit aynı alanları detaylı inceliyor: bottleneck'leri tek tek çıkarıyor ve her biri için detaylı tavsiye veriyor."
         },
         {
           "q": "Mevcut CRM'imizi bırakmak zorunda mıyız?",

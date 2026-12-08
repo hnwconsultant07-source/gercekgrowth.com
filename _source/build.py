@@ -13,6 +13,7 @@ away from the pages.
 Run:  python3 build.py
 """
 
+from urllib.parse import quote
 import html
 import json
 import os
@@ -491,7 +492,7 @@ def page_home(lang):
     for i, o in enumerate(hm["offers"], 1):
         title = e(o["t"])
         if o.get("link"):
-            title = f'<a href="{link(lang, o["link"])}">{title}</a>'
+            title = f'<a href="{link(lang, o["link"])}{o.get("hash", "")}">{title}</a>'
         offers.append(f'<li class="offer"><span class="offer-n">{i}</span><h3>{title}</h3>'
                       f'<p class="offer-time">{e(o["time"])}</p><p class="offer-d">{e(o["d"])}</p></li>')
     system = "".join(f'<li><b>{e(x["t"])}</b><span>{e(x["d"])}</span></li>' for x in hm["system"])
@@ -535,7 +536,7 @@ def page_home(lang):
           <p class="poster-lead">{e(hm['lead'])}</p>
           <div class="btn-row">
             <a class="btn btn-invert" href="{SITE['calendly']}" rel="noopener">{e(u['cta_call'])}</a>
-            <a class="btn btn-line" href="{link(lang, 'audit')}">{e(u['cta_audit'])}</a>
+            <a class="btn btn-line" href="{link(lang, 'audit')}#free">{e(u['cta_free'])}</a>
           </div>
           {f'<p class="poster-sub poster-sub-in">{e(hm["sub"])}</p>' if VIDEOS else ''}
           <p class="poster-who">{e(hm['who'])} <a href="{SITE['linkedin']}" rel="noopener">LinkedIn</a></p>
@@ -711,6 +712,13 @@ def page_audit(lang):
     faq = "".join(
         f'<details><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in a["faq"])
 
+    fr = a["free"]
+    free_cols = "".join(
+        f'<div class="tier{" tier-free" if i == 0 else ""}"><h3>{e(col["t"])}</h3><p class="tier-tag">{e(col["tag"])}</p><ul>'
+        + "".join(f"<li>{e(x)}</li>" for x in col["items"]) + "</ul></div>"
+        for i, col in enumerate(fr["cols"]))
+    free_mail = ("mailto:" + SITE["email"] + "?subject=" + quote(fr["subject"]) + "&amp;body=" + quote(fr["body"]))
+
     ld = jsonld({
         "@context": "https://schema.org",
         "@graph": [
@@ -740,6 +748,18 @@ def page_audit(lang):
         <a class="btn btn-primary" href="{SITE['calendly']}" rel="noopener">{e(a['cta_primary'])} {ARW}</a>
         <a class="btn btn-ghost" href="{link(lang, 'contact')}">{e(a['cta_secondary'])}</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="free">
+    <div class="wrap">
+      <h2 class="sect-title">{e(fr['title'])}</h2>
+      <p class="lede">{e(fr['intro'])}</p>
+      <div class="tiers">{free_cols}</div>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn-primary" href="{free_mail}">{e(fr['cta'])}</a>
+      </div>
+      <p class="tier-note">{e(fr['note'])}</p>
     </div>
   </section>
 
@@ -1688,6 +1708,10 @@ def llms_txt():
     L.append("\n## How we work\n\n")
     for o in hm["offers"]:
         L.append(f"- **{o['t']}** ({o['time']}): {o['d']}\n")
+    fr = D["audit"]["en"]["free"]
+    L.append("\n## Free first review\n\n")
+    L.append(fr["intro"] + " Covers: " + "; ".join(fr["cols"][0]["items"]) + ". "
+             "Requested by email; there is no automated report.\n")
     L.append("\n## Scope and limits\n\n")
     L.append(f"- {SITE['brand']} is a small consulting practice founded and run by "
              f"{SITE['person']}; it is not a large agency.\n")

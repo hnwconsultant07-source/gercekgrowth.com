@@ -16,9 +16,14 @@ GercekGrowth is a one-person practice: Ozzy Gercek builds the list, sets up the 
 
 ## How we work
 
-- **Outbound Audit** (5 business days): A fixed-scope teardown of what you run today, with a ranked fix plan. The low-risk way to start.
+- **First review** (Free): We look at your current setup, check ICP, messaging and CRM, and write up short comments. Done by hand, not generated.
+- **Outbound Audit** (5 business days): The detailed version of the same ground: each bottleneck named, with detailed recommendations and a ranked fix plan.
 - **Outbound Build** (4 to 6 weeks): We set up the whole system: ICP and target list, sending domains and deliverability, sequences, CRM and a weekly dashboard.
 - **Outbound Run** (Month to month): We operate the system with you: fresh lists, sending, reply handling and a weekly report on what is working.
+
+## Free first review
+
+If you want to see how I look at things before committing to an Audit, start with the first review. It is not an automated scan; I go through your process myself and write it up. Covers: Analysis of your current setup; ICP check; Messaging check; CRM status; Short written comments. Requested by email; there is no automated report.
 
 ## Scope and limits
 
@@ -32,6 +37,7 @@ GercekGrowth is a one-person practice: Ozzy Gercek builds the list, sets up the 
 ## Common questions
 
 - **Who will I work with?** Ozzy Gercek. He takes the first call, does the build and writes the weekly report.
+- **How is the free first review different from the Outbound Audit?** The first review looks at your current setup, ICP, messaging and CRM and comes back with short comments. The Audit covers the same ground in detail: it names each bottleneck and gives detailed recommendations for it.
 - **Do we have to leave our current CRM?** No. We build in the CRM you already use, or integrate with it fully. Anoiq is an option, not a requirement.
 - **Will this hurt our main domain's reputation?** No. Sending runs from new domains opened for this work, so your main domain never enters outbound.
 - **Who runs the outreach?** During Outbound Run, Ozzy runs outreach on your behalf himself. With your team if you have one, alone if you do not.

@@ -227,11 +227,14 @@ def check_pages():
         for href in re.findall(r'href="([^"#][^"]*)"', markup):
             if href.startswith(("http", "mailto:", "//", "#")):
                 continue
-            target = (p.parent / href).resolve()
+            path, _, frag = href.partition("#")
+            target = (p.parent / path).resolve()
             if href.startswith("/"):
-                target = (SITE / href.lstrip("/")).resolve()
+                target = (SITE / path.lstrip("/")).resolve()
             if not target.exists():
                 fail(rel, f"broken internal link -> {href}")
+            elif frag and target.is_file() and f'id="{frag}"' not in target.read_text(encoding="utf-8"):
+                fail(rel, f"link to a missing anchor -> {href}")
 
     for t, where in titles.items():
         if len(where) > 1:
