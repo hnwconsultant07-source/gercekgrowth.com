@@ -245,7 +245,7 @@ def check_sitemap():
     xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>(.*?)</loc>", xml)
     # Derived, not hand-typed: every page key and every article, in both languages.
-    expected_urls = (len(build.KEYS) + len(build.ARTICLE_KEYS)) * len(build.LANGS)
+    expected_urls = (len(build.KEYS) + len(build.ARTICLE_KEYS) + len(build.VIDEO_KEYS)) * len(build.LANGS)
     if len(locs) != expected_urls:
         fail("sitemap", f"{len(locs)} URLs (expected {expected_urls})")
     if len(set(locs)) != len(locs):

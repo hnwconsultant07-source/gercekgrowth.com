@@ -8,10 +8,11 @@
     "calendly": "https://calendly.com/ozzy-g-gercekgrowth/30min",
     "linkedin": "https://www.linkedin.com/in/ozzy-gercek-68b6621ab/",
     "accounts_claim": "100+",
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "tagline": "Outbound / Growth / Revenue Engineering",
     "crm_url": "https://crm.gercekgrowth.com",
-    "anoiq_repo_url": ""
+    "anoiq_repo_url": "",
+    "youtube_channel": ""
   },
   "pages": [
     {
@@ -129,7 +130,13 @@
       "sources": "Sources",
       "article_disclaimer": "Every figure above is linked to its primary source and dated. Where a number is asserted by a source rather than measured, the text says so. If you find something out of date, tell me and I will correct it.",
       "nav_anoiq": "Anoiq",
-      "nav_login": "Log in"
+      "nav_login": "Log in",
+      "nav_videos": "Videos",
+      "videos_all": "All videos",
+      "video_watch_yt": "Watch on YouTube",
+      "video_chapters": "Chapters",
+      "video_tools": "Tools covered",
+      "video_verdict": "Verdict"
     },
     "tr": {
       "nav_home": "Ana sayfa",
@@ -164,7 +171,13 @@
       "sources": "Kaynaklar",
       "article_disclaimer": "Yukarıdaki her rakam birincil kaynağına bağlı ve tarihli. Bir rakam ölçülmüş değil de kaynak tarafından ileri sürülmüşse metinde bu belirtiliyor. Güncelliğini yitirmiş bir şey görürsen yaz, düzeltirim.",
       "nav_anoiq": "Anoiq",
-      "nav_login": "Giriş"
+      "nav_login": "Giriş",
+      "nav_videos": "Videolar",
+      "videos_all": "Tüm videolar",
+      "video_watch_yt": "YouTube'da izle",
+      "video_chapters": "Bölümler",
+      "video_tools": "İncelenen araçlar",
+      "video_verdict": "Sonuç"
     }
   },
   "hero": {
@@ -508,12 +521,13 @@
       "key": "builder"
     },
     {
-      "url": "https://gercekgrowth.com/resources/email-deliverability-checklist",
+      "url": "https://gercekgrowth.com/blog/b2b-email-deliverability-checklist",
       "kind": "resource",
       "en_title": "Email Deliverability Checklist",
       "tr_title": "Email Deliverability Checklist",
-      "en": "The exact checklist to run before launching or scaling a B2B email campaign. Free PDF download.",
-      "tr": "Bir B2B e-posta kampanyasını başlatmadan ya da ölçeklemeden önce çalıştırılacak checklist. Ücretsiz PDF."
+      "en": "The checklist to run before launching or scaling a B2B email campaign: ten headings, with Google's published thresholds.",
+      "tr": "Bir B2B e-posta kampanyasını başlatmadan ya da ölçeklemeden önce çalıştırılacak checklist: on başlık, Google'ın yayınladığı eşiklerle.",
+      "key": "article:b2b-email-deliverability-checklist"
     }
   ],
   "contact": {
@@ -3285,7 +3299,8 @@
       "about_role": "Founder",
       "cta_title": "Selling abroad next year? Talk to us first.",
       "cta": "Book 30 minutes. We look at where you sell today and what a first outbound system would take. You decide what happens after.",
-      "about": "GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, then spent years building the systems around outbound: sourcing, CRM structure, dashboards and data infrastructure. Through an agency he worked across 100+ US and EU B2B accounts, and built several of those systems from scratch."
+      "about": "GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, then spent years building the systems around outbound: sourcing, CRM structure, dashboards and data infrastructure. Through an agency he worked across 100+ US and EU B2B accounts, and built several of those systems from scratch.",
+      "videos_title": "Tool reviews, on camera."
     },
     "tr": {
       "poster": [
@@ -3363,7 +3378,8 @@
       "about_role": "Kurucu",
       "cta_title": "Seneye yurt dışına mı satacaksın? Önce bizimle konuş.",
       "cta": "30 dakika ayır. Bugün nereye sattığına ve ilk outbound sisteminin ne gerektirdiğine bakıyoruz. Sonrasına sen karar veriyorsun.",
-      "about": "GercekGrowth'u Ozzy Gercek yürütüyor. İşe lead generation ve SDR tarafında başladı, sonra yıllarca outbound'un etrafındaki sistemi kurdu: sourcing, CRM yapısı, dashboard'lar ve data altyapısı. Bir ajans üzerinden 100'den fazla ABD ve AB merkezli B2B account'ta çalıştı, bunların bir kısmında sistemi sıfırdan kurdu."
+      "about": "GercekGrowth'u Ozzy Gercek yürütüyor. İşe lead generation ve SDR tarafında başladı, sonra yıllarca outbound'un etrafındaki sistemi kurdu: sourcing, CRM yapısı, dashboard'lar ve data altyapısı. Bir ajans üzerinden 100'den fazla ABD ve AB merkezli B2B account'ta çalıştı, bunların bir kısmında sistemi sıfırdan kurdu.",
+      "videos_title": "Araç incelemeleri, kamera önünde."
     }
   },
   "anoiq": {
@@ -3467,5 +3483,20 @@
       ],
       "repo_cta": "Kodu GitHub'da incele"
     }
-  }
+  },
+  "videos_page": {
+    "en": {
+      "title": "Videos: GTM tool reviews and walkthroughs",
+      "desc": "Video reviews and walkthroughs of the GTM tools we use for outbound: what each one does well, where it breaks, and who it fits.",
+      "h1": "We test the tools, then show our work.",
+      "intro": "Reviews and walkthroughs of the tools behind outbound. Every video has a written summary and a verdict, so you can read it instead of watching."
+    },
+    "tr": {
+      "title": "Videolar: GTM araç incelemeleri ve anlatımlar",
+      "desc": "Outbound için kullandığımız GTM araçlarının video incelemeleri: her biri neyi iyi yapıyor, nerede tıkanıyor, kime uygun.",
+      "h1": "Araçları deniyoruz, sonra nasıl yaptığımızı gösteriyoruz.",
+      "intro": "Outbound'un arkasındaki araçların incelemeleri ve uygulamalı anlatımları. Her videonun yazılı özeti ve sonucu var; izlemek yerine okuyabilirsin."
+    }
+  },
+  "videos": []
 }

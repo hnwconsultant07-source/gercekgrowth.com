@@ -95,3 +95,29 @@ yani bugün çalışıyorlar, geçişten sonra ancak o sayfalar taşınırsa ça
    systems work — consulting or full-time." satırı canlı siteden geldi. Bir
    danışmanlık sitesinde iş arama sinyali olarak da okunabilir; kalsın mı,
    çıksın mı senin kararın (`content.json` → `about.en_open` / `about.tr_open`).
+
+## Adding a video
+
+Videos live in the `videos` list in `_source/content.json`. With the list empty
+nothing video-related is built: no page, no nav item, no home section.
+
+```json
+{
+  "slug": "apollo-review",
+  "youtube_id": "<the 11-character id>",
+  "publishedAt": "2026-12-15",
+  "duration": "PT12M30S",
+  "lang": "tr",
+  "tools": [{"name": "Apollo", "url": "https://www.apollo.io"}],
+  "chapters": [{"t": 0, "en": "What it is", "tr": "Ne işe yarıyor"}],
+  "en": {"title": "...", "description": "...", "summary": ["..."], "verdict": "..."},
+  "tr": {"title": "...", "description": "...", "summary": ["..."], "verdict": "..."}
+}
+```
+
+Each entry gets a watch page in both languages (`/videos/<slug>`), a card on
+`/videos` and on the home page, `VideoObject` and `Clip` structured data, a
+video entry in `sitemap.xml` and a line in `llms.txt`. Titles stay under 60
+characters and descriptions under 160. Write the summary and the verdict as
+real text: that text, not the video, is what search and AI answer engines read.
+Set `site.youtube_channel` once the channel exists.

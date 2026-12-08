@@ -3,6 +3,13 @@
   "outputDirectory": "site",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/resources/email-deliverability-checklist",
+      "destination": "/blog/b2b-email-deliverability-checklist",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

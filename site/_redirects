@@ -29,7 +29,6 @@
 # NOT YET MIGRATED — these URLs exist on the current live site but are not
 # part of this build. Port the pages before switching the domain over, or
 # they will 404 and lose their rankings. See README.md.
-#   /resources/email-deliverability-checklist
 #   /blog/hubspot-setup-for-b2b-sales-teams
 #   /blog/hubspot-for-outbound-sales
 #   /blog/how-to-build-an-sdr-team

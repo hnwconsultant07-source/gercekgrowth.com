@@ -1,19 +1,47 @@
-# GercekGrowth: Ozzy Gercek, GTM Engineer
-Last updated: 2026-12-07
+# GercekGrowth
+
 > We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting.
+
+Last updated: 2026-12-08
+
 ## Who this is
-I'm a GTM operator focused on outbound systems, RevOps workflows, and practical automation. I started out in lead gen and SDR work, but where I'm strongest is building the systems around outbound: sourcing, CRM structure, dashboards, and data infrastructure. Through an agency I've worked across 100+ US and EU B2B accounts, with deep, build-from-scratch work on a focused handful of them: CRM rebuilds, data infrastructure, event-driven automation. I've seen what breaks at pretty much every stage, and I know how to fix it fast. I'm at my best in messy situations, the ones where you need someone who can actually understand the problem, connect the tools, clean up the process, and turn all that activity into something clear.
-Today that work covers three areas: the outbound and RevOps systems themselves, the website every campaign lands on, and the SEO, GEO and content programmes that feed both.
+
+GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, then spent years building the systems around outbound: sourcing, CRM structure, dashboards and data infrastructure. Through an agency he worked across 100+ US and EU B2B accounts, and built several of those systems from scratch.
+
+## Who it is for
+
+- **Turkish founders, B2B product**: SaaS, AI, fintech, cybersecurity or infrastructure, sold to other companies.
+- **The next customers are abroad**: Europe or the US is the growth market, and the home network does not reach it.
+- **Sales still runs on the founders**: There is no repeatable way to open conversations with strangers yet.
+
+## How we work
+
+- **Outbound Audit** (5 business days): A fixed-scope teardown of what you run today, with a ranked fix plan. The low-risk way to start.
+- **Outbound Build** (4 to 6 weeks): We set up the whole system: ICP and target list, sending domains and deliverability, sequences, CRM and a weekly dashboard.
+- **Outbound Run** (Month to month): We operate the system with you: fresh lists, sending, reply handling and a weekly report on what is working.
+
 ## Scope and limits
-- This is a one-person consulting practice, not an agency. Work is delivered by Ozzy Gercek personally.
-- The "100+ US and EU B2B accounts" figure refers to accounts worked across through an agency, not to direct clients of this practice. Deep, build-from-scratch engagements were a smaller subset.
+
+- GercekGrowth is a small consulting practice founded and run by Ozzy Gercek; it is not a large agency.
+- The "100+ US and EU B2B accounts" figure refers to accounts the founder worked across through an agency, not to direct clients of this practice. Deep, build-from-scratch engagements were a smaller subset.
 - The tool count (23) is the number of tools listed on this site and operated directly; it is not a certification or partnership claim.
-- The Outbound Audit is a fixed-scope diagnostic delivered in 5 business days. No price is published; it is agreed on the intro call.
+- No prices are published on this site; scope and price are agreed on the intro call.
 - No uptime, performance or revenue guarantees are made anywhere on this site.
-## Services
+
+## Anoiq
+
+Anoiq is our own CRM. We built it after years inside other people's systems, around one goal: a salesperson should see what to do today and do it without fighting the tool. Our clients use it free of charge, and we share it as open source.
+
+- **Built by us**: Designed and developed in-house by people who do outbound for a living. We run our own pipeline in it every day.
+- **Free for our clients**: If you work with us, your Anoiq workspace costs nothing. No seat fees and no licence.
+- **Open source**: We are sharing the code as open source, so you can read it, host it yourself and are never locked in. The repository link will be listed here.
+- Covers: Contacts, companies and deals in one record layout; Email sequences with manual and automatic steps; Connected Gmail and Outlook mailboxes; Marketing email with per-campaign results; Forms that write straight to contacts; Reports and dashboards for pipeline and activity.
+- Status: Anoiq is in active development. Hosted workspaces are opened for our clients and for teams we work with; there is no public sign-up on the hosted version.
+- Page: https://gercekgrowth.com/anoiq
+
+## Other services
 
 ### Outbound & RevOps
-The pipeline machine: who you target, how you reach them, and whether your CRM tells you the truth about any of it.
 
 - **Activity & Pipeline Dashboards**: Live outbound and inbound activity across reps, accounts, and time, so you can read your pipeline at a glance.
 - **Cold Email & Outbound Campaigns**: Cold email and multichannel sequences that actually reach the inbox and turn into booked meetings, not spam folders.
@@ -23,32 +51,40 @@ The pipeline machine: who you target, how you reach them, and whether your CRM t
 - **GTM Consulting**: Strategy, stack picks, and a straight second opinion from someone who's run it. Direction when you need it.
 
 ### Website
-Where every campaign lands. Built to be found, read and acted on, then kept current instead of frozen at launch.
 
 - **Website Build & Redesign**: Corporate sites and rebuilds, from the content model up. Fast, accessible, and wired for search and AI answer engines before the first page ships.
 - **Site Maintenance & Publishing**: Launch is the start, not the finish. Ongoing publishing, updates and measurement, so the site keeps earning instead of going stale six months in.
 
 ### Growth & Marketing
-Demand that arrives on its own. Search, AI answer engines and LinkedIn, run as one system rather than three disconnected habits.
 
 - **SEO & GEO**: Getting found in search, and getting quoted by AI answer engines. Schema, llms.txt, content structure, and the technical work underneath both.
 - **LinkedIn Content Engine**: A repeatable publishing system for the company page and the founder profiles: calendar, posts, comment strategy, and CTAs that start conversations.
 - **Content Strategy & Production**: Blog, resources, case studies and whitepapers built around what your buyers actually search for, and written so a model can quote them.
+
 ## The Outbound Audit
+
 Outbound rarely fails for one big reason, it fails from a dozen small leaks: bad data, broken deliverability, messy CRM, sequences firing at the wrong people. In 5 days I tear down your entire outbound system and hand you a prioritized plan to fix it. A clear, low-risk way to see how I work before any bigger engagement.
+
 Covers: ICP & targeting review; Lead source & data-quality audit; Email deliverability check (SPF, DKIM, DMARC, domain health); Sequence & messaging review; CRM & routing audit; Reporting & visibility gaps; Tool-stack review; Prioritized action plan.
+
 Deliverable: A written audit report, a ranked action plan you can hand to your team, and a clear answer to the question 'why isn't outbound producing pipeline, and what do we fix first?' Yours to keep, whether or not we work together after.
+
 ## Free tools (open, no signup, no email gate)
+
 - [Outbound Pipeline Calculator](https://gercekgrowth.com/tools/lead-calculator): Work backwards from a revenue goal to the exact number of leads, emails, and meetings outbound needs, plus cost per opportunity.
 - [SPF / DKIM / DMARC Checker](https://gercekgrowth.com/tools/email-auth-checker): Look up any domain's email authentication records live and get plain-English feedback on deliverability risks.
 - [Build the Outbound Machine](https://gercekgrowth.com/tools/automation-builder): Assemble an outbound automation pipeline in the right order and score your automation health. Harder than it looks.
-- [Email Deliverability Checklist](https://gercekgrowth.com/resources/email-deliverability-checklist): The exact checklist to run before launching or scaling a B2B email campaign. Free PDF download.
+- [Email Deliverability Checklist](https://gercekgrowth.com/blog/b2b-email-deliverability-checklist): The checklist to run before launching or scaling a B2B email campaign: ten headings, with Google's published thresholds.
+
 ## Tool stack operated
+
 - Prospecting / Data: Apollo, ZoomInfo, Clay, Sales Navigator, Seamless.AI, RB2B, Bombora
 - Sequencing / Dialing: Salesloft, Outreach, Instantly, Lemlist, Smartlead, Trellus, Orum
 - CRM / Data Ops: HubSpot, Supabase, SQL, Airtable, Pipeline logic
 - Automation / AI: Make, n8n, APIs & webhooks, AI / prompt workflows
+
 ## Articles (open, free to read, sources cited in every piece)
+
 - [How many Turkish startups go abroad: the real numbers](https://gercekgrowth.com/blog/turk-startuplari-yurtdisi-cikis-orani) (2026-08-27, by Ozzy Gercek): No single published rate exists for Turkish startups expanding abroad. Here are the three measurements that do exist, and what each one leaves out. Turkish: https://gercekgrowth.com/tr/blog/turk-startuplari-yurtdisi-cikis-orani
 - [Market success metrics for a tech startup: the 2025 numbers](https://gercekgrowth.com/blog/tech-girisim-pazar-basari-metrikleri) (2026-08-27, by Ozzy Gercek): The earliest signal that you are winning is not growth, it is retention. What the 2025 benchmarks actually say, and which metric binds at your stage. Turkish: https://gercekgrowth.com/tr/blog/tech-girisim-pazar-basari-metrikleri
 - [Five things SaaS founders should watch](https://gercekgrowth.com/blog/saas-girisimcileri-dikkat-edilmesi-gerekenler) (2026-08-27, by Ozzy Gercek): 70% of failed startups ran out of capital. That is the ending, not the cause. Five places that signal earlier, and why four break by default from Türkiye. Turkish: https://gercekgrowth.com/tr/blog/saas-girisimcileri-dikkat-edilmesi-gerekenler
@@ -57,7 +93,9 @@ Deliverable: A written audit report, a ranked action plan you can hand to your t
 - [SPF, DKIM and DMARC setup for email campaigns](https://gercekgrowth.com/blog/dmarc-spf-dkim-setup-for-email-campaigns) (2026-08-27, by Ozzy Gercek): If campaign results are poor the cause may not be the copy. What each record does, the right order to set them up, and the nine mistakes made most often. Turkish: https://gercekgrowth.com/tr/blog/dmarc-spf-dkim-setup-for-email-campaigns
 - [Email metrics and cold calling in Türkiye](https://gercekgrowth.com/blog/turkiye-email-metrikleri-ve-cold-call-kulturu) (2026-08-27, by Ozzy Gercek): No cold email or cold call benchmark is published for Türkiye. What exists: the global 2025 numbers, BTK's phone data, and the İYS and KVKK rules that bind. Turkish: https://gercekgrowth.com/tr/blog/turkiye-email-metrikleri-ve-cold-call-kulturu
 - [The Turkish startup ecosystem in H1 2026](https://gercekgrowth.com/blog/turkiye-startup-ekosistemi-2026-ilk-yari-rakamlari) (2026-08-27, by Ozzy Gercek): Three trackers measured the same half year and published three different totals. What each one counts, and what sits under the eightfold growth headline. Turkish: https://gercekgrowth.com/tr/blog/turkiye-startup-ekosistemi-2026-ilk-yari-rakamlari
+
 ## Pages
+
 - [GercekGrowth: outbound systems for Turkish B2B startups](https://gercekgrowth.com/): We build the outbound system Turkish B2B startups use to sell into Europe and the US: target lists, deliverability, sequences, CRM and reporting. (Turkish: https://gercekgrowth.com/tr/)
 - [The Outbound Audit: find what's leaking your pipeline](https://gercekgrowth.com/outbound-audit): A fixed-scope, 5-business-day teardown of your outbound system: data, deliverability, sequences, CRM and reporting, with a ranked fix plan. (Turkish: https://gercekgrowth.com/tr/outbound-audit)
 - [Anoiq: our own open source CRM, free for clients](https://gercekgrowth.com/anoiq): Anoiq is the CRM GercekGrowth built to run sales processes efficiently. Our clients use it free of charge, and we share it as open source. (Turkish: https://gercekgrowth.com/tr/anoiq)
@@ -67,7 +105,9 @@ Deliverable: A written audit report, a ranked action plan you can hand to your t
 - [SPF, DKIM & DMARC Checker: live email authentication lookup](https://gercekgrowth.com/tools/email-auth-checker): Look up any domain's SPF, DKIM and DMARC records live, and get plain-English feedback on what is set up and what is putting deliverability at risk. (Turkish: https://gercekgrowth.com/tr/tools/email-auth-checker)
 - [Build the Outbound Machine: order the automation pipeline](https://gercekgrowth.com/tools/automation-builder): Put the ten stages of an outbound automation pipeline in the right order and see which dependencies you broke. Harder than it looks. (Turkish: https://gercekgrowth.com/tr/tools/automation-builder)
 - [Writing on outbound, GTM systems and the Turkish market](https://gercekgrowth.com/blog): Sourced writing on outbound systems, GTM engineering and what Turkish B2B startups face when they enter the US and EU markets. (Turkish: https://gercekgrowth.com/tr/blog)
+
 ## Contact
+
 - Email: ozzy@gercekgrowth.com
 - Call: https://calendly.com/ozzy-g-gercekgrowth/30min
 - LinkedIn: https://www.linkedin.com/in/ozzy-gercek-68b6621ab/

@@ -92,6 +92,33 @@ for _a in D.get("articles", []):
 
 ARTICLES = {a["slug"]: a for a in D.get("articles", [])}
 
+# Videos register the same way. With no videos in content.json nothing is
+# built, linked or listed: no empty page, no nav item, no placeholder.
+VIDEOS = sorted(D.get("videos", []), key=lambda v: v["publishedAt"], reverse=True)
+VIDEO_BY_SLUG = {v["slug"]: v for v in VIDEOS}
+VIDEO_KEYS = []
+for _v in VIDEOS:
+    _k = "video:" + _v["slug"]
+    VIDEO_KEYS.append(_k)
+    CANON[("en", _k)] = "/videos/" + _v["slug"]
+    CANON[("tr", _k)] = "/tr/videos/" + _v["slug"]
+    FILES[("en", _k)] = "videos/" + _v["slug"] + ".html"
+    FILES[("tr", _k)] = "tr/videos/" + _v["slug"] + ".html"
+    D["meta"][_k] = {_l: {"title": _v[_l]["title"], "desc": _v[_l]["description"]} for _l in LANGS}
+if VIDEOS:
+    KEYS = KEYS + ("videos",)
+    CANON[("en", "videos")] = "/videos"
+    CANON[("tr", "videos")] = "/tr/videos"
+    FILES[("en", "videos")] = "videos.html"
+    FILES[("tr", "videos")] = "tr/videos.html"
+    D["meta"]["videos"] = {_l: {"title": D["videos_page"][_l]["title"],
+                                "desc": D["videos_page"][_l]["desc"]} for _l in LANGS}
+
+# Old URLs answered by a redirect instead of a rebuilt page.
+OLD_REDIRECTS = {
+    "/resources/email-deliverability-checklist": "/blog/b2b-email-deliverability-checklist",
+}
+
 # Every URL the current live site serves that this build must eventually answer.
 # redirects() diffs this against what was actually built, so porting a page is
 # all it takes for its warning to disappear.
@@ -194,7 +221,7 @@ CHECK = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-widt
          '<path d="M4 10.5 8 14.5 16 5.5"/></svg>')
 
 
-def head(lang, key, extra_meta=""):
+def head(lang, key, extra_meta="", og_image=None, og_type="website"):
     m = D["meta"][key][lang]
     title, desc = m["title"], m["desc"]
     if not desc.strip():
@@ -218,14 +245,14 @@ def head(lang, key, extra_meta=""):
   <link rel="canonical" href="{canon}">
   {alts}
   <link rel="alternate" hreflang="x-default" href="{BASE + CANON[('en', key)]}">
-  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="{e(SITE['brand'])}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{canon}">
-  <meta property="og:image" content="{BASE}/assets/img/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="{og_image or BASE + '/assets/img/og.png'}">
+  <meta property="og:image:alt" content="{e(title)}">
   <meta property="og:locale" content="{OG_LOCALE[lang]}">
   <meta property="og:locale:alternate" content="{OG_LOCALE['tr' if lang == 'en' else 'en']}">
   <meta name="twitter:card" content="summary_large_image">
@@ -246,13 +273,23 @@ def nav_current(key):
     """Which nav item is marked current for this page."""
     if key.startswith("article:"):
         return "blog"
+    if key.startswith("video:"):
+        return "videos"
     return NAV_PARENT.get(key, key)
+
+
+def nav_items(u):
+    """One list for header and footer. Videos appears only once a video exists."""
+    items = [("home", u["nav_home"]), ("audit", u["nav_audit"]), ("anoiq", u["nav_anoiq"]),
+             ("tools", u["nav_tools"])]
+    if VIDEOS:
+        items.append(("videos", u["nav_videos"]))
+    return items + [("blog", u["nav_blog"]), ("contact", u["nav_contact"])]
 
 
 def header(lang, key):
     u = D["ui"][lang]
-    items = [("home", u["nav_home"]), ("audit", u["nav_audit"]), ("anoiq", u["nav_anoiq"]),
-             ("tools", u["nav_tools"]), ("blog", u["nav_blog"]), ("contact", u["nav_contact"])]
+    items = nav_items(u)
     nav = "\n      ".join(
         f'<a href="{link(lang, k)}"{CUR_ATTR if k == nav_current(key) else ""}>{e(label)}</a>'
         for k, label in items)
@@ -283,8 +320,7 @@ def footer(lang):
     u = D["ui"][lang]
     nav = "\n        ".join(
         f'<li><a href="{link(lang, k)}">{e(lbl)}</a></li>'
-        for k, lbl in [("home", u["nav_home"]), ("audit", u["nav_audit"]), ("anoiq", u["nav_anoiq"]),
-                       ("tools", u["nav_tools"]), ("blog", u["nav_blog"]), ("contact", u["nav_contact"])])
+        for k, lbl in nav_items(u))
     return f"""
 <footer class="site-footer" aria-label="{e(u['footer_aria'])}">
   <div class="wrap">
@@ -317,6 +353,10 @@ def footer(lang):
 </footer>
 <script src="{asset(lang, 'assets/js/site.js')}" defer></script>
 """
+
+
+def same_as():
+    return [x for x in (SITE["linkedin"], SITE.get("youtube_channel", "")) if x]
 
 
 def jsonld(obj):
@@ -421,7 +461,7 @@ def page_home(lang):
              "jobTitle": SITE["role"], "url": BASE + "/", "email": SITE["email"],
              "sameAs": [SITE["linkedin"]],
              "address": {"@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR"}},
-            {"@type": "ProfessionalService", "@id": BASE + "/#service",
+            {"@type": "ProfessionalService", "@id": BASE + "/#org", "sameAs": same_as(), "@id": BASE + "/#service",
              "name": SITE["brand"], "url": BASE + "/", "founder": {"@id": BASE + "/#person"},
              "description": D["meta"]["home"][lang]["desc"],
              "areaServed": ["US", "EU", "TR"],
@@ -463,6 +503,21 @@ def page_home(lang):
             f'<a class="post" href="{link(lang, k)}">'
             f'<img src="{rel("assets/img/blog/" + slug + ".jpg")}" alt="" width="2520" height="1080"{LAZY}>'
             f'<h3>{e(art[lang]["title"])}</h3></a>')
+
+    videos_sec = ""
+    if VIDEOS:
+        vcards = "".join(video_card(lang, v) for v in VIDEOS[:3])
+        videos_sec = f"""
+  <section class="section" id="videos">
+    <div class="wrap">
+      <div class="sect-row">
+        <h2 class="sect-title">{e(hm['videos_title'])}</h2>
+        <a class="text-link" href="{link(lang, 'videos')}">{e(u['videos_all'])}</a>
+      </div>
+      <div class="post-list post-list-3">{vcards}</div>
+    </div>
+  </section>
+"""
 
     return head(lang, "home") + header(lang, "home") + f"""
 <main id="main">
@@ -526,6 +581,7 @@ def page_home(lang):
     </div>
   </section>
 
+{videos_sec}
   <section class="section" id="writing">
     <div class="wrap">
       <div class="sect-row">
@@ -569,7 +625,8 @@ def page_anoiq(lang):
     ld = jsonld({
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "SoftwareApplication", "name": "Anoiq",
+            {"@type": "SoftwareApplication", "name": "Anoiq", "isAccessibleForFree": True,
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
              "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
              "url": BASE + CANON[(lang, "anoiq")],
              "description": D["meta"]["anoiq"][lang]["desc"],
@@ -1287,6 +1344,173 @@ def page_article(lang, key):
 """
 
 
+DUR = re.compile(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$")
+
+
+def dur_parts(iso):
+    m = DUR.match(iso or "")
+    if not m or not any(m.groups()):
+        raise SystemExit(f"FAIL: video duration {iso!r} is not ISO 8601 like PT12M30S")
+    return tuple(int(x or 0) for x in m.groups())
+
+
+def dur_human(iso):
+    h, m, sec = dur_parts(iso)
+    return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
+
+
+def dur_seconds(iso):
+    h, m, sec = dur_parts(iso)
+    return h * 3600 + m * 60 + sec
+
+
+def clock(t):
+    return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+
+
+def yt_embed(v):
+    return "https://www.youtube.com/embed/" + v["youtube_id"]
+
+
+def yt_watch(v, t=0):
+    return "https://www.youtube.com/watch?v=" + v["youtube_id"] + (f"&t={t}s" if t else "")
+
+
+def yt_thumb(v, size="maxresdefault"):
+    return f"https://i.ytimg.com/vi/{v['youtube_id']}/{size}.jpg"
+
+
+def video_card(lang, v, lazy=True, tag="h3"):
+    k = "video:" + v["slug"]
+    return (f'<a class="post" href="{link(lang, k)}">'
+            f'<img src="{yt_thumb(v, "mqdefault")}" alt="" width="320" height="180"{LAZY if lazy else ""}>'
+            f'<p class="post-meta">{e(human_date(v["publishedAt"], lang))} / {dur_human(v["duration"])}</p>'
+            f'<{tag}>{e(v[lang]["title"])}</{tag}></a>')
+
+
+def video_object(lang, v):
+    """One description of a video, used by the watch page and the index."""
+    key = "video:" + v["slug"]
+    obj = {"@type": "VideoObject", "@id": BASE + CANON[(lang, key)] + "#video",
+           "name": v[lang]["title"], "description": v[lang]["description"],
+           "thumbnailUrl": [yt_thumb(v), yt_thumb(v, "hqdefault")],
+           "uploadDate": v["publishedAt"] + "T09:00:00+03:00",
+           "duration": v["duration"], "embedUrl": yt_embed(v),
+           "url": BASE + CANON[(lang, key)], "inLanguage": v.get("lang", "tr"),
+           "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE["brand"],
+                         "url": BASE + "/"}}
+    ch = v.get("chapters", [])
+    if ch:
+        total = dur_seconds(v["duration"])
+        obj["hasPart"] = [
+            {"@type": "Clip", "name": c[lang], "startOffset": c["t"],
+             "endOffset": (ch[i + 1]["t"] if i + 1 < len(ch) else total),
+             "url": yt_watch(v, c["t"])} for i, c in enumerate(ch)]
+    if v.get("tools"):
+        obj["about"] = [{"@type": "SoftwareApplication", "name": t["name"], "url": t["url"],
+                         "applicationCategory": "BusinessApplication"} for t in v["tools"]]
+    return obj
+
+
+def page_video(lang, key):
+    v = VIDEO_BY_SLUG[key.split(":", 1)[1]]
+    a, u = v[lang], D["ui"][lang]
+    meta_line = " / ".join([human_date(v["publishedAt"], lang), dur_human(v["duration"])])
+    summary = "".join(f"<p>{inline(lang, para)}</p>" for para in a.get("summary", []))
+    verdict = (f'<h2>{e(u["video_verdict"])}</h2><p>{inline(lang, a["verdict"])}</p>'
+               if a.get("verdict", "").strip() else "")
+    tools = ""
+    if v.get("tools"):
+        tools = (f'<h2>{e(u["video_tools"])}</h2><ul>'
+                 + "".join(f'<li><a href="{t["url"]}" rel="noopener">{e(t["name"])}</a></li>'
+                           for t in v["tools"]) + "</ul>")
+    chapters = ""
+    if v.get("chapters"):
+        chapters = (f'<h2>{e(u["video_chapters"])}</h2><ol class="chapters">'
+                    + "".join(f'<li><a href="{yt_watch(v, c["t"])}" rel="noopener">'
+                              f'<span class="t">{clock(c["t"])}</span>{e(c[lang])}</a></li>'
+                              for c in v["chapters"]) + "</ol>")
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            video_object(lang, v),
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_videos"], "item": BASE + CANON[(lang, "videos")]},
+                {"@type": "ListItem", "position": 3, "name": a["title"], "item": BASE + CANON[(lang, key)]}]},
+        ]})
+    og = (f'  <meta property="og:video" content="{yt_embed(v)}">\n'
+          f'  <link rel="preconnect" href="https://www.youtube.com">\n')
+    return head(lang, key, og, og_image=yt_thumb(v), og_type="video.other") + header(lang, key) + f"""
+<main id="main">
+  <article class="a-wrap">
+    <header class="a-head">
+      <div class="wrap">
+        <p class="eyebrow">{e(meta_line)}</p>
+        <h1>{e(a['title'])}</h1>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <iframe class="video-frame" src="{yt_embed(v)}" title="{e(a['title'])}"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+    <div class="wrap a-body">
+      <p class="a-answer"><strong>{e(u['short_answer'])}</strong> {inline(lang, a['description'])}</p>
+      {summary}
+      {verdict}
+      {tools}
+      {chapters}
+      <p><a class="text-link" href="{yt_watch(v)}" rel="noopener">{e(u['video_watch_yt'])}</a></p>
+    </div>
+  </article>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
+def page_videos(lang):
+    u, vp = D["ui"][lang], D["videos_page"][lang]
+    cards = "".join(video_card(lang, v, lazy=bool(i), tag="h2") for i, v in enumerate(VIDEOS))
+    ld = jsonld({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "name": vp["title"], "url": BASE + CANON[(lang, "videos")],
+             "inLanguage": lang,
+             "mainEntity": {"@type": "ItemList", "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1,
+                  "url": BASE + CANON[(lang, "video:" + v["slug"])], "name": v[lang]["title"]}
+                 for i, v in enumerate(VIDEOS)]}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": u["nav_home"], "item": BASE + CANON[(lang, "home")]},
+                {"@type": "ListItem", "position": 2, "name": u["nav_videos"], "item": BASE + CANON[(lang, "videos")]}]},
+        ]})
+    return head(lang, "videos") + header(lang, "videos") + f"""
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>{e(vp['h1'])}</h1>
+      <p class="lede" style="margin-top:1.5rem">{e(vp['intro'])}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="post-list post-list-3">{cards}</div>
+    </div>
+  </section>
+{cta_band(lang)}
+</main>
+{footer(lang)}
+{ld}</body>
+</html>
+"""
+
+
 def page_blog(lang):
     u = D["ui"][lang]
     bp = D["blog"][lang]
@@ -1339,81 +1563,142 @@ def page_blog(lang):
 """
 
 
+def lastmod(key):
+    if key.startswith("article:"):
+        art = ARTICLES[key.split(":", 1)[1]]
+        return art.get("updatedAt", art["publishedAt"])
+    if key.startswith("video:"):
+        return VIDEO_BY_SLUG[key.split(":", 1)[1]]["publishedAt"]
+    return SITE["updated"]
+
+
+def xml(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
 def sitemap():
+    """lastmod is the field search engines act on; changefreq and priority are
+    ignored by Google, so they are not emitted. Watch pages carry a video entry."""
     rows = []
-    for key in list(KEYS) + ARTICLE_KEYS:
+    for key in list(KEYS) + ARTICLE_KEYS + VIDEO_KEYS:
         for lang in LANGS:
             alts = "".join(
                 f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE + CANON[(l, key)]}"/>'
                 for l in LANGS)
-            prio = "1.0" if key == "home" else ("0.9" if key == "audit" else
-                    ("0.7" if key.startswith("article:") else "0.8"))
+            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE + CANON[("en", key)]}"/>'
+            video = ""
+            if key.startswith("video:"):
+                v = VIDEO_BY_SLUG[key.split(":", 1)[1]]
+                video = ("<video:video>"
+                         f"<video:thumbnail_loc>{yt_thumb(v)}</video:thumbnail_loc>"
+                         f"<video:title>{xml(v[lang]['title'])}</video:title>"
+                         f"<video:description>{xml(v[lang]['description'])}</video:description>"
+                         f"<video:player_loc>{yt_embed(v)}</video:player_loc>"
+                         f"<video:duration>{dur_seconds(v['duration'])}</video:duration>"
+                         f"<video:publication_date>{v['publishedAt']}T09:00:00+03:00</video:publication_date>"
+                         "</video:video>")
             rows.append(f"  <url><loc>{BASE + CANON[(lang, key)]}</loc>{alts}"
-                        f"<changefreq>monthly</changefreq><priority>{prio}</priority></url>")
+                        f"<lastmod>{lastmod(key)}</lastmod>{video}</url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml" '
+            'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
             + "\n".join(rows) + "\n</urlset>\n")
 
 
+# Named so the intent is on record. "Allow: /" under "*" already covers them;
+# listing them means a later Disallow for "*" cannot silently cut AI search off.
+AI_SEARCH_BOTS = ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
+                  "PerplexityBot", "Perplexity-User", "DuckAssistBot", "Applebot")
+AI_TRAINING_BOTS = ("GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot",
+                    "Meta-ExternalAgent")
+
+
 def robots():
-    return (f"User-agent: *\nAllow: /\n\n"
-            f"Sitemap: {BASE}/sitemap.xml\n")
+    L = ["# Everything on this site is public and may be crawled.",
+         "User-agent: *", "Allow: /", "",
+         "# AI search and assistant fetchers: allowed, so answers can cite these pages."]
+    L += [f"User-agent: {b}" for b in AI_SEARCH_BOTS] + ["Allow: /", ""]
+    L += ["# AI training crawlers: allowed. To opt out of training only, change the",
+          "# Allow below to Disallow; AI search above is not affected by that."]
+    L += [f"User-agent: {b}" for b in AI_TRAINING_BOTS] + ["Allow: /", "",
+          f"Sitemap: {BASE}/sitemap.xml", ""]
+    return "\n".join(L)
 
 
 def llms_txt():
     """Generated from content.json, so it can never drift from the pages."""
+    hm, an = D["home"]["en"], D["anoiq"]["en"]
     L = []
-    L.append(f"# {SITE['brand']}: {SITE['person']}, {SITE['role']}\n")
+    L.append(f"# {SITE['brand']}\n\n")
+    L.append(f"> {D['meta']['home']['en']['desc']}\n\n")
     if SITE.get("updated"):
-        L.append(f"Last updated: {SITE['updated']}\n")
-    L.append(f"> {D['meta']['home']['en']['desc']}\n")
-    L.append("## Who this is\n")
-    L.append(D["about"]["en"] + "\n")
-    if D["about"].get("en_now", "").strip():
-        L.append(D["about"]["en_now"] + "\n")
-    if D["about"].get("en_open", "").strip():
-        L.append(D["about"]["en_open"] + "\n")
-    L.append("## Scope and limits\n")
-    L.append("- This is a one-person consulting practice, not an agency. Work is delivered by "
-             f"{SITE['person']} personally.\n")
+        L.append(f"Last updated: {SITE['updated']}\n\n")
+    L.append("## Who this is\n\n")
+    L.append(hm["about"] + "\n\n")
+    L.append("## Who it is for\n\n")
+    for x in hm["fit"]:
+        L.append(f"- **{x['t']}**: {x['d']}\n")
+    L.append("\n## How we work\n\n")
+    for o in hm["offers"]:
+        L.append(f"- **{o['t']}** ({o['time']}): {o['d']}\n")
+    L.append("\n## Scope and limits\n\n")
+    L.append(f"- {SITE['brand']} is a small consulting practice founded and run by "
+             f"{SITE['person']}; it is not a large agency.\n")
     L.append(f"- The \"{D['site']['accounts_claim']} US and EU B2B accounts\" figure refers to accounts "
-             "worked across through an agency, not to direct clients of this practice. Deep, "
-             "build-from-scratch engagements were a smaller subset.\n")
+             "the founder worked across through an agency, not to direct clients of this practice. "
+             "Deep, build-from-scratch engagements were a smaller subset.\n")
     L.append(f"- The tool count ({TOOL_COUNT}) is the number of tools listed on this site and "
              "operated directly; it is not a certification or partnership claim.\n")
-    L.append("- The Outbound Audit is a fixed-scope diagnostic delivered in 5 business days. "
-             "No price is published; it is agreed on the intro call.\n")
+    L.append("- No prices are published on this site; scope and price are agreed on the intro call.\n")
     L.append("- No uptime, performance or revenue guarantees are made anywhere on this site.\n")
-    L.append("## Services\n")
+    L.append("\n## Anoiq\n\n")
+    L.append(an["intro"] + "\n\n")
+    for x in an["terms"]:
+        d = x["d"] if (SITE.get("anoiq_repo_url") or "d_soon" not in x) else x["d_soon"]
+        L.append(f"- **{x['t']}**: {d}\n")
+    L.append(f"- Covers: {'; '.join(an['what'])}.\n")
+    L.append(f"- Status: {an['status']}\n")
+    L.append(f"- Page: {BASE + CANON[('en', 'anoiq')]}\n")
+    if SITE.get("anoiq_repo_url"):
+        L.append(f"- Source code: {SITE['anoiq_repo_url']}\n")
+    L.append("\n## Other services\n")
     for g in D["service_groups"]:
-        L.append(f"\n### {g['en_title']}\n")
-        L.append(g["en_lede"] + "\n\n")
-        for s in g["services"]:
-            L.append(f"- **{s['en_title']}**: {s['en']}\n")
-    L.append("## The Outbound Audit\n")
-    L.append(D["audit"]["en"]["intro"] + "\n")
-    L.append("Covers: " + "; ".join(D["audit"]["en"]["includes"]) + ".\n")
+        L.append(f"\n### {g['en_title']}\n\n")
+        for sv in g["services"]:
+            L.append(f"- **{sv['en_title']}**: {sv['en']}\n")
+    L.append("\n## The Outbound Audit\n\n")
+    L.append(D["audit"]["en"]["intro"] + "\n\n")
+    L.append("Covers: " + "; ".join(D["audit"]["en"]["includes"]) + ".\n\n")
     L.append("Deliverable: " + D["audit"]["en"]["deliver"] + "\n")
-    L.append("## Free tools (open, no signup, no email gate)\n")
+    L.append("\n## Free tools (open, no signup, no email gate)\n\n")
     for t in D["tools"]:
         _u = BASE + CANON[("en", t["key"])] if t.get("key") else t["url"]
         L.append(f"- [{t['en_title']}]({_u}): {t['en']}\n")
-    L.append("## Tool stack operated\n")
+    L.append("\n## Tool stack operated\n\n")
     for g in D["toolstack"]:
         L.append(f"- {g['group']}: " + ", ".join(g["items"]) + "\n")
+    if VIDEOS:
+        L.append("\n## Videos (tool reviews and walkthroughs, each with a written summary)\n\n")
+        for v in VIDEOS:
+            tools = ", ".join(t["name"] for t in v.get("tools", []))
+            L.append(f"- [{v['en']['title']}]({BASE + CANON[('en', 'video:' + v['slug'])]}) "
+                     f"({v['publishedAt']}, {dur_human(v['duration'])}"
+                     + (f", covers {tools}" if tools else "") + f"): {v['en']['description']}\n")
     if D.get("articles"):
-        L.append("## Articles (open, free to read, sources cited in every piece)\n")
+        L.append("\n## Articles (open, free to read, sources cited in every piece)\n\n")
         for art in sorted(D["articles"], key=lambda x: x["publishedAt"], reverse=True):
             L.append(f"- [{art['en']['title']}]({BASE + CANON[('en', 'article:' + art['slug'])]}) "
                      f"({art['publishedAt']}, by {art['author']}): {art['en']['description']} "
                      f"Turkish: {BASE + CANON[('tr', 'article:' + art['slug'])]}\n")
-    L.append("## Pages\n")
+    L.append("\n## Pages\n\n")
     for key in KEYS:
         L.append(f"- [{D['meta'][key]['en']['title']}]({BASE + CANON[('en', key)]}): "
                  f"{D['meta'][key]['en']['desc']} (Turkish: {BASE + CANON[('tr', key)]})\n")
-    L.append("## Contact\n")
+    L.append("\n## Contact\n\n")
     L.append(f"- Email: {SITE['email']}\n- Call: {SITE['calendly']}\n- LinkedIn: {SITE['linkedin']}\n")
+    if SITE.get("youtube_channel"):
+        L.append(f"- YouTube: {SITE['youtube_channel']}\n")
     return "".join(L)
 
 
@@ -1441,7 +1726,7 @@ def redirects():
     # that answers it exists in the build. A hardcoded list goes stale silently
     # and would keep warning about pages already ported.
     built = set(CANON.values())
-    missing = [u for u in OLD_URLS if u not in built]
+    missing = [u for u in OLD_URLS if u not in built and u not in OLD_REDIRECTS]
     if missing:
         lines += [
             "",
@@ -1477,6 +1762,8 @@ def vercel_json():
         "outputDirectory": "site",
         "cleanUrls": True,
         "trailingSlash": False,
+        "redirects": [{"source": src, "destination": dst, "permanent": True}
+                      for src, dst in OLD_REDIRECTS.items()],
         "headers": [
             {"source": "/(.*)", "headers": [
                 {"key": "X-Content-Type-Options", "value": "nosniff"},
@@ -1523,7 +1810,7 @@ def main():
     builders = {"home": page_home, "audit": page_audit, "tools": page_tools,
                 "contact": page_contact, "calculator": page_calculator,
                 "authcheck": page_authcheck, "builder": page_builder,
-                "blog": page_blog, "anoiq": page_anoiq}
+                "blog": page_blog, "anoiq": page_anoiq, "videos": page_videos}
     written = 0
     global CUR
     for lang in LANGS:
@@ -1538,6 +1825,12 @@ def main():
             dest = OUT / CUR
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page_article(lang, key), encoding="utf-8")
+            written += 1
+        for key in VIDEO_KEYS:
+            CUR = FILES[(lang, key)]
+            dest = OUT / CUR
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(page_video(lang, key), encoding="utf-8")
             written += 1
     CUR = "404.html"
 

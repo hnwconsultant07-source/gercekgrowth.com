@@ -673,3 +673,16 @@ p { text-wrap: pretty; }
 .about-note b { color: var(--text); }
 .about-note p + p { margin-top: .75rem; }
 .about-note a { color: var(--accent); font-weight: 500; }
+
+/* =========================================================================
+   29. Video watch pages and video cards
+   ========================================================================= */
+.video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--text); }
+.post .post-meta { font-size: .88rem; color: var(--text-faint); margin: .9rem 1.1rem 0; }
+.chapters { list-style: none; padding: 0; border-top: 1px solid var(--border); }
+.chapters li { border-bottom: 1px solid var(--border); }
+.chapters a { display: flex; gap: 1rem; padding: .7rem 0; text-decoration: none; }
+.chapters a:hover { color: var(--accent); }
+.chapters .t { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 500; min-width: 3.5rem; }
+
+.post-list-3 .post h2 { font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.28; }
