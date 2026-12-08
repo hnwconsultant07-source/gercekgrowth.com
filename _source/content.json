@@ -220,19 +220,20 @@
   },
   "stats": [
     {
+      "value": "150+",
+      "en": "Sales reps our founder ran lead sourcing and CRM engineering for, at a B2B sales agency",
+      "tr": "Kurucumuzun bir B2B satış ajansında lead sourcing ve CRM engineering yaptığı satış personeli"
+    },
+    {
+      "value": "5%",
+      "tr_value": "%5",
+      "en": "Positive reply rate on the outbound campaigns run there",
+      "tr": "Orada yürütülen outbound kampanyalarında positive reply rate"
+    },
+    {
       "value": "100+",
-      "en": "US and EU B2B accounts our founder worked across, through an agency",
-      "tr": "Kurucumuzun bir ajans üzerinden çalıştığı ABD ve AB merkezli B2B account"
-    },
-    {
-      "value": "5",
-      "en": "Business days for a fixed-scope Outbound Audit",
-      "tr": "Sabit kapsamlı bir Outbound Audit için iş günü"
-    },
-    {
-      "value": "AUTO_TOOLCOUNT",
-      "en": "GTM tools in the stack we actively operate",
-      "tr": "Aktif kullandığımız stack'teki GTM aracı"
+      "en": "US and EU B2B accounts worked across in the same role",
+      "tr": "Aynı görevde çalışılan ABD ve AB merkezli B2B account"
     }
   ],
   "sections": {
@@ -3240,7 +3241,7 @@
         "Revenue Engineering"
       ],
       "lead": "We build the outbound system Turkish B2B startups use to sell into Europe and the US.",
-      "sub": "Target lists, deliverability, sequences, CRM and reporting, set up as one system your team can run. You keep the system when we leave.",
+      "sub": "Dashboards, the system and the advice, from one person. We make your sales process ready for AI tools, run it and review it every week. You keep the system.",
       "fit_title": "Built for one kind of company.",
       "fit": [
         {
@@ -3309,8 +3310,37 @@
       "about_role": "Founder",
       "cta_title": "Selling abroad next year? Talk to us first.",
       "cta": "Book 30 minutes. We look at where you sell today and what a first outbound system would take. You decide what happens after.",
-      "about": "GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, then spent years building the systems around outbound: sourcing, CRM structure, dashboards and data infrastructure. Through an agency he worked across 100+ US and EU B2B accounts, and built several of those systems from scratch.",
-      "videos_title": "Guides and tool reviews, on camera."
+      "about": "GercekGrowth is a one-person practice: Ozzy Gercek builds the list, sets up the domains, writes the sequences and runs the outreach. He started in lead generation and SDR work, then ran lead sourcing and CRM engineering for more than 150 sales reps at a B2B sales agency. Those campaigns reached a 5% positive reply rate. He worked across 100+ US and EU B2B accounts and built several of those systems from scratch.",
+      "videos_title": "Guides and tool reviews, on camera.",
+      "who": "Ozzy Gercek does all of the work. No junior, no account manager in between.",
+      "about_cta": "Ozzy Gercek on LinkedIn",
+      "faq_title": "What people ask before deciding.",
+      "faq": [
+        {
+          "q": "Who will I work with?",
+          "a": "Ozzy Gercek. He takes the first call, does the build and writes the weekly report."
+        },
+        {
+          "q": "Do we have to leave our current CRM?",
+          "a": "No. We build in the CRM you already use, or integrate with it fully. Anoiq is an option, not a requirement."
+        },
+        {
+          "q": "Will this hurt our main domain's reputation?",
+          "a": "No. Sending runs from new domains opened for this work, so your main domain never enters outbound."
+        },
+        {
+          "q": "Who runs the outreach?",
+          "a": "During Outbound Run, Ozzy runs outreach on your behalf himself. With your team if you have one, alone if you do not."
+        },
+        {
+          "q": "Can our team run the system after the engagement?",
+          "a": "Yes. It is built and handed over so your SDRs can run it on their own."
+        },
+        {
+          "q": "What if it does not work?",
+          "a": "You can end the engagement whenever you want. Everything that was built stays with you."
+        }
+      ]
     },
     "tr": {
       "poster": [
@@ -3319,7 +3349,7 @@
         "Revenue Engineering"
       ],
       "lead": "Avrupa ve ABD'ye satan Türk B2B startup'ları için outbound sistemini kuruyoruz.",
-      "sub": "Hedef liste, deliverability, sequence, CRM ve raporlama; ekibinin yürütebileceği tek bir sistem olarak. Biz çıktıktan sonra sistem sende kalır.",
+      "sub": "Dashboard, sistem ve danışmanlık tek elden. Satış sürecini AI araçlarının üzerinde çalışabileceği hale getiriyor, yönetiyor ve her hafta değerlendiriyoruz. Sistem sende kalır.",
       "fit_title": "Tek bir şirket tipi için kurduk.",
       "fit": [
         {
@@ -3388,8 +3418,37 @@
       "about_role": "Kurucu",
       "cta_title": "Seneye yurt dışına mı satacaksın? Önce bizimle konuş.",
       "cta": "30 dakika ayır. Bugün nereye sattığına ve ilk outbound sisteminin ne gerektirdiğine bakıyoruz. Sonrasına sen karar veriyorsun.",
-      "about": "GercekGrowth'u Ozzy Gercek yürütüyor. İşe lead generation ve SDR tarafında başladı, sonra yıllarca outbound'un etrafındaki sistemi kurdu: sourcing, CRM yapısı, dashboard'lar ve data altyapısı. Bir ajans üzerinden 100'den fazla ABD ve AB merkezli B2B account'ta çalıştı, bunların bir kısmında sistemi sıfırdan kurdu.",
-      "videos_title": "Rehberler ve araç incelemeleri, kamera önünde."
+      "about": "GercekGrowth tek kişilik bir pratik: listeyi çıkaran, domain'leri kuran, sequence'ı yazan ve outreach'i yürüten kişi Ozzy Gercek. İşe lead generation ve SDR tarafında başladı, sonra bir B2B satış ajansında 150'den fazla satış personeli için lead sourcing ve CRM engineering yaptı. O kampanyalarda positive reply rate %5 oldu. 100'den fazla ABD ve AB merkezli B2B account'ta çalıştı, bunların bir kısmında sistemi sıfırdan kurdu.",
+      "videos_title": "Rehberler ve araç incelemeleri, kamera önünde.",
+      "who": "Her işi Ozzy Gercek yapıyor. Araya junior ya da hesap yöneticisi girmiyor.",
+      "about_cta": "LinkedIn'de Ozzy Gercek",
+      "faq_title": "Karar vermeden önce sorulanlar.",
+      "faq": [
+        {
+          "q": "Kiminle çalışacağım?",
+          "a": "Ozzy Gercek ile. İlk görüşmeyi de, kurulumu da, haftalık raporu da o yapıyor."
+        },
+        {
+          "q": "Mevcut CRM'imizi bırakmak zorunda mıyız?",
+          "a": "Hayır. Kullandığın CRM'de kuruyoruz ya da onunla tam entegrasyon yapıyoruz. Anoiq bir seçenek, şart değil."
+        },
+        {
+          "q": "Ana domain'imizin itibarına zarar gelir mi?",
+          "a": "Hayır. Gönderimi bu iş için açtığımız yeni domain'lerden yapıyoruz, ana domain'in outbound'a hiç girmiyor."
+        },
+        {
+          "q": "Outreach'i kim yürütüyor?",
+          "a": "Operasyon döneminde Ozzy senin adına outreach'i kendisi de yürütüyor. Ekibin varsa birlikte, yoksa tek başına."
+        },
+        {
+          "q": "İş bitince ekibimiz sistemi kendi yürütebilir mi?",
+          "a": "Evet. Sistem SDR'larının kendi başına yöneteceği şekilde kuruluyor ve teslim ediliyor."
+        },
+        {
+          "q": "İşe yaramazsa ne oluyor?",
+          "a": "İstediğin zaman sonlandırabilirsin. Kurulan her şey sende kalır."
+        }
+      ]
     }
   },
   "anoiq": {

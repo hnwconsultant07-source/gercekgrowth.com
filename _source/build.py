@@ -416,7 +416,7 @@ def page_home(lang):
     u, h, s = D["ui"][lang], D["hero"][lang], D["sections"][lang]
 
     stats = "".join(
-        f'<div class="stat"><b>{e(str(TOOL_COUNT) if st["value"] == "AUTO_TOOLCOUNT" else st["value"])}</b>'
+        f'<div class="stat"><b>{e(str(TOOL_COUNT) if st["value"] == "AUTO_TOOLCOUNT" else st.get(lang + "_value", st["value"]))}</b>'
         f'<span>{e(st[lang])}</span></div>' for st in D["stats"])
 
     groups_html = []
@@ -478,6 +478,10 @@ def page_home(lang):
                                            "description": s[lang]}}
                           for s in g["services"]]}
                      for g in D["service_groups"]]}},
+            {"@type": "FAQPage", "@id": BASE + CANON[(lang, "home")] + "#faq", "inLanguage": lang,
+             "mainEntity": [{"@type": "Question", "name": x["q"],
+                             "acceptedAnswer": {"@type": "Answer", "text": x["a"]}}
+                            for x in D["home"][lang]["faq"]]},
         ]})
 
     hm = D["home"][lang]
@@ -503,6 +507,8 @@ def page_home(lang):
             f'<a class="post" href="{link(lang, k)}">'
             f'<img src="{rel("assets/img/blog/" + slug + ".jpg")}" alt="" width="2520" height="1080"{LAZY}>'
             f'<h3>{e(art[lang]["title"])}</h3></a>')
+
+    faq = "".join(f'<div><dt>{e(x["q"])}</dt><dd>{e(x["a"])}</dd></div>' for x in hm["faq"])
 
     videos_sec = ""
     if VIDEOS:
@@ -532,6 +538,7 @@ def page_home(lang):
             <a class="btn btn-line" href="{link(lang, 'audit')}">{e(u['cta_audit'])}</a>
           </div>
           {f'<p class="poster-sub poster-sub-in">{e(hm["sub"])}</p>' if VIDEOS else ''}
+          <p class="poster-who">{e(hm['who'])} <a href="{SITE['linkedin']}" rel="noopener">LinkedIn</a></p>
         </div>
         {hero_videos(lang) if VIDEOS else f'<p class="poster-sub">{e(hm["sub"])}</p>'}
       </div>
@@ -582,6 +589,13 @@ def page_home(lang):
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <h2 class="sect-title">{e(hm['faq_title'])}</h2>
+      <dl class="faq">{faq}</dl>
+    </div>
+  </section>
+
 {videos_sec}
   <section class="section" id="writing">
     <div class="wrap">
@@ -599,7 +613,7 @@ def page_home(lang):
       <div class="about-grid">
         <div class="about-body"><p>{e(hm['about'])}</p></div>
         <aside class="about-note"><p><b>{e(SITE['person'])}</b><br>{e(hm['about_role'])}, {e(SITE['brand'])}</p>
-          <p><a href="{SITE['linkedin']}" rel="noopener">LinkedIn</a></p></aside>
+          <p><a href="{SITE['linkedin']}" rel="noopener">{e(hm['about_cta'])}</a></p></aside>
       </div>
       <div class="stack-line">{stack}</div>
     </div>
@@ -1680,10 +1694,16 @@ def llms_txt():
     L.append(f"- The \"{D['site']['accounts_claim']} US and EU B2B accounts\" figure refers to accounts "
              "the founder worked across through an agency, not to direct clients of this practice. "
              "Deep, build-from-scratch engagements were a smaller subset.\n")
+    L.append("- The \"150+ sales reps\" and \"5% positive reply rate\" figures come from the founder's "
+             "earlier role at a B2B sales agency. They describe past work there, not results for clients "
+             "of this practice, and are not a guarantee of future reply rates.\n")
     L.append(f"- The tool count ({TOOL_COUNT}) is the number of tools listed on this site and "
              "operated directly; it is not a certification or partnership claim.\n")
     L.append("- No prices are published on this site; scope and price are agreed on the intro call.\n")
     L.append("- No uptime, performance or revenue guarantees are made anywhere on this site.\n")
+    L.append("\n## Common questions\n\n")
+    for x in hm["faq"]:
+        L.append(f"- **{x['q']}** {x['a']}\n")
     L.append("\n## Anoiq\n\n")
     L.append(an["intro"] + "\n\n")
     for x in an["terms"]:

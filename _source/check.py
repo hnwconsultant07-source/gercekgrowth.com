@@ -277,8 +277,11 @@ def check_generated_from_source():
         if t["url"] not in llms:
             fail("llms.txt", f"tool URL missing: {t['url']}")
     home = (SITE / "index.html").read_text(encoding="utf-8")
-    if f">{count}<" not in home:
+    if any(st["value"] == "AUTO_TOOLCOUNT" for st in data["stats"]) and f">{count}<" not in home:
         fail("index.html", f"stat strip does not show the derived tool count {count}")
+    for x in data["home"]["en"]["faq"]:
+        if htmllib.escape(x["q"]) not in home or x["q"] not in llms:
+            fail("faq", f"question missing from home page or llms.txt: {x['q']}")
     for g in data["service_groups"]:
         if htmllib.escape(g["en_title"]) not in home:
             fail("index.html", f"service group missing from rendered page: {g['en_title']}")

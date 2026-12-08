@@ -6,7 +6,7 @@ Last updated: 2026-12-08
 
 ## Who this is
 
-GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, then spent years building the systems around outbound: sourcing, CRM structure, dashboards and data infrastructure. Through an agency he worked across 100+ US and EU B2B accounts, and built several of those systems from scratch.
+GercekGrowth is a one-person practice: Ozzy Gercek builds the list, sets up the domains, writes the sequences and runs the outreach. He started in lead generation and SDR work, then ran lead sourcing and CRM engineering for more than 150 sales reps at a B2B sales agency. Those campaigns reached a 5% positive reply rate. He worked across 100+ US and EU B2B accounts and built several of those systems from scratch.
 
 ## Who it is for
 
@@ -24,9 +24,19 @@ GercekGrowth is run by Ozzy Gercek. He started in lead generation and SDR work, 
 
 - GercekGrowth is a small consulting practice founded and run by Ozzy Gercek; it is not a large agency.
 - The "100+ US and EU B2B accounts" figure refers to accounts the founder worked across through an agency, not to direct clients of this practice. Deep, build-from-scratch engagements were a smaller subset.
+- The "150+ sales reps" and "5% positive reply rate" figures come from the founder's earlier role at a B2B sales agency. They describe past work there, not results for clients of this practice, and are not a guarantee of future reply rates.
 - The tool count (23) is the number of tools listed on this site and operated directly; it is not a certification or partnership claim.
 - No prices are published on this site; scope and price are agreed on the intro call.
 - No uptime, performance or revenue guarantees are made anywhere on this site.
+
+## Common questions
+
+- **Who will I work with?** Ozzy Gercek. He takes the first call, does the build and writes the weekly report.
+- **Do we have to leave our current CRM?** No. We build in the CRM you already use, or integrate with it fully. Anoiq is an option, not a requirement.
+- **Will this hurt our main domain's reputation?** No. Sending runs from new domains opened for this work, so your main domain never enters outbound.
+- **Who runs the outreach?** During Outbound Run, Ozzy runs outreach on your behalf himself. With your team if you have one, alone if you do not.
+- **Can our team run the system after the engagement?** Yes. It is built and handed over so your SDRs can run it on their own.
+- **What if it does not work?** You can end the engagement whenever you want. Everything that was built stays with you.
 
 ## Anoiq
 

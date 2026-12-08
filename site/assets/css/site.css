@@ -706,3 +706,13 @@ p { text-wrap: pretty; }
 .vtag:empty { display: none; }
 .poster-block .poster-sub-in { margin-top: 1.25rem; color: var(--on-accent-muted); font-size: 1rem; max-width: 44ch; padding-bottom: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 31. Founder line in the hero, FAQ */
+.poster-who { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--on-accent-rule); color: var(--on-accent-muted); font-size: .98rem; max-width: 46ch; }
+.poster-who a { color: var(--on-accent); font-weight: 500; text-underline-offset: .18em; white-space: nowrap; }
+.faq-grid { display: grid; gap: 1.5rem 4rem; }
+@media (min-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; } .faq-grid .sect-title { margin-bottom: 0; } }
+.faq { border-top: 3px solid var(--text); }
+.faq > div { padding: 1.35rem 0; border-bottom: 1px solid var(--border); }
+.faq dt { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; }
+.faq dd { margin: .45rem 0 0; color: var(--text-muted); max-width: 62ch; }
